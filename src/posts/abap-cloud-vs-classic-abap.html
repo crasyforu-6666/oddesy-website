@@ -1,0 +1,109 @@
+title: ABAP Cloud vs Classic ABAP: What Changes for Developers
+description: ABAP Cloud vs classic ABAP explained: language versions, released APIs, RAP, tools, where each applies, the clean core levels A to D and how to migrate.
+h1: ABAP Cloud vs Classic ABAP: What Changes for Developers
+summary: ABAP Cloud is SAP's development model for upgrade-stable extensions: a restricted language version, released APIs, RAP and ADT. Here is how it differs from classic ABAP, where each applies and how the clean core levels change the picture.
+date: 2026-11-30
+updated: 2026-11-30
+category: Development & BTP
+keyword: abap cloud vs classic abap
+services: sap-btp-development, sap-s4hana-implementation
+faq: What is the difference between ABAP Cloud and classic ABAP? || ABAP Cloud is a development model built on the language version ABAP for Cloud Development, released SAP APIs, the ABAP RESTful application programming model and ABAP Development Tools for Eclipse. Classic ABAP uses the Standard ABAP language version, with access to the full language and to unreleased SAP objects.
+faq: Can I still use classic ABAP in S/4HANA? || In SAP S/4HANA Cloud Private Edition and on-premise S/4HANA, yes: ABAP Cloud and classic ABAP coexist and you choose per development object. In SAP BTP ABAP environment and S/4HANA Cloud Public Edition, ABAP Cloud is the only option.
+faq: Is classic ABAP code automatically bad for clean core? || No. Under SAP's clean core level concept, classic ABAP that only uses released or classic APIs can reach Level B, which SAP treats as compliant. Code that accesses internal objects is Level C, and modifications or write access to SAP tables are Level D.
+faq: Do I need SAP GUI for ABAP Cloud development? || No. ABAP Cloud development is done exclusively in ABAP Development Tools for Eclipse. Dynpros and Web Dynpro are not part of ABAP Cloud; user interfaces are built with SAP Fiori on top of RAP services.
+---
+<p><strong>ABAP Cloud is not a new language.</strong> It is a development model built on ABAP: a restricted language version called <em>ABAP for Cloud Development</em>, access only to SAP objects that are released for it, the ABAP RESTful application programming model (RAP) for building services, and ABAP Development Tools (ADT) for Eclipse as the only IDE. Classic ABAP, now called <em>Standard ABAP</em>, keeps the full language and lets you use any SAP object. The point of ABAP Cloud is upgrade stability: if your extension only uses released interfaces, SAP can upgrade the system without breaking it.</p>
+
+<h2>ABAP Cloud and classic ABAP side by side</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Classic ABAP</th><th>ABAP Cloud</th></tr></thead>
+  <tbody>
+    <tr><th>Language version</th><td>Standard ABAP</td><td>ABAP for Cloud Development (and ABAP for Key Users)</td></tr>
+    <tr><th>Access to SAP objects</th><td>Any object, released or not</td><td>Only objects released for cloud development</td></tr>
+    <tr><th>Database access</th><td>SELECT on SAP tables allowed</td><td>No direct SELECT on SAP tables; use released CDS views</td></tr>
+    <tr><th>User interface</th><td>Dynpro, Web Dynpro, SAP GUI lists</td><td>SAP Fiori on RAP services; Dynpro and Web Dynpro not allowed</td></tr>
+    <tr><th>Programming model</th><td>Any (reports, function modules, BAdIs, and so on)</td><td>RAP for transactional apps, ABAP analytics for analytical scenarios</td></tr>
+    <tr><th>IDE</th><td>ABAP Workbench (SE80) or ADT</td><td>ADT for Eclipse only</td></tr>
+    <tr><th>Available in</th><td>S/4HANA on-premise and Private Edition</td><td>All S/4HANA editions and SAP BTP ABAP environment</td></tr>
+  </tbody>
+</table></div>
+<p>The comparison is based on SAP's training material on the <a href="https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/exploring-the-abap-cloud-development-model_cd64db9d-409e-4f09-8ffa-3597a3cf3960">ABAP Cloud development model</a>.</p>
+
+<h2>The building blocks of ABAP Cloud</h2>
+<p>SAP lists five components:</p>
+<ul>
+  <li><strong>A cloud-optimised language:</strong> ABAP for Cloud Development, a language version that removes keywords and techniques unsuited to the cloud.</li>
+  <li><strong>Cloud-native programming models:</strong> RAP for transactional business objects and services, and ABAP analytics for analytical scenarios such as integration with SAP Analytics Cloud.</li>
+  <li><strong>Platform services:</strong> reuse services such as number ranges and application jobs, identity and access management, and connectivity.</li>
+  <li><strong>S/4HANA integration:</strong> released business APIs, extension points and events.</li>
+  <li><strong>Tools:</strong> ABAP Development Tools for Eclipse, which checks compliance through the compiler, the runtime and the ABAP test cockpit.</li>
+</ul>
+
+<h2>What you cannot do in ABAP Cloud</h2>
+<p>SAP gives several examples of what the restricted language version prohibits:</p>
+<ul>
+  <li><strong>Obsolete statements</strong>, such as <code>TABLES</code>.</li>
+  <li><strong>Dynpros and Web Dynpro.</strong> User interfaces are built with SAP Fiori on REST services created with RAP.</li>
+  <li><strong>Direct SELECTs on SAP tables.</strong> You read data through Core Data Services (CDS) views that SAP has released.</li>
+  <li><strong>Unreleased SAP objects.</strong> Using a class, function module, table or view that is not released for cloud development causes a check error.</li>
+</ul>
+<p>Every development object is assigned a language version when it is created: Standard ABAP, ABAP for Cloud Development or ABAP for Key Users. That explicit assignment is what allows the system to check compliance.</p>
+
+<h2>Where each model applies</h2>
+<ul>
+  <li><strong>SAP BTP ABAP environment and S/4HANA Cloud Public Edition:</strong> ABAP Cloud is the default and only option.</li>
+  <li><strong>S/4HANA Cloud Private Edition and on-premise S/4HANA:</strong> ABAP Cloud and classic ABAP coexist, and you choose which to use for each development. If you are still choosing an edition, our comparison of <a href="/blog/s4hana-public-vs-private-cloud/">S/4HANA Cloud Public and Private Edition</a> explains how extensibility differs.</li>
+</ul>
+<p>SAP describes this as "evolution not revolution": existing classic code does not have to be rewritten, but new development should use ABAP Cloud wherever possible.</p>
+
+<h2>Clean core levels: classic ABAP is not automatically "dirty"</h2>
+<p>In August 2025, SAP replaced its original three-tier extensibility model with the <strong>clean core level concept</strong>, a four-level maturity model (<a href="https://news.sap.com/2025/08/extend-sap-s4hana-cloud-right-way-clean-clear/">SAP News</a>). This matters for the ABAP Cloud versus classic debate, because the levels judge what an extension <em>uses</em>, not only which language version it is written in.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Level</th><th>What it uses</th><th>Clean core status</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td>Only released APIs and extension points: ABAP Cloud on-stack, or SAP BTP side-by-side</td><td>Fully compliant</td></tr>
+    <tr><td>B</td><td>Released APIs plus SAP's "classic APIs", such as well-established BAPIs, user exits, BAdIs and the ALV grid</td><td>Compliant</td></tr>
+    <tr><td>C</td><td>SAP internal objects not intended for customer use</td><td>Partially compliant; manage the upgrade risk</td></tr>
+    <tr><td>D</td><td>Not recommended techniques, such as modifications, write access to SAP tables or implicit enhancements</td><td>Not clean</td></tr>
+  </tbody>
+</table></div>
+<p>According to SAP's training on <a href="https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487">clean core extensibility best practices</a>, an extension is rated by the lowest-ranked technology it uses. Classic ABAP written in Standard ABAP can be Level B if it only references classic or released APIs; SAP's example is a wrapper around <code>BAPI_PO_CREATE1</code> or an ALV report built on <code>CL_GUI_ALV_GRID</code>. SAP also states that code built as Tier 2 wrappers under the old model does not necessarily need to be migrated.</p>
+<p>Level A is the target for new development, and SAP notes that it aligns with the development approach of S/4HANA Cloud Public Edition. For background on the principle itself, see our article on <a href="/blog/sap-clean-core-explained/">SAP clean core</a>.</p>
+
+<h2>What changes for developers day to day</h2>
+<ul>
+  <li><strong>Tools:</strong> move from SE80 to ADT for Eclipse. ABAP Cloud work cannot be done in the ABAP Workbench.</li>
+  <li><strong>Data access:</strong> start from released CDS views instead of SAP tables. Learn where to find released objects in ADT and in the SAP Business Accelerator Hub.</li>
+  <li><strong>Application design:</strong> build business objects with RAP (a CDS data model, transactional behaviour and a service to expose it) and Fiori elements UIs, instead of reports and Dynpro screens.</li>
+  <li><strong>Extension points:</strong> use released BAdIs and extension points, or key user extensibility for smaller changes.</li>
+  <li><strong>Quality gates:</strong> the ABAP test cockpit is the main tool for checking clean core compliance in custom code.</li>
+  <li><strong>AI assistance:</strong> Joule for Developers can generate and explain ABAP code and CDS views in ADT; see <a href="/blog/what-is-sap-joule/">what SAP Joule is</a>.</li>
+</ul>
+
+<h2>How to move from classic ABAP to ABAP Cloud</h2>
+<ol>
+  <li><strong>Make ADT the standard IDE</strong> for the whole team, even for classic work.</li>
+  <li><strong>Set a rule for new development:</strong> ABAP Cloud (Level A) by default; classic only with a documented reason.</li>
+  <li><strong>Inventory existing custom code</strong> and classify it by clean core level using ATC checks. Remove unused code first.</li>
+  <li><strong>Prioritise Level C and D code</strong> for clean-up: replace modifications and table writes with released APIs or extension points where possible.</li>
+  <li><strong>Wrap where needed:</strong> if a released API does not exist, a wrapper around a classic API keeps the consuming code at a higher level.</li>
+  <li><strong>Train developers</strong> in CDS, RAP and Fiori elements, which are the biggest skill changes.</li>
+</ol>
+<p>During an S/4HANA conversion, this work fits naturally into the custom code phase described in our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a>.</p>
+
+<h2>Common misunderstandings</h2>
+<ul>
+  <li><strong>"ABAP Cloud only runs on BTP."</strong> It also runs on-stack in every S/4HANA edition.</li>
+  <li><strong>"We must rewrite all classic code."</strong> No. Existing code can stay; the levels tell you where to focus.</li>
+  <li><strong>"Classic ABAP is always Level D."</strong> Only modifications, table writes and other not-recommended techniques are Level D.</li>
+  <li><strong>"ABAP Cloud cannot do anything real."</strong> It covers transactional, analytical and integration scenarios; the limit is mainly which SAP objects are released.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>ABAP Cloud is a development model: ABAP for Cloud Development, released APIs, RAP, ABAP analytics and ADT.</li>
+  <li>It is the only option in BTP ABAP environment and Public Edition, and coexists with classic ABAP in Private Edition and on-premise.</li>
+  <li>The clean core levels A to D replaced the three-tier model and rate extensions by what they use, so well-built classic code can still be compliant.</li>
+  <li>Make ABAP Cloud the default for new work and clean up Level C and D code over time.</li>
+</ul>
+<p>If you need developers who know RAP and ABAP Cloud, or help assessing your custom code, see our <a href="/services/sap-btp-development/">SAP BTP development services</a> or <a href="/contact/">contact us</a>.</p>

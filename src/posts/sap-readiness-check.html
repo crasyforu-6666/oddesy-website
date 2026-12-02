@@ -1,0 +1,109 @@
+title: SAP Readiness Check for S/4HANA: How to Run and Read It
+description: SAP Readiness Check for S/4HANA explained: how to access and run it, what each section of the analysis means, and how to turn the results into a project plan.
+h1: SAP Readiness Check for SAP S/4HANA: How to Run It and How to Read the Results
+summary: SAP Readiness Check analyses your ECC system against S/4HANA and turns the findings into a scoped, prioritised starting point for a conversion. Here is how to run it and what to do with each section of the results.
+date: 2026-12-02
+updated: 2026-12-02
+category: Migration
+keyword: sap readiness check
+services: sap-s4hana-migration
+faq: What is SAP Readiness Check? || SAP Readiness Check is a self-service tool from SAP that analyses an existing SAP ERP 6.0 system and shows what a conversion to SAP S/4HANA would involve: relevant simplification items, add-on and business function compatibility, custom code impact, sizing, Business Partner status, integration, financial data quality and planned downtime.
+faq: Do I have to pay for SAP Readiness Check? || SAP's conversion guide describes it as a customer self-service included as standard support. It is available in SAP for Me to customers with an active SAP maintenance agreement, and in SAP Cloud ALM for customers with a Cloud ALM tenant.
+faq: What is the difference between SAP Readiness Check and the Simplification Item Check? || Readiness Check is a cloud-based planning tool you run early to see the full scope of a conversion. The Simplification Item Check is a mandatory report in the system, run with /SDF/RC_START_CHECK and again by the Software Update Manager, used to fix consistency errors up to the downtime.
+faq: Which system should I run SAP Readiness Check on? || Run it on production or a recent copy of production. The analysis is based on the configuration, data and usage of the system, so a development or old test system gives misleading results.
+---
+<p><strong>SAP Readiness Check is the best first step for any SAP ECC to S/4HANA conversion.</strong> It analyses your production system and shows, in one dashboard, which simplification items affect you, which add-ons or business functions could block the conversion, how much custom code needs work, how ready your Business Partner data is, how big the target system needs to be, and how long the downtime might take. It does not do the conversion for you, but it turns a vague project into a list of known work.</p>
+<p>This guide focuses on running the check and reading the results. For where it fits in the overall project, see our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a>.</p>
+
+<h2>Where to find it and who can use it</h2>
+<ul>
+  <li><strong>SAP for Me:</strong> available to all customers with an active SAP maintenance agreement, under Service &amp; Support, or directly at me.sap.com/readinesscheck.</li>
+  <li><strong>SAP Cloud ALM:</strong> available to customers with a Cloud ALM tenant, in the Implementation and Service app catalogs.</li>
+</ul>
+<p>Both routes lead to the same landing page, which has a guided procedure for preparing the system and running the data collectors, and is where you create the analysis once data has been collected. SAP Note 3344480 describes the deployment options, and the central note for the S/4HANA scenario is SAP Note 2913617. These details come from SAP's <a href="https://help.sap.com/doc/bb0e7ba5158c424ab7ce010228bf1de1/latest/en-US/Key%20Feature%20Overview%20SAP%20Readiness%20Check.pdf">SAP Readiness Check key feature overview</a> (September 2026).</p>
+<p>Make sure you pick the right scenario. SAP Readiness Check has separate scenarios for S/4HANA conversions, S/4HANA upgrades, BW/4HANA, and <strong>SAP ERP Usage and Data Profiling</strong>. The last one feeds the Business Transformation Center in SAP Cloud ALM for selective data transition and has its own preparation note (SAP Note 3112362). For a system conversion, you want the S/4HANA scenario.</p>
+
+<h2>How to run it</h2>
+<ol>
+  <li><strong>Read the central note.</strong> SAP Note 2913617 lists the preparation notes and the current procedure. They change with each target release, so always start from the latest version.</li>
+  <li><strong>Implement the preparation notes</strong> in development and transport them to the system you will analyse, following your normal change process.</li>
+  <li><strong>Prepare the custom code analysis.</strong> Readiness Check shows custom code findings from the custom code analyser (SYCM), the ABAP test cockpit, or the SAP Fiori Custom Code Migration app. Plan which one you will use and when.</li>
+  <li><strong>Run the data collectors</strong> in the production system, or a recent copy of it, as described in the guided procedure. SAP's conversion guide is explicit that the check is based on the configuration, data and usage of your productive ERP system.</li>
+  <li><strong>Create the analysis</strong> on the landing page by uploading the collected data, then add the custom code results.</li>
+  <li><strong>Share it.</strong> Give access to the functional leads, Basis, development and the partner. A Readiness Check that only Basis reads is a missed opportunity.</li>
+</ol>
+<p>Run it again as the project moves on. SAP positions it as a tool for tracking progress too, for example with a burndown of simplification item consistency errors. You can also combine the results of different scenarios run on the same system into one analysis.</p>
+
+<h2>How to read the results, section by section</h2>
+<p>The S/4HANA analysis contains many checks. These are the ones that shape the project most, and what to do with each.</p>
+
+<h3>Simplification items</h3>
+<p>The subset of SAP's simplification items that apply to your system, based mainly on table contents and transaction usage. Each item has an <strong>effort ranking</strong> (low to high, or "expert assessment required") and, for higher-effort items, the <strong>effort drivers</strong> behind it. <em>Action:</em> give every item an owner and a decision. Items related to compatibility packages need special attention, because those usage rights are time-limited.</p>
+
+<h3>Activities related to simplification items</h3>
+<p>The project tasks behind each item, marked as <strong>mandatory</strong>, <strong>conditional</strong> or <strong>optional</strong>, and filterable by phase: before the conversion, during or after it, or any time. <em>Action:</em> this is the closest thing to a ready-made project plan. Import the before-conversion activities into your plan first.</p>
+
+<h3>Add-on compatibility and active business functions</h3>
+<p>Every installed add-on is categorised as compatible, incompatible, incompatible but uninstallable, or unknown. Active business functions are checked against the target release. <em>Action:</em> treat incompatible items as blockers. SAP's overview states that incompatible add-ons block the conversion during the Software Update Manager run, and that incompatible business functions block it too. Contact third-party vendors early for "unknown" add-ons.</p>
+
+<h3>Custom code analysis</h3>
+<p>A first-pass view of how your custom code is affected, by category, with an indication of where ATC quick fixes can automate changes. If you used the Custom Code Migration app, it also shows which code is in scope (used) and out of scope (unused and deletable). <em>Action:</em> use it to size the work and to agree the decommissioning of unused code, then do the detailed analysis in the Custom Code Migration app.</p>
+
+<h3>Customer Vendor Integration analysis</h3>
+<p>The number of customers, vendors and contact persons, how many are already Business Partners, the data quality issues found, and custom fields that need the Business Partner UI to be enhanced. <em>Action:</em> all of these must be synchronised before the conversion, so this usually becomes its own workstream.</p>
+
+<h3>Integration</h3>
+<p>An inventory of IDocs, RFCs and BAPIs, web services, OData services, BW extractors, flat-file interfaces and SLT replication, with the ones most likely to be affected highlighted. <em>Action:</em> hand it to the integration team as the starting inventory. If you also run SAP PI/PO, read our guide to <a href="/blog/sap-pi-po-end-of-maintenance/">SAP PI/PO end of maintenance</a>.</p>
+
+<h3>Financial data quality</h3>
+<p>Inconsistencies in the general ledger, asset accounting and material ledger, shown as a heatmap by fiscal year and company code. Each inconsistency is categorised: A, standard automated correction available; B, manual correction available; C, contact SAP Support; D, system-specific correction required. <em>Action:</em> resolve these before conversion. Finance data is migrated into the <a href="/blog/universal-journal-acdoca/">universal journal (ACDOCA)</a> after the technical conversion, and inconsistencies cause problems there.</p>
+
+<h3>Sizing and data volume management</h3>
+<p>An initial target size based on the ABAP on SAP HANA sizing report, the top 20 database tables, and archiving potential by document type based on the past 12 and 24 months. <em>Action:</em> use it to plan hardware or the cloud subscription, and to decide what to archive before converting.</p>
+
+<h3>Planned downtime calculator</h3>
+<p>Estimated durations for each phase of the business downtime, based on empirical and reference values. It applies to a standard conversion with the Software Update Manager within a single data centre. <em>Action:</em> if the estimate is too long, evaluate downtime-optimised conversion and archiving; then measure real runtimes in a test conversion, because the calculator is only an estimate.</p>
+
+<h3>App availability and recommended Fiori apps</h3>
+<p>Which transactions and apps you use are deprecated, unavailable or have a successor, and which SAP Fiori apps match your transaction usage. <em>Action:</em> feed both into the role design and training plan.</p>
+
+<h2>Readiness Check versus the Simplification Item Check</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>SAP Readiness Check</th><th>Simplification Item Check</th></tr></thead>
+  <tbody>
+    <tr><th>Type</th><td>Cloud-based self-service</td><td>Report /SDF/RC_START_CHECK in SAP GUI</td></tr>
+    <tr><th>Mandatory</th><td>No, but highly recommended</td><td>Yes</td></tr>
+    <tr><th>Called by SUM</th><td>No</td><td>Yes</td></tr>
+    <tr><th>Scope</th><td>Simplification items, custom code, add-ons, business functions, sizing, integration, Fiori and more</td><td>Simplification item relevance and consistency</td></tr>
+    <tr><th>Main use</th><td>Planning and tracking the project</td><td>Fixing consistency errors up to the downtime</td></tr>
+  </tbody>
+</table></div>
+<p>The comparison follows SAP's <a href="https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf">Conversion Guide for SAP S/4HANA 2025</a>, which says the two serve different purposes and are both required.</p>
+
+<h2>Turning results into a plan</h2>
+<ol>
+  <li><strong>Hold a review workshop</strong> per area: finance, logistics, development, Basis and integration.</li>
+  <li><strong>Separate blockers from work:</strong> incompatible add-ons and business functions, unconverted Business Partners and financial inconsistencies come first.</li>
+  <li><strong>Turn activities into tasks.</strong> With SAP Cloud ALM, you can create follow-ups directly from Readiness Check findings and manage them in your project.</li>
+  <li><strong>Estimate and sequence</strong> the work, using the effort rankings as a starting point and expert judgement where SAP flags it.</li>
+  <li><strong>Re-run</strong> after major clean-up steps and before each test conversion.</li>
+</ol>
+<p>SAP describes the check as a high-level planning tool, not a guarantee of completeness. Combine it with a sandbox conversion, which shows what the Software Update Manager actually rejects in your system.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Running it on the wrong system.</strong> A development or outdated copy hides real usage and data volumes.</li>
+  <li><strong>Using old preparation notes.</strong> Always start from the current version of SAP Note 2913617.</li>
+  <li><strong>Treating it as a report, not a backlog.</strong> The value is in the follow-up, not the PDF.</li>
+  <li><strong>Skipping the custom code upload.</strong> Without it, the biggest effort driver in many projects is missing.</li>
+  <li><strong>Choosing the wrong scenario,</strong> for example data profiling instead of the S/4HANA conversion scenario.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Readiness Check is included in standard support for customers on SAP maintenance, via SAP for Me or SAP Cloud ALM.</li>
+  <li>Prepare with SAP Note 2913617, collect data from production or a recent copy, and include the custom code results.</li>
+  <li>Read it as a backlog: blockers, mandatory activities, CVI, financial data quality and custom code first.</li>
+  <li>It complements, and does not replace, the mandatory Simplification Item Check and a test conversion.</li>
+</ul>
+<p>If you would like an experienced team to run or interpret your Readiness Check, see our <a href="/services/sap-s4hana-migration/">S/4HANA migration services</a> or <a href="/contact/">contact us</a>.</p>

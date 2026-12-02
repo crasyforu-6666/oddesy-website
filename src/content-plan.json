@@ -125,7 +125,9 @@
    "category": "Migration",
    "intent": "informational",
    "services": "sap-s4hana-migration",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-readiness-check",
+   "published": "2026-12-02"
   },
   {
    "keyword": "sap wm end of support stock room management",

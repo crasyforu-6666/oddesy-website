@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABAP Cloud vs Classic ABAP: What Changes for Developers</title>
+<meta name="description" content="ABAP Cloud vs classic ABAP explained: language versions, released APIs, RAP, tools, where each applies, the clean core levels A to D and how to migrate.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/abap-cloud-vs-classic-abap/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="ABAP Cloud vs Classic ABAP: What Changes for Developers">
+<meta property="og:description" content="ABAP Cloud vs classic ABAP explained: language versions, released APIs, RAP, tools, where each applies, the clean core levels A to D and how to migrate.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/abap-cloud-vs-classic-abap/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=b01d1ddf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "telephone": "+00 0000 000000", "address": {"@type": "PostalAddress", "streetAddress": "Your street address, City, State, Postal code, Country", "addressLocality": "Your City", "addressCountry": "Your Country"}, "sameAs": ["https://www.linkedin.com/"], "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Development & BTP", "item": "https://oddesyconsultingandservices.com/blog/category/development-btp/"}, {"@type": "ListItem", "position": 4, "name": "ABAP Cloud vs Classic ABAP: What Changes…", "item": "https://oddesyconsultingandservices.com/blog/abap-cloud-vs-classic-abap/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ABAP Cloud vs Classic ABAP: What Changes for Developers", "description": "ABAP Cloud vs classic ABAP explained: language versions, released APIs, RAP, tools, where each applies, the clean core levels A to D and how to migrate.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "url": "https://oddesyconsultingandservices.com/blog/abap-cloud-vs-classic-abap/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/abap-cloud-vs-classic-abap/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Development & BTP", "keywords": "abap cloud vs classic abap", "wordCount": 1236}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between ABAP Cloud and classic ABAP?", "acceptedAnswer": {"@type": "Answer", "text": "ABAP Cloud is a development model built on the language version ABAP for Cloud Development, released SAP APIs, the ABAP RESTful application programming model and ABAP Development Tools for Eclipse. Classic ABAP uses the Standard ABAP language version, with access to the full language and to unreleased SAP objects."}}, {"@type": "Question", "name": "Can I still use classic ABAP in S/4HANA?", "acceptedAnswer": {"@type": "Answer", "text": "In SAP S/4HANA Cloud Private Edition and on-premise S/4HANA, yes: ABAP Cloud and classic ABAP coexist and you choose per development object. In SAP BTP ABAP environment and S/4HANA Cloud Public Edition, ABAP Cloud is the only option."}}, {"@type": "Question", "name": "Is classic ABAP code automatically bad for clean core?", "acceptedAnswer": {"@type": "Answer", "text": "No. Under SAP's clean core level concept, classic ABAP that only uses released or classic APIs can reach Level B, which SAP treats as compliant. Code that accesses internal objects is Level C, and modifications or write access to SAP tables are Level D."}}, {"@type": "Question", "name": "Do I need SAP GUI for ABAP Cloud development?", "acceptedAnswer": {"@type": "Answer", "text": "No. ABAP Cloud development is done exclusively in ABAP Development Tools for Eclipse. Dynpros and Web Dynpro are not part of ABAP Cloud; user interfaces are built with SAP Fiori on top of RAP services."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/development-btp/">Development &amp; BTP</a></li><li aria-current="page">ABAP Cloud vs Classic ABAP: What Changes…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Development &amp; BTP &middot; 6 min read</p>
+  <h1>ABAP Cloud vs Classic ABAP: What Changes for Developers</h1>
+  <p class="lead">ABAP Cloud is SAP&#x27;s development model for upgrade-stable extensions: a restricted language version, released APIs, RAP and ADT. Here is how it differs from classic ABAP, where each applies and how the clean core levels change the picture.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-11-30">30 Nov 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>ABAP Cloud is not a new language.</strong> It is a development model built on ABAP: a restricted language version called <em>ABAP for Cloud Development</em>, access only to SAP objects that are released for it, the ABAP RESTful application programming model (RAP) for building services, and ABAP Development Tools (ADT) for Eclipse as the only IDE. Classic ABAP, now called <em>Standard ABAP</em>, keeps the full language and lets you use any SAP object. The point of ABAP Cloud is upgrade stability: if your extension only uses released interfaces, SAP can upgrade the system without breaking it.</p>
+
+<h2>ABAP Cloud and classic ABAP side by side</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Classic ABAP</th><th>ABAP Cloud</th></tr></thead>
+  <tbody>
+    <tr><th>Language version</th><td>Standard ABAP</td><td>ABAP for Cloud Development (and ABAP for Key Users)</td></tr>
+    <tr><th>Access to SAP objects</th><td>Any object, released or not</td><td>Only objects released for cloud development</td></tr>
+    <tr><th>Database access</th><td>SELECT on SAP tables allowed</td><td>No direct SELECT on SAP tables; use released CDS views</td></tr>
+    <tr><th>User interface</th><td>Dynpro, Web Dynpro, SAP GUI lists</td><td>SAP Fiori on RAP services; Dynpro and Web Dynpro not allowed</td></tr>
+    <tr><th>Programming model</th><td>Any (reports, function modules, BAdIs, and so on)</td><td>RAP for transactional apps, ABAP analytics for analytical scenarios</td></tr>
+    <tr><th>IDE</th><td>ABAP Workbench (SE80) or ADT</td><td>ADT for Eclipse only</td></tr>
+    <tr><th>Available in</th><td>S/4HANA on-premise and Private Edition</td><td>All S/4HANA editions and SAP BTP ABAP environment</td></tr>
+  </tbody>
+</table></div>
+<p>The comparison is based on SAP's training material on the <a href="https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/exploring-the-abap-cloud-development-model_cd64db9d-409e-4f09-8ffa-3597a3cf3960">ABAP Cloud development model</a>.</p>
+
+<h2>The building blocks of ABAP Cloud</h2>
+<p>SAP lists five components:</p>
+<ul>
+  <li><strong>A cloud-optimised language:</strong> ABAP for Cloud Development, a language version that removes keywords and techniques unsuited to the cloud.</li>
+  <li><strong>Cloud-native programming models:</strong> RAP for transactional business objects and services, and ABAP analytics for analytical scenarios such as integration with SAP Analytics Cloud.</li>
+  <li><strong>Platform services:</strong> reuse services such as number ranges and application jobs, identity and access management, and connectivity.</li>
+  <li><strong>S/4HANA integration:</strong> released business APIs, extension points and events.</li>
+  <li><strong>Tools:</strong> ABAP Development Tools for Eclipse, which checks compliance through the compiler, the runtime and the ABAP test cockpit.</li>
+</ul>
+
+<h2>What you cannot do in ABAP Cloud</h2>
+<p>SAP gives several examples of what the restricted language version prohibits:</p>
+<ul>
+  <li><strong>Obsolete statements</strong>, such as <code>TABLES</code>.</li>
+  <li><strong>Dynpros and Web Dynpro.</strong> User interfaces are built with SAP Fiori on REST services created with RAP.</li>
+  <li><strong>Direct SELECTs on SAP tables.</strong> You read data through Core Data Services (CDS) views that SAP has released.</li>
+  <li><strong>Unreleased SAP objects.</strong> Using a class, function module, table or view that is not released for cloud development causes a check error.</li>
+</ul>
+<p>Every development object is assigned a language version when it is created: Standard ABAP, ABAP for Cloud Development or ABAP for Key Users. That explicit assignment is what allows the system to check compliance.</p>
+
+<h2>Where each model applies</h2>
+<ul>
+  <li><strong>SAP BTP ABAP environment and S/4HANA Cloud Public Edition:</strong> ABAP Cloud is the default and only option.</li>
+  <li><strong>S/4HANA Cloud Private Edition and on-premise S/4HANA:</strong> ABAP Cloud and classic ABAP coexist, and you choose which to use for each development. If you are still choosing an edition, our comparison of <a href="/blog/s4hana-public-vs-private-cloud/">S/4HANA Cloud Public and Private Edition</a> explains how extensibility differs.</li>
+</ul>
+<p>SAP describes this as "evolution not revolution": existing classic code does not have to be rewritten, but new development should use ABAP Cloud wherever possible.</p>
+
+<h2>Clean core levels: classic ABAP is not automatically "dirty"</h2>
+<p>In August 2025, SAP replaced its original three-tier extensibility model with the <strong>clean core level concept</strong>, a four-level maturity model (<a href="https://news.sap.com/2025/08/extend-sap-s4hana-cloud-right-way-clean-clear/">SAP News</a>). This matters for the ABAP Cloud versus classic debate, because the levels judge what an extension <em>uses</em>, not only which language version it is written in.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Level</th><th>What it uses</th><th>Clean core status</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td>Only released APIs and extension points: ABAP Cloud on-stack, or SAP BTP side-by-side</td><td>Fully compliant</td></tr>
+    <tr><td>B</td><td>Released APIs plus SAP's "classic APIs", such as well-established BAPIs, user exits, BAdIs and the ALV grid</td><td>Compliant</td></tr>
+    <tr><td>C</td><td>SAP internal objects not intended for customer use</td><td>Partially compliant; manage the upgrade risk</td></tr>
+    <tr><td>D</td><td>Not recommended techniques, such as modifications, write access to SAP tables or implicit enhancements</td><td>Not clean</td></tr>
+  </tbody>
+</table></div>
+<p>According to SAP's training on <a href="https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487">clean core extensibility best practices</a>, an extension is rated by the lowest-ranked technology it uses. Classic ABAP written in Standard ABAP can be Level B if it only references classic or released APIs; SAP's example is a wrapper around <code>BAPI_PO_CREATE1</code> or an ALV report built on <code>CL_GUI_ALV_GRID</code>. SAP also states that code built as Tier 2 wrappers under the old model does not necessarily need to be migrated.</p>
+<p>Level A is the target for new development, and SAP notes that it aligns with the development approach of S/4HANA Cloud Public Edition. For background on the principle itself, see our article on <a href="/blog/sap-clean-core-explained/">SAP clean core</a>.</p>
+
+<h2>What changes for developers day to day</h2>
+<ul>
+  <li><strong>Tools:</strong> move from SE80 to ADT for Eclipse. ABAP Cloud work cannot be done in the ABAP Workbench.</li>
+  <li><strong>Data access:</strong> start from released CDS views instead of SAP tables. Learn where to find released objects in ADT and in the SAP Business Accelerator Hub.</li>
+  <li><strong>Application design:</strong> build business objects with RAP (a CDS data model, transactional behaviour and a service to expose it) and Fiori elements UIs, instead of reports and Dynpro screens.</li>
+  <li><strong>Extension points:</strong> use released BAdIs and extension points, or key user extensibility for smaller changes.</li>
+  <li><strong>Quality gates:</strong> the ABAP test cockpit is the main tool for checking clean core compliance in custom code.</li>
+  <li><strong>AI assistance:</strong> Joule for Developers can generate and explain ABAP code and CDS views in ADT; see <a href="/blog/what-is-sap-joule/">what SAP Joule is</a>.</li>
+</ul>
+
+<h2>How to move from classic ABAP to ABAP Cloud</h2>
+<ol>
+  <li><strong>Make ADT the standard IDE</strong> for the whole team, even for classic work.</li>
+  <li><strong>Set a rule for new development:</strong> ABAP Cloud (Level A) by default; classic only with a documented reason.</li>
+  <li><strong>Inventory existing custom code</strong> and classify it by clean core level using ATC checks. Remove unused code first.</li>
+  <li><strong>Prioritise Level C and D code</strong> for clean-up: replace modifications and table writes with released APIs or extension points where possible.</li>
+  <li><strong>Wrap where needed:</strong> if a released API does not exist, a wrapper around a classic API keeps the consuming code at a higher level.</li>
+  <li><strong>Train developers</strong> in CDS, RAP and Fiori elements, which are the biggest skill changes.</li>
+</ol>
+<p>During an S/4HANA conversion, this work fits naturally into the custom code phase described in our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a>.</p>
+
+<h2>Common misunderstandings</h2>
+<ul>
+  <li><strong>"ABAP Cloud only runs on BTP."</strong> It also runs on-stack in every S/4HANA edition.</li>
+  <li><strong>"We must rewrite all classic code."</strong> No. Existing code can stay; the levels tell you where to focus.</li>
+  <li><strong>"Classic ABAP is always Level D."</strong> Only modifications, table writes and other not-recommended techniques are Level D.</li>
+  <li><strong>"ABAP Cloud cannot do anything real."</strong> It covers transactional, analytical and integration scenarios; the limit is mainly which SAP objects are released.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>ABAP Cloud is a development model: ABAP for Cloud Development, released APIs, RAP, ABAP analytics and ADT.</li>
+  <li>It is the only option in BTP ABAP environment and Public Edition, and coexists with classic ABAP in Private Edition and on-premise.</li>
+  <li>The clean core levels A to D replaced the three-tier model and rate extensions by what they use, so well-built classic code can still be compliant.</li>
+  <li>Make ABAP Cloud the default for new work and clean up Level C and D code over time.</li>
+</ul>
+<p>If you need developers who know RAP and ABAP Cloud, or help assessing your custom code, see our <a href="/services/sap-btp-development/">SAP BTP development services</a> or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is the difference between ABAP Cloud and classic ABAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>ABAP Cloud is a development model built on the language version ABAP for Cloud Development, released SAP APIs, the ABAP RESTful application programming model and ABAP Development Tools for Eclipse. Classic ABAP uses the Standard ABAP language version, with access to the full language and to unreleased SAP objects.</p></details><details><summary>Can I still use classic ABAP in S/4HANA?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>In SAP S/4HANA Cloud Private Edition and on-premise S/4HANA, yes: ABAP Cloud and classic ABAP coexist and you choose per development object. In SAP BTP ABAP environment and S/4HANA Cloud Public Edition, ABAP Cloud is the only option.</p></details><details><summary>Is classic ABAP code automatically bad for clean core?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. Under SAP&#x27;s clean core level concept, classic ABAP that only uses released or classic APIs can reach Level B, which SAP treats as compliant. Code that accesses internal objects is Level C, and modifications or write access to SAP tables are Level D.</p></details><details><summary>Do I need SAP GUI for ABAP Cloud development?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. ABAP Cloud development is done exclusively in ABAP Development Tools for Eclipse. Dynpros and Web Dynpro are not part of ABAP Cloud; user interfaces are built with SAP Fiori on top of RAP services.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-s4hana-implementation/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg>SAP S/4HANA Implementation</a></li><li><a href="/services/sap-btp-development/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>SAP BTP &amp; Custom Development</a></li></ul></div>
+    
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/sap-clean-core-explained/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>3 min read</span></div>
+  <h3>SAP Clean Core Explained: What It Means and Why It Matters</h3><p>Clean core is the principle behind upgrade-friendly SAP systems. Here&#x27;s what it means in practice and how to move towards it, step by step.</p>
+  <span class="post-foot"><time datetime="2026-11-07">7 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-ams-pricing-models/">
+  <div class="post-meta"><span class="tag">Support &amp; Operations</span><span>6 min read</span></div>
+  <h3>SAP AMS Pricing Models Compared: Retainer, Tickets or Outcomes</h3><p>How SAP application management services are typically priced, what each model rewards, where the risks sit, and what to put in the contract, including how AMS fits with SAP&#x27;s own support and RISE with SAP.</p>
+  <span class="post-foot"><time datetime="2026-12-04">4 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-readiness-check/">
+  <div class="post-meta"><span class="tag">Migration</span><span>7 min read</span></div>
+  <h3>SAP Readiness Check for SAP S/4HANA: How to Run It and How to Read the Results</h3><p>SAP Readiness Check analyses your ECC system against S/4HANA and turns the findings into a scoped, prioritised starting point for a conversion. Here is how to run it and what to do with each section of the results.</p>
+  <span class="post-foot"><time datetime="2026-12-02">2 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      <a class="social" href="https://www.linkedin.com/" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      <li><a href="tel:+000000000000"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>+00 0000 000000</a></li>
+      <li><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Your street address, City, State, Postal code, Country</span></li></ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=9ad8ba4d" defer></script>
+</body>
+</html>

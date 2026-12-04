@@ -135,7 +135,8 @@
    "category": "Logistics & Supply Chain",
    "intent": "informational",
    "services": "sap-s4hana-migration",
-   "status": "todo"
+   "status": "skipped",
+   "reason": "Overlaps heavily with sap-ewm-vs-wm, which already covers LE-WM end of support, Stock Room Management and EWM options"
   },
   {
    "keyword": "sap ams pricing models",
@@ -143,7 +144,9 @@
    "category": "Support & Operations",
    "intent": "commercial",
    "services": "sap-support-ams",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-ams-pricing-models",
+   "published": "2026-12-04"
   },
   {
    "keyword": "business partner cvi s/4hana",

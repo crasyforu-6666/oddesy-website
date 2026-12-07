@@ -10,7 +10,7 @@
   --bg: #fbfbfd;
   --soft: #f3f4f9;
   --white: #fff;
-  --brand: #4f6bff;
+  --brand: #3d5af1;
   --brand-2: #8b5cf6;
   --brand-3: #22d3ee;
   --grad: linear-gradient(120deg, #6d84ff 0%, #a07bff 45%, #49dcf2 100%);
@@ -59,7 +59,7 @@ h1 em, h2 em { background: var(--grad); -webkit-background-clip: text; backgroun
 .btn:active { transform: scale(.98); }
 .btn-sm { height: 42px; padding: 0 18px; font-size: .92rem; }
 .btn-block { width: 100%; }
-.btn-glow { color: #fff; background: linear-gradient(120deg, #4f6bff, #7c5cff); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 10px 30px -8px rgba(99,102,241,.7); }
+.btn-glow { color: #fff; background: linear-gradient(120deg, #3d5af1, #6a4bef); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 10px 30px -8px rgba(99,102,241,.7); }
 .btn-glow:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 16px 40px -8px rgba(99,102,241,.85); }
 .btn-ghost { --b: rgba(255,255,255,.18); color: var(--on-dark); background: rgba(255,255,255,.04); backdrop-filter: blur(8px); }
 .btn-ghost:hover { color: #fff; background: rgba(255,255,255,.1); }
@@ -537,3 +537,6 @@ h1 em, h2 em { background: var(--grad); -webkit-background-clip: text; backgroun
 .pager a:hover { background: var(--ink); color: #fff; }
 .side-train p { color: var(--muted); font-size: .94rem; margin: 0 12px 14px; }
 .side-train .btn { width: calc(100% - 0px); }
+
+/* Spam trap: hidden from people, left empty by real visitors */
+.hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }

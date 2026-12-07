@@ -34,6 +34,7 @@ and creates a `CNAME` file for GitHub Pages.
 | `/careers/` | Careers |
 | `/contact/` | Contact form |
 | `/privacy-policy/` | Privacy policy (template, have it reviewed) |
+| `/terms/` | Terms of use (template, have it reviewed) |
 
 To add a service, copy one entry in `SERVICES` in `content.py`, change the slug and text, and rebuild.
 It automatically appears in the menu, footer, services hub, sitemap and "related services".

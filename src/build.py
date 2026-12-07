@@ -30,6 +30,11 @@ def ver(rel):
     return hashlib.md5((SRC / "assets" / rel).read_bytes()).hexdigest()[:8]
 e = html.escape
 
+# Contact details still set to template placeholders in content.py are hidden until replaced.
+HAS_PHONE = bool(SITE.get("phone")) and "0000" not in SITE["phone"]
+HAS_ADDRESS = bool(SITE.get("address")) and not SITE["address"].lower().startswith("your ")
+HAS_LINKEDIN = SITE.get("linkedin", "").rstrip("/") not in ("", "https://www.linkedin.com", "https://linkedin.com")
+
 # --------------------------------------------------------------------------
 # Icons (24x24 stroke icons drawn for this site)
 ICONS = {
@@ -144,18 +149,18 @@ def footer_html():
       <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
       <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
       <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
-      <a class="social" href="{e(SITE["linkedin"])}" rel="noopener" aria-label="LinkedIn">{icon("linkedin")}</a>
+      {f'<a class="social" href="{e(SITE["linkedin"])}" rel="noopener" aria-label="LinkedIn">{icon("linkedin")}</a>' if HAS_LINKEDIN else ""}
     </div>
     <div><h2 class="footer-h">Services</h2><ul>{svc}</ul></div>
     <div><h2 class="footer-h">Company</h2><ul>
       <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
       <li><a href="/blog/">Blog</a></li><li>{TRAINING_LINK}</li>
       <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
-      <li><a href="/privacy-policy/">Privacy</a></li></ul></div>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
     <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
       <li><a href="mailto:{e(SITE["email"])}">{icon("mail")}{e(SITE["email"])}</a></li>
-      <li><a href="tel:{e(SITE["phone_link"])}">{icon("phone")}{e(SITE["phone"])}</a></li>
-      <li><span>{icon("pin")}{e(SITE["address"])}</span></li></ul></div>
+      {f'<li><a href="tel:{e(SITE["phone_link"])}">{icon("phone")}{e(SITE["phone"])}</a></li>' if HAS_PHONE else ""}
+      {f'<li><span>{icon("pin")}{e(SITE["address"])}</span></li>' if HAS_ADDRESS else ""}</ul></div>
   </div>
   <div class="container footer-bottom">
     <p>&copy; {year} {e(SITE["name"])}</p>
@@ -180,16 +185,21 @@ def breadcrumbs(trail):
 
 
 def org_schema():
-    return {
+    org = {
         "@context": "https://schema.org", "@type": "ProfessionalService",
         "@id": BASE + "/#organization", "name": SITE["name"], "url": BASE + "/",
         "logo": BASE + "/assets/img/logo-mark.svg", "image": BASE + "/assets/img/og-image.png",
-        "email": SITE["email"], "telephone": SITE["phone"],
-        "address": {"@type": "PostalAddress", "streetAddress": SITE["address"],
-                    "addressLocality": SITE["city"], "addressCountry": SITE["country"]},
-        "sameAs": [SITE["linkedin"]],
+        "email": SITE["email"],
         "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"],
     }
+    if HAS_PHONE:
+        org["telephone"] = SITE["phone"]
+    if HAS_ADDRESS:
+        org["address"] = {"@type": "PostalAddress", "streetAddress": SITE["address"],
+                          "addressLocality": SITE["city"], "addressCountry": SITE["country"]}
+    if HAS_LINKEDIN:
+        org["sameAs"] = [SITE["linkedin"]]
+    return org
 
 
 def faq_schema(faq):
@@ -227,10 +237,11 @@ def page(path, title, description, body, active="", schemas=(), cta=True, og_typ
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{e(SITE["name"])} Blog" href="/blog/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v={ver("fonts/fonts.css")}">
 <link rel="stylesheet" href="/assets/css/site.css?v={ver("css/site.css")}">
 {ld}
 </head>
@@ -262,7 +273,8 @@ def page_hero(crumbs_html, eyebrow, h1, lead, cta=True, accent=None):
     if accent and accent in h1:
         title = e(h1).replace(e(accent), f"<em>{e(accent)}</em>", 1)
     btns = (f'<div class="hero-actions"><a href="/contact/" class="btn btn-glow">Talk to an SAP expert {icon("arrow-ur")}</a>'
-            f'<a href="tel:{e(SITE["phone_link"])}" class="btn btn-ghost">{icon("phone")}{e(SITE["phone"])}</a></div>') if cta else ""
+            + (f'<a href="tel:{e(SITE["phone_link"])}" class="btn btn-ghost">{icon("phone")}{e(SITE["phone"])}</a>' if HAS_PHONE else "")
+            + '</div>') if cta else ""
     return f'''<section class="page-hero dark">{AURORA}<div class="container hero-inner">
   {crumbs_html}
   <p class="pill"><span class="dot"></span>{e(eyebrow)}</p>
@@ -753,7 +765,7 @@ def build_service(s):
     <div class="side-box side-cta">{AURORA}<div class="rel"><h2 class="side-h">Need advice?</h2>
       <p>Speak to a senior SAP consultant about your project.</p>
       <a href="/contact/" class="btn btn-light btn-block">Contact us {icon("arrow-ur")}</a>
-      <a class="side-phone" href="tel:{e(SITE["phone_link"])}">{icon("phone")}{e(SITE["phone"])}</a></div></div>
+      {f'<a class="side-phone" href="tel:{e(SITE["phone_link"])}">{icon("phone")}{e(SITE["phone"])}</a>' if HAS_PHONE else ""}</div></div>
   </aside>
 </div></section>
 <section class="section soft"><div class="container">
@@ -829,8 +841,8 @@ def build_contact():
     <p class="muted">Planning an S/4HANA move, need help with a live system, or want SAP experts on your team? Let's talk.</p>
     <ul class="contact-cards">
       <li class="spot"><span class="tile">{icon("mail")}</span><div><small>Email</small><a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a></div></li>
-      <li class="spot"><span class="tile">{icon("phone")}</span><div><small>Phone</small><a href="tel:{e(SITE["phone_link"])}">{e(SITE["phone"])}</a></div></li>
-      <li class="spot"><span class="tile">{icon("pin")}</span><div><small>Office</small><span>{e(SITE["address"])}</span></div></li>
+      {f'<li class="spot"><span class="tile">{icon("phone")}</span><div><small>Phone</small><a href="tel:{e(SITE["phone_link"])}">{e(SITE["phone"])}</a></div></li>' if HAS_PHONE else ""}
+      {f'<li class="spot"><span class="tile">{icon("pin")}</span><div><small>Office</small><span>{e(SITE["address"])}</span></div></li>' if HAS_ADDRESS else ""}
     </ul>
   </div>
   <form class="contact-form reveal" id="contact-form" novalidate>
@@ -846,6 +858,7 @@ def build_contact():
     <div class="field select"><select id="interest" name="interest">{options}<option>Something else</option></select><label for="interest">Service of interest</label></div>
     <div class="field"><textarea id="message" name="message" rows="5" placeholder=" " required></textarea><label for="message">How can we help? *</label></div>
     <button type="submit" class="btn btn-glow btn-block">Send message {icon("arrow-ur")}</button>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div></section>'''
@@ -866,7 +879,9 @@ def build_privacy():
   <h2>How we use it</h2>
   <p>We use this information only to respond to your enquiry, provide our services and, where you have agreed, keep you informed about relevant services. We do not sell personal data.</p>
   <h2>Cookies</h2>
-  <p>This website does not set marketing or tracking cookies. If analytics are added in future, this policy will be updated.</p>
+  <p>This website does not set cookies and does not use analytics or tracking. Fonts and all other files are served from this website, so your visit is not shared with third-party font or analytics providers. If analytics are added in future, this policy will be updated first.</p>
+  <h2>Contact form</h2>
+  <p>The contact form does not store your details on this website. When you submit it, your email app opens with the message ready to send, and we receive only what you choose to send.</p>
   <h2>Data retention</h2>
   <p>We keep enquiry data only as long as necessary for the purposes above or as required by law.</p>
   <h2>Your rights</h2>
@@ -874,6 +889,37 @@ def build_privacy():
 </div></section>'''
     page("/privacy-policy/", f"Privacy Policy | {SITE['name']}",
          f"Privacy policy for {SITE['name']}: what information we collect through this website and how we use it.",
+         body, "", [crumbs_ld], cta=False)
+
+
+def build_terms():
+    crumbs, crumbs_ld = breadcrumbs([("Terms of use", "/terms/")])
+    mail = f'<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>'
+    body = page_hero(crumbs, "Legal", "Terms of Use", f"The terms that apply when you use the {SITE['name']} website.", cta=False) + f'''
+<section class="section"><div class="container narrow prose">
+  <p><em>Last updated: {TODAY}. This is a starter template; please have it reviewed for your jurisdiction before relying on it.</em></p>
+  <h2>About these terms</h2>
+  <p>These terms apply to your use of this website, {e(SITE["domain"])}, operated by {e(SITE["name"])} ("we", "us"). By using the website you accept them. If you do not agree, please do not use the website.</p>
+  <h2>Information on this website</h2>
+  <p>The content of this website, including blog articles, is general information about SAP software and services. It is not professional advice for your specific situation. SAP products, licensing and maintenance terms change; always confirm details with SAP and your own advisers before making decisions. We aim to keep the content accurate and up to date but do not guarantee that it is complete, current or error-free.</p>
+  <h2>Our services</h2>
+  <p>Nothing on this website is an offer to provide services. Any consulting, support or staffing services are provided only under a separate written agreement, which takes precedence over these terms.</p>
+  <h2>Intellectual property</h2>
+  <p>The text, design and graphics on this website belong to us or our licensors. You may view and print pages for your own reference, and share links to them. You may not copy, republish or sell the content without our written permission.</p>
+  <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products and services mentioned are trademarks or registered trademarks of SAP SE in Germany and other countries. {e(SITE["short"])} is an independent consultancy and is not part of SAP SE.</p>
+  <h2>Links to other websites</h2>
+  <p>We link to other websites, such as SAP documentation, for further information. We are not responsible for their content or availability.</p>
+  <h2>Acceptable use</h2>
+  <p>You must not use this website in a way that breaks the law, harms the website or its users, or tries to gain unauthorised access to it. Do not use the contact form to send unsolicited marketing.</p>
+  <h2>Liability</h2>
+  <p>To the extent permitted by law, we are not liable for any loss arising from your use of, or reliance on, this website. Nothing in these terms limits liability that cannot be limited by law.</p>
+  <h2>Privacy</h2>
+  <p>How we handle personal information is described in our <a href="/privacy-policy/">privacy policy</a>.</p>
+  <h2>Changes and contact</h2>
+  <p>We may update these terms from time to time; the date above shows the latest version. Questions about these terms can be sent to {mail}.</p>
+</div></section>'''
+    page("/terms/", f"Terms of Use | {SITE['name']}",
+         f"Terms of use for the {SITE['name']} website: use of content, intellectual property, links, liability and how to contact us.",
          body, "", [crumbs_ld], cta=False)
 
 
@@ -908,7 +954,7 @@ def main():
     for s in SERVICES:
         build_service(s)
     build_blog()
-    build_industries(); build_careers(); build_contact(); build_privacy(); build_404()
+    build_industries(); build_careers(); build_contact(); build_privacy(); build_terms(); build_404()
     build_meta_files()
     print(f"Built {len(PAGES)} pages into {OUT}")
 

@@ -94,6 +94,7 @@
   if (!form) return;
   const cfg = window.ODDESY || {};
   const status = form.querySelector('.form-status');
+  const startedAt = Date.now();
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     status.className = 'form-status';
@@ -106,6 +107,11 @@
     });
     if (!ok) { status.textContent = 'Please complete the required fields with a valid email.'; status.classList.add('err'); return; }
     const data = Object.fromEntries(new FormData(form));
+    // Spam trap: bots fill the hidden "website" field; quietly ignore those submissions.
+    if (data.website) { form.reset(); status.textContent = 'Thank you.'; status.classList.add('ok'); return; }
+    delete data.website;
+    // Simple bot check: real visitors take more than a few seconds to fill in the form.
+    if (Date.now() - startedAt < 3000) { status.textContent = 'Please take a moment to check your message, then send it again.'; status.classList.add('err'); return; }
     if (cfg.formEndpoint) {
       try {
         const res = await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });

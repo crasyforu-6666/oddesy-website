@@ -1,0 +1,126 @@
+title: Business Partner and CVI in S/4HANA: A Practical Guide
+description: Business Partner and CVI conversion for S/4HANA explained step by step: preparation, number ranges, check reports, synchronisation and post-processing.
+h1: Business Partner and CVI Conversion in S/4HANA: A Practical Guide
+summary: Every customer, vendor and contact person must become a Business Partner before an ECC system can be converted to S/4HANA. Here is how Customer Vendor Integration works, the decisions to make, the reports to run and the mistakes to avoid.
+date: 2026-12-07
+updated: 2026-12-07
+category: Migration
+keyword: business partner cvi s/4hana
+services: sap-s4hana-migration
+faq: Is CVI mandatory for an S/4HANA conversion? || Yes. SAP's simplification item for the Business Partner approach (SAP Note 2265093) states that only SAP Business Suite customers with customer/vendor integration in place can move to S/4HANA through a system conversion, and that a system without it will be declined for the transition.
+faq: Do Business Partner numbers have to match customer and vendor numbers? || No. SAP recommends keeping the same numbers but states it is not mandatory. Identical numbers avoid confusion for users, but they are not always possible, for example when existing Business Partners already use an overlapping number range.
+faq: Can I still use XD01 or XK01 in S/4HANA? || No. Transaction BP is the single point of entry for customers and suppliers. Transactions such as XD01, XD02, XK01, VD01 and MK01 are redirected to BP, and some, such as XD06 and FK06, are obsolete.
+faq: Which reports check CVI readiness? || The main ones are CVI_UPGRADE_CHECK_RESOLVE for customizing checks per client, PRECHECK_UPGRADATION_REPORT for missing mapping and customizing entries, CVI_MIGRATION_PRECHK for master data consistency and CVI_FS_CHECK_CUSTOMIZING for checking CVI customizing in both directions.
+---
+<p><strong>Before an SAP ECC system can be converted to S/4HANA, every customer, vendor and contact person must exist as a Business Partner.</strong> The mechanism that links them is Customer Vendor Integration (CVI). It is not done by the conversion tools for you: it is a preparation project in the ECC system, with its own design decisions, check reports, data clean-up and synchronisation runs. SAP's simplification item for the Business Partner approach states plainly that a system where customer/vendor integration is not in place will be declined for the transition.</p>
+<p>This guide explains what changes, the decisions you need to make first, and the steps from preparation to post-processing. It follows SAP's own conversion documentation; where details depend on your release, it points you to the SAP Notes to check.</p>
+
+<h2>What changes with the Business Partner</h2>
+<p>In ECC, customers and vendors are separate master records with separate transactions. In S/4HANA, the Business Partner (BP) is the leading object. SAP's <a href="https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/latest/">Simplification List</a> item <em>S4TWL - Business Partner Approach</em> (SAP Note 2265093) describes BP as the "single point of entry to create, edit, and display master data for business partners, customers, and vendors."</p>
+<ul>
+  <li><strong>One record, several roles.</strong> A single Business Partner can hold customer and supplier roles, sharing general data such as name and addresses.</li>
+  <li><strong>Richer data.</strong> SAP lists multiple addresses with address usages, relationships, and time-dependent roles, addresses and bank data among the advantages.</li>
+  <li><strong>Transaction BP only.</strong> Transactions such as XD01, XD02, XD03, XK01, XK02, VD01, FD01 and MK01 are redirected to BP. Others, including XD06, FK06, VD06 and MK06, are obsolete.</li>
+  <li><strong>Account groups still matter.</strong> SAP's training on <a href="https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6">working with business partners</a> explains that the account group still exists in S/4HANA and is still needed, for example to determine partner functions in sales documents. CVI is the configured link between the Business Partner and the customer or vendor object.</li>
+</ul>
+<p>Each Business Partner also has a <strong>category</strong>: person, group or organisation. SAP's retail master data training notes that the category cannot be changed once the Business Partner is created, so it must be right at conversion. SAP's conversion guide describes a delivered enhancement implementation, <code>CVI_MAP_BP_CATEGORY</code>, for creating a Business Partner in a different category, for example a person instead of an organisation.</p>
+
+<h2>Decisions to make before you start</h2>
+<p>SAP's simplification item says that before you begin the conversion, you have to answer one question first: should the Business Partner ID and the customer or vendor ID be the same? It is recommended, not mandatory. Around that decision sit a few others.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Decision</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td>Same numbers or new numbers</td><td>Identical numbers avoid confusion when two numbers appear for the same partner in a transaction. They need number ranges that fit together.</td></tr>
+    <tr><td>Groupings per account group</td><td>Every customer and vendor account group needs a Business Partner grouping, which determines the BP number range.</td></tr>
+    <tr><td>BP roles per account group</td><td>Each account group must be mapped to the BP roles the converted records will receive.</td></tr>
+    <tr><td>Customers and vendors that are the same company</td><td>Decide whether they should become one Business Partner with both roles. Records with the same number for the same legal entity need special handling.</td></tr>
+    <tr><td>What to archive first</td><td>SAP recommends archiving customers and vendors with the deletion flag. Flagged records that are not archived must be converted too.</td></tr>
+    <tr><td>Custom fields</td><td>Custom fields on customer or vendor tables need the Business Partner user interface to be enhanced if you want to keep maintaining them.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>How number assignment works</h2>
+<p>Number ranges are where most CVI designs go wrong, so it helps to understand the mechanism. SAP's <a href="https://help.sap.com/doc/f2ca09fbcb444d0c906dedacc1775288/1610/en-US/loiocef3a8570239a30be10000000a44147b.pdf">Business Partner Conversion Activities guide</a> explains that the Business Partner (table BUT000), the customer (KNA1) and the supplier (LFA1) have independent number ranges. The BP grouping determines the Business Partner's number range; the account group determines the customer's or vendor's. CVI links the three.</p>
+<p>To carry existing customer and vendor numbers over to the Business Partner, the guide recommends:</p>
+<ol>
+  <li>Setting the numeric intervals of the Business Partner number ranges to <strong>external</strong> for the initial load, so the existing numbers can be taken over.</li>
+  <li>If the customer and vendor ranges are already disjoint, defining the BP ranges as a mirror image of them. If they overlap, designing the BP ranges so that as many numbers as possible can be reused.</li>
+  <li>After the synchronisation, changing the BP intervals back to internal and setting the customer and vendor ranges to external, so new records get identical numbers. In Customizing, the <em>Same Numbers</em> indicator is set in the number assignment for the direction BP to customer and supplier.</li>
+</ol>
+<p>Where a customer and a vendor share the same number but are different companies, one of them has to get a different BP number. And for the customer transformation, the guide notes that one number range must be set as the "Internal Standard Group", otherwise the Business Partner is not created.</p>
+
+<h2>Step 1: Prepare the ECC system</h2>
+<p>SAP's conversion guide lists six preparation tasks. In practice they become a checklist for the master data team and Basis:</p>
+<ol>
+  <li><strong>Implement the S/4HANA conversion pre-checks.</strong> SAP's simplification item lists SAP Notes 2211312, 2210486 and 2216176 for them.</li>
+  <li><strong>Archive</strong> customers and vendors with the deletion flag, where possible.</li>
+  <li><strong>Activate the business function CA_BP_SOA</strong>, which ensures the transfer of contact information for suppliers. If it does not exist in your system, SAP describes creating a customer business function with the switches VENDOR_SFWS_SC1 and VENDOR_SFWS_SC2.</li>
+  <li><strong>Check and integrate customer and vendor enhancements</strong>, such as custom fields (SAP Notes 2309153 and 1623809).</li>
+  <li><strong>Check the Customizing</strong> for CVI and the Business Partner, such as BP role categories, number assignments and tax number categories.</li>
+  <li><strong>Check data consistency</strong> with report <code>CVI_MIGRATION_PRECHK</code> and clean up the data.</li>
+</ol>
+<p>The data issues SAP lists are familiar to anyone who has looked at old master data: email addresses without an @ sign, wrong formats for postal codes, tax codes, bank keys and bank account numbers, missing account holders, non-existent tax and VAT values, and inconsistencies in the CVI link tables. Your <a href="/blog/sap-readiness-check/">SAP Readiness Check</a> results include a Customer Vendor Integration analysis that counts customers, vendors and contact persons, shows how many are already Business Partners, and groups data quality issues by check type, which makes it a good starting backlog.</p>
+
+<h2>Step 2: Configure CVI and run the check reports</h2>
+<p>Several reports check the configuration. They overlap, but each has a purpose:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Report</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>CVI_UPGRADE_CHECK_RESOLVE</code></td><td>Checks the required settings per client and offers fixes: tax classification, address number range, account groups, BP groupings, value mappings and industry keys, in both directions. It also gives access to the synchronisation cockpit and logs (SAP Note 2344034).</td></tr>
+    <tr><td><code>PRECHECK_UPGRADATION_REPORT</code></td><td>Finds missing mapping entries between customer and vendor data and BP data, and missing Customizing. Its CVI mapping and contact person mapping checks are mandatory (SAP Note 2211312).</td></tr>
+    <tr><td><code>CVI_MIGRATION_PRECHK</code></td><td>Checks master data consistency before the synchronisation.</td></tr>
+    <tr><td><code>CVI_FS_CHECK_CUSTOMIZING</code></td><td>Checks CVI Customizing in both directions, from customer and vendor to BP and back (transaction CVI_FS_CHECK_CUST, SAP Note 1623677).</td></tr>
+  </tbody>
+</table></div>
+<p>The core Customizing, according to SAP's conversion guide, includes:</p>
+<ul>
+  <li>Activating the synchronisation object BP and the synchronisation options from customer to BP and from vendor to BP.</li>
+  <li>Activating postprocessing orders for business processes CVI_01 (customer to BP) and CVI_02 (vendor to BP).</li>
+  <li>Assigning BP roles and a BP grouping to every customer and vendor account group.</li>
+  <li>Value mappings, for example for contact person departments and functions, legal forms, payment cards and industries, with matching entries on the Business Partner side.</li>
+  <li>Optional BAdIs for customer-specific mappings, such as form of address or bank details.</li>
+</ul>
+<p>The pre-check compares every customer (KNA1) and vendor (LFA1) with the mapping tables CVI_CUST_LINK and CVI_VEND_LINK, and every contact person (KNVK) with CVI_CUST_CT_LINK and CVI_VEND_CT_LINK. Contact persons are easy to forget, but they must be converted too.</p>
+
+<h2>Step 3: Synchronise with the cockpit</h2>
+<p>The data load runs in the synchronisation cockpit, transaction <code>MDS_LOAD_COCKPIT</code>. It creates a Business Partner for each customer and vendor, with general data, addresses, roles and bank details. Errors are reviewed in the postprocessing office, transaction <code>MDS_PPO2</code>, which you can also reach from the cockpit's monitor.</p>
+<p>A few points from SAP's guide that save time:</p>
+<ul>
+  <li><strong>Some checks can be bypassed during the load.</strong> A default BAdI implementation, <code>CVI_CUSTOM_MAPPER</code>, skips postal code, regional, tax jurisdiction code, mandatory field and country-specific checks in the direction customer or vendor to BP. Only the mandatory field suppression is logged. Treat this as a way to load the data, not a reason to skip the clean-up.</li>
+  <li><strong>Iterate.</strong> SAP's guide says to run the sequence, fix the Customizing or data, and repeat as needed. If a BP event fails because of a missing function module, it can be deactivated in transaction BUS7.</li>
+  <li><strong>Watch for duplicates of the same legal entity.</strong> If a customer and a vendor exist with the same number for the same company, the migration fails with the message that the BP already exists. SAP Note 954816 explains the fix.</li>
+  <li><strong>Reset afterwards.</strong> When the load is complete, use the Complete function in CVI_UPGRADE_CHECK_RESOLVE to restore the suppressed country-specific checks, and de-implement <code>CVI_CUSTOM_MAPPER</code>.</li>
+</ul>
+<p>How long this takes depends, according to SAP, on BP and CVI know-how, number ranges, Customizing consistency, data consistency, enhancements and data volume. That is why it should start early. Our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a> shows where it fits in the overall plan.</p>
+
+<h2>Step 4: Convert, then switch on the reverse direction</h2>
+<p>With every customer, vendor and contact person linked to a Business Partner, the technical conversion can run. The integration is bidirectional: SAP's simplification item states that after a successful conversion you have to activate post-processing for the direction Business Partner to customer and vendor. In the conversion guide, these are the postprocessing orders for business processes CVI_03 and CVI_04.</p>
+<p>From then on, users maintain everything in transaction BP, and CVI updates the customer and vendor tables in the background.</p>
+
+<h2>Interfaces and custom code</h2>
+<p>The Business Partner also changes how master data gets into the system:</p>
+<ul>
+  <li><strong>Interfaces.</strong> SAP's training states that IDocs or BAPIs for creating customers or vendors that do not call the CVI function <code>CVI_EI_INBOUND_MAIN</code> cannot be used any more. External applications that create or update Business Partners must call <code>RFC_CVI_EI_INBOUND_MAIN</code>.</li>
+  <li><strong>Between S/4HANA systems,</strong> SAP does not recommend the DEBMAS and CREMAS IDocs, because the Business Partner is the leading object. It points to Business Partner web services instead, and recommends IDocs only when the source system has customers or suppliers without Business Partners. Our <a href="/services/sap-integration/">SAP integration services</a> cover this redesign.</li>
+  <li><strong>Custom code</strong> that writes directly to the customer, vendor or BP tables should use the API class <code>CL_MD_BP_MAINTAIN</code> instead. Calls to the old transactions are redirected to BP automatically.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Assuming the conversion does it.</strong> The synchronisation must be complete in ECC before the technical conversion.</li>
+  <li><strong>Deciding number ranges late.</strong> Changing the approach after test loads means repeating them.</li>
+  <li><strong>Forgetting contact persons</strong> and records with the deletion flag.</li>
+  <li><strong>Leaving the bypass BAdI active</strong> after the load, so later records skip checks they should pass.</li>
+  <li><strong>Not activating the reverse direction</strong> after go-live, so changes in BP do not reach the customer and vendor records.</li>
+  <li><strong>Treating it as a technical task.</strong> Groupings, roles, duplicates and data clean-up need decisions from finance, sales and procurement.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>CVI is mandatory for an ECC to S/4HANA system conversion; a system without it is declined.</li>
+  <li>Decide on numbering, groupings and roles first. Identical numbers are recommended, not required.</li>
+  <li>Use the check reports, clean the data, then synchronise with MDS_LOAD_COCKPIT and repeat until every record is converted.</li>
+  <li>After the conversion, activate the direction BP to customer and vendor, and update interfaces that bypass CVI.</li>
+  <li>The details depend on your release: start from SAP Note 2265093 and the conversion document attached to it.</li>
+</ul>
+<p>Planning a conversion and want an experienced team for the Business Partner workstream? See our <a href="/services/sap-s4hana-migration/">S/4HANA migration services</a> or <a href="/contact/">contact us</a>.</p>

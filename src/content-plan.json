@@ -154,7 +154,9 @@
    "category": "Migration",
    "intent": "informational",
    "services": "sap-s4hana-migration",
-   "status": "todo"
+   "status": "published",
+   "slug": "business-partner-cvi-s4hana",
+   "published": "2026-12-07"
   },
   {
    "keyword": "how to become an sap consultant",

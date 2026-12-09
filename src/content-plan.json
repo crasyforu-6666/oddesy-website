@@ -164,7 +164,9 @@
    "category": "Careers & Skills",
    "intent": "informational",
    "services": "sap-staffing",
-   "status": "todo"
+   "status": "published",
+   "slug": "how-to-become-an-sap-consultant",
+   "published": "2026-12-09"
   },
   {
    "keyword": "sap integration suite vs pi po",

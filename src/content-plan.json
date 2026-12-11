@@ -174,7 +174,8 @@
    "category": "Integration",
    "intent": "commercial",
    "services": "sap-integration",
-   "status": "todo"
+   "status": "skipped",
+   "reason": "Overlaps heavily with sap-pi-po-end-of-maintenance (target options, migration tools, migration plan); cost comparison would need prices we cannot verify"
   },
   {
    "keyword": "grow with sap",
@@ -182,7 +183,9 @@
    "category": "Cloud & RISE",
    "intent": "informational",
    "services": "rise-with-sap, sap-s4hana-implementation",
-   "status": "todo"
+   "status": "published",
+   "slug": "grow-with-sap",
+   "published": "2026-12-11"
   },
   {
    "keyword": "embedded ewm vs decentralized ewm",

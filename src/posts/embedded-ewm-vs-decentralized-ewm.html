@@ -1,0 +1,104 @@
+title: Embedded EWM vs Decentralised EWM: Which Should You Choose?
+description: Embedded EWM vs decentralised EWM in S/4HANA compared: architecture, master data and delivery integration, multiple ERPs, operations and how to decide.
+h1: Embedded EWM vs Decentralised EWM: Which Should You Choose?
+summary: Embedded and decentralised EWM share the same application but differ in where it runs, how master data and deliveries reach it, and how it is operated. Here is what changes in practice and how to decide for each warehouse.
+date: 2026-12-14
+updated: 2026-12-14
+category: Logistics & Supply Chain
+keyword: embedded ewm vs decentralized ewm
+services: sap-s4hana-implementation
+faq: What is the difference between embedded and decentralised EWM? || Embedded EWM runs inside the SAP S/4HANA system that also runs finance, sales and procurement, and shares its master data. Decentralised EWM runs in a separate S/4HANA-based system used only for warehouse management, connected to one or more ERP systems that send it master data and deliveries.
+faq: Does embedded EWM still use qRFC and deliveries? || Largely, yes. SAP's training notes that embedded EWM is technically also a decentralised solution: inbound and outbound deliveries are still distributed from the ERP part of the system to the EWM part. Some processes, such as synchronised goods movements, work without deliveries, depending on the release.
+faq: Can one decentralised EWM serve several ERP systems? || Yes. SAP's integration guide states that multiple SAP ERP or SAP S/4HANA systems, or a mix of both, can be connected to a decentralised EWM on S/4HANA. Material numbers must be unique across those ERP systems, and business partner numbers too unless you map them with the Data Replication Framework.
+faq: How is master data transferred to decentralised EWM on S/4HANA? || Not with the Core Interface. Master data is sent with ALE and IDocs, or for business partners with the Data Replication Framework, which requires Customer/Vendor Integration in the sending ERP. In embedded EWM no transfer is needed because the master data is shared.
+---
+<p><strong>Embedded EWM runs inside your SAP S/4HANA system and shares its master data; decentralised EWM runs in a separate S/4HANA-based system dedicated to the warehouse, fed with master data and deliveries from one or more ERP systems.</strong> The warehouse functions are largely the same. What differs is the system landscape, how data reaches the warehouse, how many ERP systems it can serve, and how independently it can be run and upgraded. For most standard warehouses, embedded is the simpler choice; decentralised earns its extra system when a warehouse must be isolated, serve several ERPs or move ahead of the ERP migration.</p>
+<p>This guide goes deeper than our overview of <a href="/blog/sap-ewm-vs-wm/">SAP EWM vs WM</a>: it covers how each option works technically and what that means for projects and operations.</p>
+
+<h2>How each option works</h2>
+<p>EWM was originally built as a decentralised warehouse system on the SAP SCM platform. SAP's training on <a href="https://learning.sap.com/courses/exploring-business-processes-in-sap-ewm-for-sap-s-4hana-cloud-private-edition/introducing-sap-s4-hana-extended-warehouse-management">introducing S/4HANA EWM</a> explains that EWM 9.5 was the last release on SCM; its successor is based on S/4HANA and can be used embedded or decentralised. Since S/4HANA 1610, EWM is included in S/4HANA, so the embedded option needs no separate installation.</p>
+<ul>
+  <li><strong>Embedded EWM</strong> runs in the same S/4HANA system and client as MM, SD, PP and finance.</li>
+  <li><strong>Decentralised EWM</strong> is, in SAP's words in its <a href="https://help.sap.com/doc/cae0ee080f144ca08e969756db05ae90/2021/en-US/HTG_Integration_SAP_ERP_with_decEWM_on_S41909_V2_7.pdf">integration how-to guide</a>, "an SAP S/4HANA on premise system for EWM usage". The stock in its warehouses is not managed by active inventory management in that system and client, and the core logistics applications are not used there for that stock. The ERP stays in the central system.</li>
+</ul>
+<p>In SAP S/4HANA Cloud Private Edition both options exist under different names: SAP calls the decentralised option <em>extra-stack</em> and the embedded option <em>in-stack</em>. Warehouse management in S/4HANA Cloud Public Edition is based on EWM with a smaller scope.</p>
+<p>One point surprises many teams: <strong>embedded EWM is still decoupled internally.</strong> SAP's training states that embedded EWM is technically also a decentralised solution, so inbound and outbound deliveries are still distributed from one part of the system to the other. The exception is synchronised goods movement, available only in embedded EWM, and some processes can run without deliveries depending on the release. Expect queues and delivery monitoring in both options.</p>
+
+<h2>Side-by-side comparison</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Embedded EWM</th><th>Decentralised EWM on S/4HANA</th></tr></thead>
+  <tbody>
+    <tr><th>Systems</th><td>One S/4HANA system</td><td>Separate S/4HANA system for the warehouse, plus the ERP</td></tr>
+    <tr><th>Master data</th><td>Shared with the ERP; no transfer</td><td>Replicated with ALE/IDocs or, for business partners, the Data Replication Framework</td></tr>
+    <tr><th>Deliveries</th><td>Distributed internally between the ERP and EWM parts</td><td>Sent between systems with qRFC</td></tr>
+    <tr><th>Connected ERPs</th><td>Only its own S/4HANA</td><td>SAP ERP 6.0 EhP 3 or higher, S/4HANA, or several of them</td></tr>
+    <tr><th>Basic and advanced scope</th><td>Choose basic or advanced warehouse management per warehouse</td><td>See the release information note for your release</td></tr>
+    <tr><th>Release and upgrade</th><td>Upgraded with S/4HANA</td><td>Own system, so its upgrade can be planned separately</td></tr>
+    <tr><th>Private Edition name</th><td>In-stack</td><td>Extra-stack</td></tr>
+  </tbody>
+</table></div>
+<p>The exact functional differences change by release. SAP points to Note 1606493 for deployment best practices and to the release information notes for each release, for example Notes 3376453 (EWM in S/4HANA 2023) and 3376455 (decentralised EWM on S/4HANA 2023). Check the notes for your target release before deciding.</p>
+
+<h2>Master data: shared or replicated</h2>
+<p>This is the biggest practical difference. SAP's lesson on <a href="https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/transferring-master-data-from-sap-erp-to-sap-ewm">transferring master data from SAP ERP to SAP EWM</a> explains both models.</p>
+<h3>Embedded EWM</h3>
+<ul>
+  <li>Master data is not transferred but shared: materials, batches, customers and suppliers are the same objects the ERP uses, enhanced with EWM-specific data.</li>
+  <li>There is no location for the plant and so no location product. Supply chain units for the warehouse and shipping or receiving points are created manually.</li>
+  <li>The warehouse product is created manually or through slotting.</li>
+</ul>
+<h3>Decentralised EWM on S/4HANA</h3>
+<ul>
+  <li>The Core Interface (CIF), used for SCM-based EWM up to 9.5, cannot be used for master data, because the EWM part uses the ERP master data objects of its own S/4HANA system, which CIF cannot create.</li>
+  <li>Master data is sent with an <strong>ALE distribution model and IDocs</strong>: materials, customers, vendors and carriers, addresses, batches and the classification system.</li>
+  <li>Business partners can alternatively be sent with the <strong>Data Replication Framework (DRF)</strong>, which requires Customer/Vendor Integration in the sending ERP. If you are still on ECC, our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI conversion</a> explains what that involves.</li>
+  <li>With ALE, changes are picked up through change pointers, which are usually processed on a schedule. With DRF, business partner changes can be sent immediately when the ERP is ECC 6.0 EhP 7 or S/4HANA. Batches can be sent immediately via IDoc (SAP Note 2881061).</li>
+  <li>The plant has to be created in the decentralised EWM system as it is in the ERP.</li>
+</ul>
+<p>In practice, decentralised EWM adds a master data integration workstream: distribution models, reduced message types, partner profiles, filters, change pointer jobs and monitoring. SAP's how-to guide walks through each of these settings.</p>
+
+<h2>Deliveries and integration</h2>
+<p>For transaction data, SAP's integration guide states that EWM communicates with the ERP via queued remote function calls (qRFC), which allow parallel processing. In the ERP, the business function <code>LOG_LE_INTEGRATION</code> has to be active. Inbound and outbound deliveries, goods movements and confirmations travel through these queues.</p>
+<p>For a decentralised system, plan the operational side from the start: RFC users and destinations, logical systems and business systems, qRFC monitoring, and IDoc monitoring. SAP's guide lists the usual tools, including the warehouse monitor <code>/SCWM/MON</code>, which can show EWM-relevant IDocs, and transactions WE02, WE05, BD87 and SM58. Quality management for decentralised EWM has its own configuration guide, attached to SAP Note 2775887.</p>
+
+<h2>One EWM for several ERP systems</h2>
+<p>This is something only the decentralised option can do. SAP's integration guide states that you can connect multiple SAP ERP or S/4HANA systems, or a combination, to one decentralised EWM. There are two conditions to plan for:</p>
+<ul>
+  <li><strong>Materials</strong> must have different material numbers across the connected ERP systems, because ALE offers no material number mapping.</li>
+  <li><strong>Business partners</strong> must also be unique if distributed with ALE. With DRF, key mapping lets ERP systems with overlapping business partner numbers share one EWM.</li>
+</ul>
+<p>Shared distribution centres serving several company ERPs, or a group consolidating warehouses while its ERP landscape is still fragmented, are typical reasons to use this.</p>
+
+<h2>Timing your migration</h2>
+<p>Decentralised EWM on S/4HANA can be connected to SAP ERP 6.0 from enhancement package 3. That allows a warehouse to move to EWM before the ERP moves to S/4HANA, separating the warehouse change from the ERP conversion. Plan and test how the warehouse will be connected to the converted system with your partner and the release notes.</p>
+<p>Embedded EWM, by contrast, arrives with your S/4HANA system: the warehouse moves when the ERP moves, unless you keep LE-WM or Stock Room Management for a period. Check the end dates that apply to your current solution: SAP's training notes that LE-WM in S/4HANA is part of the compatibility scope, and that mainstream maintenance for SCM-based EWM 9.5 was planned to end in 2025. Our <a href="/blog/sap-ewm-vs-wm/">EWM vs WM guide</a> covers those deadlines.</p>
+
+<h2>How to decide, warehouse by warehouse</h2>
+<p>Start from embedded and move to decentralised only when there is a concrete reason. Ask these questions for each warehouse:</p>
+<ol>
+  <li><strong>Must the warehouse keep running when the ERP system is down or being upgraded?</strong> If yes, decentralised gives it its own system and maintenance window.</li>
+  <li><strong>Does it serve more than one ERP system?</strong> Only decentralised can do that.</li>
+  <li><strong>Must the warehouse go live before the ERP moves to S/4HANA?</strong> Decentralised can connect to ECC first.</li>
+  <li><strong>Is throughput or automation so demanding</strong> that you want to size and tune the warehouse system separately? Evaluate decentralised, and size both options.</li>
+  <li><strong>Do you need functions that differ between the options</strong> in your release? Check the release information notes.</li>
+  <li><strong>Can your team run the extra integration?</strong> Decentralised means another system to patch, monitor and keep in sync, plus a master data interface.</li>
+</ol>
+<p>If none of the first four apply, embedded is usually the better answer: one system, no master data replication, synchronised goods movements and a smaller support burden.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Assuming embedded means "no interfaces".</strong> Deliveries still flow through queues internally; plan monitoring either way.</li>
+  <li><strong>Underestimating master data replication</strong> in decentralised projects, especially change handling and batch and classification data.</li>
+  <li><strong>Overlapping numbers</strong> when connecting several ERP systems to one EWM.</li>
+  <li><strong>Choosing decentralised by habit</strong> because EWM 9.5 was decentralised, without a current business reason.</li>
+  <li><strong>Ignoring the release notes.</strong> Feature differences between the options change from release to release.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Both options run the same S/4HANA-based EWM; embedded shares the ERP system, decentralised has its own.</li>
+  <li>Embedded shares master data; decentralised replicates it with ALE/IDocs or DRF, and deliveries flow via qRFC.</li>
+  <li>Only decentralised can serve several ERP systems or connect to ECC ahead of an S/4HANA migration.</li>
+  <li>Default to embedded; choose decentralised for isolation, multiple ERPs or migration sequencing, and check the release notes for functional differences.</li>
+</ul>
+<p>Designing your S/4HANA warehouse landscape? See our <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a> and <a href="/services/sap-integration/">SAP integration services</a>, or <a href="/contact/">contact us</a>. If you want hands-on EWM training for your team, <a href="https://youronementor.com">youronementor.com</a> offers SAP MM and EWM training.</p>

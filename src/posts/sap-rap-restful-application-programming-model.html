@@ -1,0 +1,121 @@
+title: SAP RAP Explained: The ABAP RESTful Programming Model
+description: SAP RAP explained: the layers of a RAP application, behaviour definitions, managed and unmanaged implementation, draft, service bindings and how to start.
+h1: SAP RAP: The ABAP RESTful Application Programming Model Explained
+summary: RAP is SAP's programming model for building SAP Fiori apps and Web APIs in ABAP. Here is how a RAP application is built, layer by layer, how managed and unmanaged implementations differ, and how to get started.
+date: 2026-12-16
+updated: 2026-12-16
+category: Development & BTP
+keyword: sap rap restful application programming model
+services: sap-btp-development
+faq: What is SAP RAP? || RAP, the ABAP RESTful Application Programming Model, is SAP's framework for building OData services for SAP Fiori apps and Web APIs in ABAP. A RAP application is built from CDS data models, behaviour definitions and implementations, projections, a service definition and a service binding.
+faq: What is the difference between managed and unmanaged RAP? || In a managed business object, the RAP runtime handles the standard create, read, update and delete operations, the transactional buffer and the save to the database; you implement only actions, determinations and validations. In an unmanaged business object, your code implements all operations, the buffer and the save, which suits reusing existing logic that already has its own buffer.
+faq: Should I use OData V2 or V4 with RAP? || SAP's training recommends OData V4 wherever possible for transactional services. It notes that SAP Fiori does not support OData V4 without draft capabilities, so a transactional UI service on V4 needs a draft-enabled business object.
+faq: Do I need ABAP Development Tools for RAP? || Yes. RAP objects such as CDS views, behaviour definitions, service definitions and service bindings are created and edited in ABAP Development Tools for Eclipse, which SAP describes as the successor of the ABAP Workbench.
+---
+<p><strong>RAP, the ABAP RESTful Application Programming Model, is SAP's framework for building SAP Fiori apps and Web APIs in ABAP.</strong> You model the data with Core Data Services (CDS), describe what the business object can do in a behaviour definition, implement the logic in ABAP classes, and expose it as an OData service through a service definition and service binding. RAP runs on-premise and in the cloud, and it is the programming model at the centre of ABAP Cloud development.</p>
+<p>This guide explains the building blocks, the order in which you develop them, the implementation options and the decisions that trip up teams new to RAP. If you want the wider context first, read our comparison of <a href="/blog/abap-cloud-vs-classic-abap/">ABAP Cloud and classic ABAP</a>.</p>
+
+<h2>What RAP is for</h2>
+<p>SAP's course on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-concept-and-architecture-of-rap">the concept and architecture of RAP</a> describes it as a long-term strategic solution for modern ABAP development, designed for efficient development of SAP Fiori apps and Web APIs, whether built from scratch or by integrating existing code. It is RESTful in the architectural sense: the ABAP application server acts as a stateless web server.</p>
+<p>The core building blocks are:</p>
+<ul>
+  <li><strong>ABAP CDS</strong> to declare the data model.</li>
+  <li><strong>The RAP runtime frameworks</strong>, with out-of-the-box implementations, draft support for SAP Fiori and built-in extensibility.</li>
+  <li><strong>OData</strong> as the protocol for exposing and consuming services.</li>
+  <li><strong>Consumers</strong>: SAP Fiori elements or freestyle SAPUI5 apps, or other systems calling Web APIs.</li>
+</ul>
+<p>Development is done in ABAP Development Tools (ADT) for Eclipse, which SAP describes as the successor of the ABAP Workbench.</p>
+
+<h2>The layers of a RAP application</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Layer</th><th>Repository objects</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Business object</td><td>CDS view entities, behaviour definition, behaviour pool (ABAP class)</td><td>The data model and its behaviour, independent of any consumer</td></tr>
+    <tr><td>BO interface (optional)</td><td>CDS projection views with the transactional interface contract, behaviour interface</td><td>A stable, released access point when other projects reuse the BO</td></tr>
+    <tr><td>BO projection</td><td>CDS projection views, behaviour projection, metadata extensions</td><td>The subset and service-specific metadata for one consumer, such as a UI</td></tr>
+    <tr><td>Service definition</td><td>Service definition</td><td>Which projection views are exposed</td></tr>
+    <tr><td>Service binding</td><td>Service binding</td><td>The protocol and service type: OData V2 or V4, UI or Web API</td></tr>
+  </tbody>
+</table></div>
+<p>SAP's naming guidance helps keep this readable: data model views with an <em>R</em> (restricted), interface projections with an <em>I</em>, consumption projections with a <em>C</em>, and behaviour pools starting with <code>BP_</code>.</p>
+<p>Business objects can be <strong>simple</strong> (one entity) or <strong>composite</strong>, such as a header with items. The behaviour covers the standard create, update and delete operations, specific actions and functions, plus feature control (which fields are mandatory or read-only), concurrency control (locks) and authorisation control.</p>
+<p>RAP also supports <strong>business events</strong>, which usually report the outcome of a create, update or delete. They can always be handled locally in the same system, and can be exposed to external event handlers through event bindings.</p>
+
+<h2>Building a RAP application step by step</h2>
+<p>SAP's training lays out the development sequence:</p>
+<ol>
+  <li><strong>Provide database tables:</strong> existing, legacy or new tables.</li>
+  <li><strong>Define the data model</strong> with CDS view entities, including the composition hierarchy for a composite BO.</li>
+  <li><strong>Define and implement the behaviour</strong> (transactional apps only) in a behaviour definition and a behaviour pool. A read-only list app can skip this step.</li>
+  <li><strong>Project the business object</strong> with CDS projection views and a behaviour projection, and add UI metadata. SAP recommends placing UI annotations in metadata extensions to keep the views readable and the app extensible.</li>
+  <li><strong>Define the service</strong> by exposing the projection views in a service definition.</li>
+  <li><strong>Bind and test the service</strong> with a service binding. For UI services, ADT offers a Fiori elements preview.</li>
+</ol>
+<h3>Behaviour definitions</h3>
+<p>According to SAP's lesson on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior">defining business objects and their behaviour</a>, a behaviour definition is written in the Behaviour Definition Language (BDL) and refers to exactly one CDS root entity; each root entity has at most one behaviour definition, which also covers its child entities. Points worth knowing:</p>
+<ul>
+  <li>The template includes <code>strict ( 2 )</code>, the strictest syntax checks. SAP advises keeping it for new development.</li>
+  <li>For a managed BO, each entity needs a persistent table, a lock type and an authorisation type; the root entity is the lock master and authorisation master.</li>
+  <li>When CDS element names differ from table field names, for example a readable <code>BeginDate</code> for a short table field, you map them with <code>mapping for</code>. The <code>corresponding</code> addition maps fields whose names differ only in upper or lower case.</li>
+  <li>The behaviour pool is declared with <code>implementation in class ... unique</code>, and an ADT quick fix generates the class and its local handler classes.</li>
+</ul>
+<h3>Projections and providers</h3>
+<p>A projection view carries a <strong>provider contract</strong> that tells the system how it is used. <code>transactional_query</code> is for the projection layer of a RAP BO, <code>transactional_interface</code> for a stable BO interface, and <code>analytical_query</code> is for analytics rather than RAP. SAP recommends always specifying one, so the right syntax checks apply. Projection views can rename elements and add virtual elements calculated in ABAP, but cannot add new persistent fields.</p>
+
+<h2>Managed, unmanaged and the save options</h2>
+<p>The RAP runtime separates an <strong>interaction phase</strong>, where consumers read and change data in a transactional buffer, from the <strong>save sequence</strong>, usually triggered by <code>COMMIT ENTITIES</code>, where changes are checked and written. In the behaviour pool, local handler classes (prefix <code>lhc_</code>) contain interaction logic per entity, and one local saver class (prefix <code>lsc_</code>) contains the save logic for the whole business object.</p>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options">behaviour implementation options</a> describes four scenarios:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Scenario</th><th>Who writes to the database</th><th>Best for</th></tr></thead>
+  <tbody>
+    <tr><td>Managed</td><td>RAP runtime</td><td>New development where each entity maps to one table</td></tr>
+    <tr><td>Managed with unmanaged save</td><td>Your code, in the saver class</td><td>Reusing existing code that writes directly, or entities that do not map one-to-one to tables</td></tr>
+    <tr><td>Managed with additional save</td><td>RAP runtime, plus your code in addition</td><td>Extra logic during save, for example when extending a managed BO</td></tr>
+    <tr><td>Unmanaged</td><td>Your code, including CRUD and the buffer</td><td>Wrapping existing logic that already has its own application buffer</td></tr>
+  </tbody>
+</table></div>
+<p>In the three managed variants, the runtime provides the buffer and the standard operations; you implement actions, determinations and validations. In the unmanaged scenario, your handler class implements create, read, update, delete and lock, and the saver class writes to the database. SAP notes that unmanaged BOs support validations and determinations only if they are draft-enabled.</p>
+<p>The practical rule: use <strong>managed</strong> for new objects, <strong>managed with unmanaged save</strong> when you must persist through existing function modules or BAPIs, and <strong>unmanaged</strong> only when the existing application already manages its own buffer.</p>
+
+<h2>Draft, services and OData versions</h2>
+<p><strong>Draft</strong> lets users save incomplete work and come back to it. SAP's training states that draft handling is always done by the RAP runtime, including the draft actions, access to the draft tables and optimistic concurrency control for draft instances, in every implementation scenario.</p>
+<p>The <strong>service binding</strong> chooses the protocol and scenario. SAP's lesson on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service">defining OData UI services</a> lists OData V2 and V4, each as UI or Web API, plus InA for analytical UI services and SQL for Web APIs. Naming conventions use the prefix <code>UI_</code> or <code>API_</code> and the suffix <code>_O2</code> or <code>_O4</code>.</p>
+<ul>
+  <li>SAP recommends <strong>OData V4</strong> wherever possible for transactional services.</li>
+  <li>SAP Fiori does not support OData V4 without draft, so a transactional V4 UI service needs a draft-enabled business object.</li>
+  <li>Several bindings can be built on one service definition, so the same service can be offered as a UI service and a Web API without reimplementation.</li>
+  <li>A binding must be activated and published before use. Publishing enables the service only in the current system.</li>
+</ul>
+
+<h2>RAP, ABAP Cloud and clean core</h2>
+<p>RAP is the transactional programming model of ABAP Cloud, which is the only development option in SAP BTP ABAP environment and S/4HANA Cloud Public Edition, and the recommended one for new development in Private Edition and on-premise. Building extensions as RAP services on released APIs is how you reach clean core level A; our article on <a href="/blog/sap-clean-core-explained/">SAP clean core</a> explains why that matters for upgrades.</p>
+<p>RAP is not only for greenfield code. The unmanaged and unmanaged-save scenarios exist precisely so that existing logic can be wrapped in a modern service, which makes RAP a practical route for exposing classic functionality to SAP Fiori without rewriting it.</p>
+
+<h2>How to get started</h2>
+<ol>
+  <li><strong>Set up ADT</strong> and get access to a system: an S/4HANA development system or SAP BTP ABAP environment.</li>
+  <li><strong>Learn CDS first.</strong> Every RAP layer is built on CDS view entities and annotations.</li>
+  <li><strong>Build a read-only list app,</strong> then add behaviour: an action, validations, determinations and feature control.</li>
+  <li><strong>Enable draft</strong> and move the UI service to OData V4.</li>
+  <li><strong>Add a child entity</strong> to learn compositions, then try an unmanaged save against existing code.</li>
+  <li><strong>Add business events and extensibility</strong> once the basics are solid.</li>
+</ol>
+<p>This mirrors the sequence in SAP's own RAP course, which is a sensible path for any team. AI assistance can help along the way: Joule for Developers can explain and generate ABAP and CDS code in ADT, as covered in our explainer on <a href="/blog/what-is-sap-joule/">what SAP Joule is</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Putting UI annotations in the data model views</strong> instead of the projection layer and metadata extensions.</li>
+  <li><strong>Choosing unmanaged by default.</strong> It means implementing the buffer and all operations yourself.</li>
+  <li><strong>Skipping draft</strong> and then discovering a V4 transactional Fiori app needs it.</li>
+  <li><strong>Exposing the BO directly</strong> to other projects instead of releasing a stable BO interface.</li>
+  <li><strong>Removing <code>strict ( 2 )</code></strong> to make syntax errors go away.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>RAP builds OData services for SAP Fiori and Web APIs from CDS, behaviour definitions, projections, service definitions and service bindings.</li>
+  <li>Managed is the default for new objects; unmanaged and the save variants exist to reuse existing logic.</li>
+  <li>Draft is handled by the runtime and is needed for transactional Fiori apps on OData V4.</li>
+  <li>RAP is the transactional core of ABAP Cloud and the main route to clean, upgrade-stable extensions.</li>
+</ul>
+<p>Need RAP developers or help modernising custom code? See our <a href="/services/sap-btp-development/">SAP BTP development services</a> and <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a>, or <a href="/contact/">contact us</a>.</p>

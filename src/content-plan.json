@@ -203,7 +203,9 @@
    "category": "Development & BTP",
    "intent": "informational",
    "services": "sap-btp-development",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-rap-restful-application-programming-model",
+   "published": "2026-12-16"
   },
   {
    "keyword": "ecc to s/4hana migration cost",

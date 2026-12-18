@@ -1,0 +1,95 @@
+title: ECC to S/4HANA Migration Cost: What Drives the Price
+description: ECC to S/4HANA migration cost explained: the cost categories, what drives effort, how to estimate with SAP's own tools, and practical ways to reduce the bill.
+h1: How Much Does an ECC to S/4HANA Migration Cost? The Key Cost Drivers
+summary: There is no honest single price for an S/4HANA migration, but the cost is predictable once you know what drives it. Here are the cost categories, the effort drivers SAP's tools measure, and the levers that bring the number down.
+date: 2026-12-18
+updated: 2026-12-18
+category: Migration
+keyword: ecc to s/4hana migration cost
+services: sap-s4hana-migration
+faq: How much does an ECC to S/4HANA migration cost? || There is no reliable average, because cost depends on your custom code, data volume, number of systems and interfaces, the transition approach and the commercial model you choose. The way to get a real figure is to run SAP Readiness Check on production data, analyse your custom code and do a test conversion, then estimate from those results.
+faq: What is the biggest cost driver in a system conversion? || Usually custom code and data. SAP's conversion guide calls the custom code checks the most important preparation for ABAP code, and data volume drives target system size, downtime and infrastructure cost. Simplification items ranked high effort, incompatible add-ons and financial data quality issues add to it.
+faq: Does delaying the migration save money? || Usually not. After mainstream maintenance for SAP Business Suite 7 ends in 2027, SAP's optional extended maintenance from 2028 to 2030 carries a premium of two percentage points on the maintenance basis, and the conversion work itself does not get smaller while you wait.
+faq: How can I reduce S/4HANA migration costs? || Decommission unused custom code, archive or delete data you do not need, fix data quality and Business Partner issues early, run test conversions to avoid surprises in the productive cutover, and ask SAP about the incentives and commercial options available for your contract.
+---
+<p><strong>Anyone who quotes a price for your ECC to S/4HANA migration without having looked at your system is guessing.</strong> The cost depends on how much custom code you carry, how much data you move, how many add-ons, interfaces and systems are involved, how much downtime you can accept, and which commercial model you choose. The good news is that most of these drivers can be measured early with SAP's own tools, so a realistic estimate is possible within weeks, not after the project starts.</p>
+<p>This article explains where the money goes, which factors drive effort, how to estimate, and where you can save. It does not quote market prices, because they vary too much by scope and region to be meaningful.</p>
+
+<h2>Where the money goes: the cost categories</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Category</th><th>What it covers</th><th>What drives it</th></tr></thead>
+  <tbody>
+    <tr><td>Software</td><td>S/4HANA licences or a cloud subscription such as RISE with SAP, plus add-ons</td><td>Commercial model, users, scope, existing contract</td></tr>
+    <tr><td>Infrastructure</td><td>SAP HANA hardware or hosting for each system in the landscape</td><td>Target database size, number of systems</td></tr>
+    <tr><td>Project services</td><td>Partner and specialist effort for analysis, conversion, remediation and testing</td><td>Custom code, simplification items, data quality, complexity</td></tr>
+    <tr><td>Internal effort</td><td>Business experts, key users, IT staff, testers</td><td>Number of processes, test scope, change management</td></tr>
+    <tr><td>Business downtime</td><td>The cost of systems being unavailable during cutover</td><td>Data volume, conversion method</td></tr>
+    <tr><td>Parallel running</td><td>Keeping ECC and S/4HANA environments during the project</td><td>Project duration</td></tr>
+    <tr><td>Maintenance on ECC</td><td>Ongoing maintenance, and extended maintenance after 2027 if needed</td><td>How long ECC stays in use</td></tr>
+  </tbody>
+</table></div>
+<p>Teams often focus on licences and partner day rates and underestimate internal effort, testing and the cost of running two landscapes. A credible estimate covers all seven lines.</p>
+
+<h2>The effort drivers SAP's tools measure</h2>
+<p>For a system conversion, most project effort comes from a handful of measurable factors. SAP's <a href="https://help.sap.com/doc/bb0e7ba5158c424ab7ce010228bf1de1/latest/en-US/Key%20Feature%20Overview%20SAP%20Readiness%20Check.pdf">SAP Readiness Check key feature overview</a> shows how each one appears in the analysis.</p>
+<h3>1. Custom code</h3>
+<p>Readiness Check shows custom code findings by category, from changed functionality to functions with no equivalent yet, and which findings have ATC quick fixes for automated refactoring. SAP says this view supports a "rough order of magnitude effort estimate", and that the number of available quick fixes helps calculate the effort. Crucially, it also separates code that is used (in scope) from unused code that can be deleted. SAP's <a href="https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf">Conversion Guide for SAP S/4HANA 2025</a> calls the custom code checks "the most important preparation for your ABAP custom code" and recommends using them to decide on preparatory work such as decommissioning unused code.</p>
+<h3>2. Simplification items</h3>
+<p>Each relevant simplification item has an effort ranking from low to high, or a flag that an expert assessment is required. For items ranked potentially high, Readiness Check shows the <strong>effort drivers</strong>, compared with reference values that SAP says are based on previous S/4HANA project experience. Items such as Business Partner and finance changes often dominate here.</p>
+<h3>3. Data volume</h3>
+<p>The sizing check estimates the initial target size of the S/4HANA database from current data volumes, and the data volume management view shows archiving potential in GB, broken down by document type. Data volume affects three costs at once: infrastructure or subscription size, conversion runtime and business downtime.</p>
+<h3>4. Add-ons, business functions and compatibility scope</h3>
+<p>Incompatible add-ons and business functions block a conversion and must be resolved, often with the third-party vendor involved. Functions used through compatibility packages have time-limited usage rights, so replacing them is future cost to plan now.</p>
+<h3>5. Downtime</h3>
+<p>The planned downtime calculator estimates business downtime for a standard conversion. If the estimate is longer than the business can accept, downtime-reduction techniques add cost: SAP's conversion guide describes downtime-optimised conversion, which moves part of the data conversion into uptime, and notes that for Private Edition it requires an SAP expert trained on course ADM329.</p>
+<h3>6. Landscape and integration</h3>
+<p>The number of systems, clients and interfaces multiplies test effort. An integration inventory early in the project, also part of Readiness Check, avoids late surprises.</p>
+
+<h2>How to build a realistic estimate</h2>
+<ol>
+  <li><strong>Run SAP Readiness Check on production data,</strong> including the custom code analysis. Our guide to <a href="/blog/sap-readiness-check/">running and reading SAP Readiness Check</a> explains each section.</li>
+  <li><strong>Turn findings into work packages:</strong> simplification items by effort ranking, custom code by category and quick-fix coverage, add-on resolutions, data quality fixes.</li>
+  <li><strong>Do a test conversion.</strong> SAP's conversion guide recommends a test conversion in a dedicated system to see check results early; it reveals real runtimes and errors that no questionnaire can.</li>
+  <li><strong>Size the target landscape</strong> using the sizing results after planned archiving, not current volumes.</li>
+  <li><strong>Estimate testing and internal effort explicitly,</strong> process by process.</li>
+  <li><strong>Add the commercial elements:</strong> licence or subscription, infrastructure, parallel running and any extended maintenance.</li>
+  <li><strong>Include contingency</strong> for items flagged "expert assessment required" until they are assessed.</li>
+</ol>
+<p>Your transition approach changes the shape of the estimate. A system conversion is driven by the factors above; a new implementation is driven more by process design, data migration and change management. Our comparison of <a href="/blog/brownfield-vs-greenfield-s4hana-migration/">brownfield and greenfield</a> explains the trade-off.</p>
+
+<h2>Commercial factors that affect the total</h2>
+<h3>Extended maintenance</h3>
+<p>SAP's <a href="https://support.sap.com/en/offerings-programs/strategy.html">support strategy page</a> states that mainstream maintenance for SAP Business Suite 7 core applications, including SAP ERP 6.0, runs until the end of 2027. Customers who need more time can choose extended maintenance from the beginning of 2028 to the end of 2030, at a premium of two percentage points on the maintenance basis. Customers who do not take it, or when it ends, receive customer-specific maintenance. Our article on <a href="/blog/sap-ecc-end-of-maintenance-2027/">SAP ECC end of maintenance</a> covers the options in detail.</p>
+<h3>Incentives and cloud moves</h3>
+<p>SAP has used incentives to offset migration costs. In January 2024, it announced the RISE with SAP Migration and Modernization program, with a limited-time offer that SAP said "may reduce the cost of migration up to 50%": through the end of 2024, ECC and S/4HANA customers moving to RISE with SAP or GROW with SAP could get credits against maintenance, cloud services or subscription costs (<a href="https://news.sap.com/2024/01/rise-with-sap-migration-and-modernization-cloud-first-business-strategy/">SAP News</a>). That offer had an end date, so ask SAP what applies to your contract today rather than assuming the same terms.</p>
+<p>SAP's support strategy page also describes the Cloud Extension Program, under which customers can reallocate elements of installed on-premise solutions to SAP cloud solutions, replacing on-premise licence and maintenance with a subscription. For how the RISE bundle is put together, see <a href="/blog/rise-with-sap-explained/">RISE with SAP explained</a>.</p>
+<p>Licence conversion rules for on-premise S/4HANA depend on your existing contract and have changed over time. Get the current options from SAP or a licensing adviser, in writing, before you compare scenarios.</p>
+
+<h2>Practical ways to reduce the cost</h2>
+<ul>
+  <li><strong>Delete unused custom code before converting.</strong> Use the in-scope and out-of-scope view in Readiness Check; code you delete needs no remediation or testing.</li>
+  <li><strong>Archive and delete data first.</strong> Less data means a smaller target system, shorter runtimes and less downtime. After conversion, SAP's Obsolete Data Handling Monitor (transaction <code>SODH</code>) removes obsolete data left by the data model changes once results are validated.</li>
+  <li><strong>Fix data quality early.</strong> Business Partner synchronisation and financial inconsistencies are cheaper to fix as a planned workstream than as cutover blockers.</li>
+  <li><strong>Use quick fixes and automation</strong> for custom code remediation where ATC offers them.</li>
+  <li><strong>Avoid gold-plating the downtime.</strong> Use downtime-optimised techniques only when the standard conversion's measured downtime is genuinely too long.</li>
+  <li><strong>Prefer standard functionality</strong> where it is good enough; every retained custom object has a lifetime cost.</li>
+  <li><strong>Plan the timeline realistically</strong> so ECC does not need extended maintenance longer than necessary.</li>
+</ul>
+
+<h2>Common mistakes in migration budgets</h2>
+<ul>
+  <li><strong>Using a benchmark instead of your own data.</strong> Two systems of similar size can differ hugely in custom code and data quality.</li>
+  <li><strong>Leaving out testing and internal effort,</strong> often the largest hidden costs.</li>
+  <li><strong>Sizing from today's database</strong> rather than after archiving.</li>
+  <li><strong>Assuming incentives will apply</strong> without confirming the current terms with SAP.</li>
+  <li><strong>No contingency for expert-assessment items</strong> and late add-on or interface surprises.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>There is no reliable single price; cost depends on custom code, data, add-ons, landscape, downtime and the commercial model.</li>
+  <li>SAP Readiness Check and a test conversion turn those drivers into measurable work packages.</li>
+  <li>Extended maintenance from 2028 to 2030 costs a two-point premium, so delay has a price.</li>
+  <li>Deleting unused code, archiving data and fixing data quality early are the most reliable savings.</li>
+</ul>
+<p>Want an independent estimate based on your own system? See our <a href="/services/sap-s4hana-migration/">S/4HANA migration services</a>, use our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a>, or <a href="/contact/">contact us</a>.</p>

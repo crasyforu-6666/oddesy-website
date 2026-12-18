@@ -213,7 +213,9 @@
    "category": "Migration",
    "intent": "commercial",
    "services": "sap-s4hana-migration",
-   "status": "todo"
+   "status": "published",
+   "slug": "ecc-to-s4hana-migration-cost",
+   "published": "2026-12-18"
   },
   {
    "keyword": "sap central finance",

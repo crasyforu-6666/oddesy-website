@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP RAP Explained: The ABAP RESTful Programming Model</title>
+<meta name="description" content="SAP RAP explained: the layers of a RAP application, behaviour definitions, managed and unmanaged implementation, draft, service bindings and how to start.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/sap-rap-restful-application-programming-model/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="SAP RAP Explained: The ABAP RESTful Programming Model">
+<meta property="og:description" content="SAP RAP explained: the layers of a RAP application, behaviour definitions, managed and unmanaged implementation, draft, service bindings and how to start.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/sap-rap-restful-application-programming-model/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Development & BTP", "item": "https://oddesyconsultingandservices.com/blog/category/development-btp/"}, {"@type": "ListItem", "position": 4, "name": "SAP RAP: The ABAP RESTful Application Pr…", "item": "https://oddesyconsultingandservices.com/blog/sap-rap-restful-application-programming-model/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SAP RAP: The ABAP RESTful Application Programming Model Explained", "description": "SAP RAP explained: the layers of a RAP application, behaviour definitions, managed and unmanaged implementation, draft, service bindings and how to start.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://oddesyconsultingandservices.com/blog/sap-rap-restful-application-programming-model/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/sap-rap-restful-application-programming-model/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Development & BTP", "keywords": "sap rap restful application programming model", "wordCount": 1671}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SAP RAP?", "acceptedAnswer": {"@type": "Answer", "text": "RAP, the ABAP RESTful Application Programming Model, is SAP's framework for building OData services for SAP Fiori apps and Web APIs in ABAP. A RAP application is built from CDS data models, behaviour definitions and implementations, projections, a service definition and a service binding."}}, {"@type": "Question", "name": "What is the difference between managed and unmanaged RAP?", "acceptedAnswer": {"@type": "Answer", "text": "In a managed business object, the RAP runtime handles the standard create, read, update and delete operations, the transactional buffer and the save to the database; you implement only actions, determinations and validations. In an unmanaged business object, your code implements all operations, the buffer and the save, which suits reusing existing logic that already has its own buffer."}}, {"@type": "Question", "name": "Should I use OData V2 or V4 with RAP?", "acceptedAnswer": {"@type": "Answer", "text": "SAP's training recommends OData V4 wherever possible for transactional services. It notes that SAP Fiori does not support OData V4 without draft capabilities, so a transactional UI service on V4 needs a draft-enabled business object."}}, {"@type": "Question", "name": "Do I need ABAP Development Tools for RAP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. RAP objects such as CDS views, behaviour definitions, service definitions and service bindings are created and edited in ABAP Development Tools for Eclipse, which SAP describes as the successor of the ABAP Workbench."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/development-btp/">Development &amp; BTP</a></li><li aria-current="page">SAP RAP: The ABAP RESTful Application Pr…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Development &amp; BTP &middot; 8 min read</p>
+  <h1>SAP RAP: The ABAP RESTful Application Programming Model Explained</h1>
+  <p class="lead">RAP is SAP&#x27;s programming model for building SAP Fiori apps and Web APIs in ABAP. Here is how a RAP application is built, layer by layer, how managed and unmanaged implementations differ, and how to get started.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-12-16">16 Dec 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>RAP, the ABAP RESTful Application Programming Model, is SAP's framework for building SAP Fiori apps and Web APIs in ABAP.</strong> You model the data with Core Data Services (CDS), describe what the business object can do in a behaviour definition, implement the logic in ABAP classes, and expose it as an OData service through a service definition and service binding. RAP runs on-premise and in the cloud, and it is the programming model at the centre of ABAP Cloud development.</p>
+<p>This guide explains the building blocks, the order in which you develop them, the implementation options and the decisions that trip up teams new to RAP. If you want the wider context first, read our comparison of <a href="/blog/abap-cloud-vs-classic-abap/">ABAP Cloud and classic ABAP</a>.</p>
+
+<h2>What RAP is for</h2>
+<p>SAP's course on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-concept-and-architecture-of-rap">the concept and architecture of RAP</a> describes it as a long-term strategic solution for modern ABAP development, designed for efficient development of SAP Fiori apps and Web APIs, whether built from scratch or by integrating existing code. It is RESTful in the architectural sense: the ABAP application server acts as a stateless web server.</p>
+<p>The core building blocks are:</p>
+<ul>
+  <li><strong>ABAP CDS</strong> to declare the data model.</li>
+  <li><strong>The RAP runtime frameworks</strong>, with out-of-the-box implementations, draft support for SAP Fiori and built-in extensibility.</li>
+  <li><strong>OData</strong> as the protocol for exposing and consuming services.</li>
+  <li><strong>Consumers</strong>: SAP Fiori elements or freestyle SAPUI5 apps, or other systems calling Web APIs.</li>
+</ul>
+<p>Development is done in ABAP Development Tools (ADT) for Eclipse, which SAP describes as the successor of the ABAP Workbench.</p>
+
+<h2>The layers of a RAP application</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Layer</th><th>Repository objects</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Business object</td><td>CDS view entities, behaviour definition, behaviour pool (ABAP class)</td><td>The data model and its behaviour, independent of any consumer</td></tr>
+    <tr><td>BO interface (optional)</td><td>CDS projection views with the transactional interface contract, behaviour interface</td><td>A stable, released access point when other projects reuse the BO</td></tr>
+    <tr><td>BO projection</td><td>CDS projection views, behaviour projection, metadata extensions</td><td>The subset and service-specific metadata for one consumer, such as a UI</td></tr>
+    <tr><td>Service definition</td><td>Service definition</td><td>Which projection views are exposed</td></tr>
+    <tr><td>Service binding</td><td>Service binding</td><td>The protocol and service type: OData V2 or V4, UI or Web API</td></tr>
+  </tbody>
+</table></div>
+<p>SAP's naming guidance helps keep this readable: data model views with an <em>R</em> (restricted), interface projections with an <em>I</em>, consumption projections with a <em>C</em>, and behaviour pools starting with <code>BP_</code>.</p>
+<p>Business objects can be <strong>simple</strong> (one entity) or <strong>composite</strong>, such as a header with items. The behaviour covers the standard create, update and delete operations, specific actions and functions, plus feature control (which fields are mandatory or read-only), concurrency control (locks) and authorisation control.</p>
+<p>RAP also supports <strong>business events</strong>, which usually report the outcome of a create, update or delete. They can always be handled locally in the same system, and can be exposed to external event handlers through event bindings.</p>
+
+<h2>Building a RAP application step by step</h2>
+<p>SAP's training lays out the development sequence:</p>
+<ol>
+  <li><strong>Provide database tables:</strong> existing, legacy or new tables.</li>
+  <li><strong>Define the data model</strong> with CDS view entities, including the composition hierarchy for a composite BO.</li>
+  <li><strong>Define and implement the behaviour</strong> (transactional apps only) in a behaviour definition and a behaviour pool. A read-only list app can skip this step.</li>
+  <li><strong>Project the business object</strong> with CDS projection views and a behaviour projection, and add UI metadata. SAP recommends placing UI annotations in metadata extensions to keep the views readable and the app extensible.</li>
+  <li><strong>Define the service</strong> by exposing the projection views in a service definition.</li>
+  <li><strong>Bind and test the service</strong> with a service binding. For UI services, ADT offers a Fiori elements preview.</li>
+</ol>
+<h3>Behaviour definitions</h3>
+<p>According to SAP's lesson on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior">defining business objects and their behaviour</a>, a behaviour definition is written in the Behaviour Definition Language (BDL) and refers to exactly one CDS root entity; each root entity has at most one behaviour definition, which also covers its child entities. Points worth knowing:</p>
+<ul>
+  <li>The template includes <code>strict ( 2 )</code>, the strictest syntax checks. SAP advises keeping it for new development.</li>
+  <li>For a managed BO, each entity needs a persistent table, a lock type and an authorisation type; the root entity is the lock master and authorisation master.</li>
+  <li>When CDS element names differ from table field names, for example a readable <code>BeginDate</code> for a short table field, you map them with <code>mapping for</code>. The <code>corresponding</code> addition maps fields whose names differ only in upper or lower case.</li>
+  <li>The behaviour pool is declared with <code>implementation in class ... unique</code>, and an ADT quick fix generates the class and its local handler classes.</li>
+</ul>
+<h3>Projections and providers</h3>
+<p>A projection view carries a <strong>provider contract</strong> that tells the system how it is used. <code>transactional_query</code> is for the projection layer of a RAP BO, <code>transactional_interface</code> for a stable BO interface, and <code>analytical_query</code> is for analytics rather than RAP. SAP recommends always specifying one, so the right syntax checks apply. Projection views can rename elements and add virtual elements calculated in ABAP, but cannot add new persistent fields.</p>
+
+<h2>Managed, unmanaged and the save options</h2>
+<p>The RAP runtime separates an <strong>interaction phase</strong>, where consumers read and change data in a transactional buffer, from the <strong>save sequence</strong>, usually triggered by <code>COMMIT ENTITIES</code>, where changes are checked and written. In the behaviour pool, local handler classes (prefix <code>lhc_</code>) contain interaction logic per entity, and one local saver class (prefix <code>lsc_</code>) contains the save logic for the whole business object.</p>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-behavior-implementation-options">behaviour implementation options</a> describes four scenarios:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Scenario</th><th>Who writes to the database</th><th>Best for</th></tr></thead>
+  <tbody>
+    <tr><td>Managed</td><td>RAP runtime</td><td>New development where each entity maps to one table</td></tr>
+    <tr><td>Managed with unmanaged save</td><td>Your code, in the saver class</td><td>Reusing existing code that writes directly, or entities that do not map one-to-one to tables</td></tr>
+    <tr><td>Managed with additional save</td><td>RAP runtime, plus your code in addition</td><td>Extra logic during save, for example when extending a managed BO</td></tr>
+    <tr><td>Unmanaged</td><td>Your code, including CRUD and the buffer</td><td>Wrapping existing logic that already has its own application buffer</td></tr>
+  </tbody>
+</table></div>
+<p>In the three managed variants, the runtime provides the buffer and the standard operations; you implement actions, determinations and validations. In the unmanaged scenario, your handler class implements create, read, update, delete and lock, and the saver class writes to the database. SAP notes that unmanaged BOs support validations and determinations only if they are draft-enabled.</p>
+<p>The practical rule: use <strong>managed</strong> for new objects, <strong>managed with unmanaged save</strong> when you must persist through existing function modules or BAPIs, and <strong>unmanaged</strong> only when the existing application already manages its own buffer.</p>
+
+<h2>Draft, services and OData versions</h2>
+<p><strong>Draft</strong> lets users save incomplete work and come back to it. SAP's training states that draft handling is always done by the RAP runtime, including the draft actions, access to the draft tables and optimistic concurrency control for draft instances, in every implementation scenario.</p>
+<p>The <strong>service binding</strong> chooses the protocol and scenario. SAP's lesson on <a href="https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-an-odata-ui-service">defining OData UI services</a> lists OData V2 and V4, each as UI or Web API, plus InA for analytical UI services and SQL for Web APIs. Naming conventions use the prefix <code>UI_</code> or <code>API_</code> and the suffix <code>_O2</code> or <code>_O4</code>.</p>
+<ul>
+  <li>SAP recommends <strong>OData V4</strong> wherever possible for transactional services.</li>
+  <li>SAP Fiori does not support OData V4 without draft, so a transactional V4 UI service needs a draft-enabled business object.</li>
+  <li>Several bindings can be built on one service definition, so the same service can be offered as a UI service and a Web API without reimplementation.</li>
+  <li>A binding must be activated and published before use. Publishing enables the service only in the current system.</li>
+</ul>
+
+<h2>RAP, ABAP Cloud and clean core</h2>
+<p>RAP is the transactional programming model of ABAP Cloud, which is the only development option in SAP BTP ABAP environment and S/4HANA Cloud Public Edition, and the recommended one for new development in Private Edition and on-premise. Building extensions as RAP services on released APIs is how you reach clean core level A; our article on <a href="/blog/sap-clean-core-explained/">SAP clean core</a> explains why that matters for upgrades.</p>
+<p>RAP is not only for greenfield code. The unmanaged and unmanaged-save scenarios exist precisely so that existing logic can be wrapped in a modern service, which makes RAP a practical route for exposing classic functionality to SAP Fiori without rewriting it.</p>
+
+<h2>How to get started</h2>
+<ol>
+  <li><strong>Set up ADT</strong> and get access to a system: an S/4HANA development system or SAP BTP ABAP environment.</li>
+  <li><strong>Learn CDS first.</strong> Every RAP layer is built on CDS view entities and annotations.</li>
+  <li><strong>Build a read-only list app,</strong> then add behaviour: an action, validations, determinations and feature control.</li>
+  <li><strong>Enable draft</strong> and move the UI service to OData V4.</li>
+  <li><strong>Add a child entity</strong> to learn compositions, then try an unmanaged save against existing code.</li>
+  <li><strong>Add business events and extensibility</strong> once the basics are solid.</li>
+</ol>
+<p>This mirrors the sequence in SAP's own RAP course, which is a sensible path for any team. AI assistance can help along the way: Joule for Developers can explain and generate ABAP and CDS code in ADT, as covered in our explainer on <a href="/blog/what-is-sap-joule/">what SAP Joule is</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Putting UI annotations in the data model views</strong> instead of the projection layer and metadata extensions.</li>
+  <li><strong>Choosing unmanaged by default.</strong> It means implementing the buffer and all operations yourself.</li>
+  <li><strong>Skipping draft</strong> and then discovering a V4 transactional Fiori app needs it.</li>
+  <li><strong>Exposing the BO directly</strong> to other projects instead of releasing a stable BO interface.</li>
+  <li><strong>Removing <code>strict ( 2 )</code></strong> to make syntax errors go away.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>RAP builds OData services for SAP Fiori and Web APIs from CDS, behaviour definitions, projections, service definitions and service bindings.</li>
+  <li>Managed is the default for new objects; unmanaged and the save variants exist to reuse existing logic.</li>
+  <li>Draft is handled by the runtime and is needed for transactional Fiori apps on OData V4.</li>
+  <li>RAP is the transactional core of ABAP Cloud and the main route to clean, upgrade-stable extensions.</li>
+</ul>
+<p>Need RAP developers or help modernising custom code? See our <a href="/services/sap-btp-development/">SAP BTP development services</a> and <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a>, or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is SAP RAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>RAP, the ABAP RESTful Application Programming Model, is SAP&#x27;s framework for building OData services for SAP Fiori apps and Web APIs in ABAP. A RAP application is built from CDS data models, behaviour definitions and implementations, projections, a service definition and a service binding.</p></details><details><summary>What is the difference between managed and unmanaged RAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>In a managed business object, the RAP runtime handles the standard create, read, update and delete operations, the transactional buffer and the save to the database; you implement only actions, determinations and validations. In an unmanaged business object, your code implements all operations, the buffer and the save, which suits reusing existing logic that already has its own buffer.</p></details><details><summary>Should I use OData V2 or V4 with RAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP&#x27;s training recommends OData V4 wherever possible for transactional services. It notes that SAP Fiori does not support OData V4 without draft capabilities, so a transactional UI service on V4 needs a draft-enabled business object.</p></details><details><summary>Do I need ABAP Development Tools for RAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. RAP objects such as CDS views, behaviour definitions, service definitions and service bindings are created and edited in ABAP Development Tools for Eclipse, which SAP describes as the successor of the ABAP Workbench.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-btp-development/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>SAP BTP &amp; Custom Development</a></li></ul></div>
+    
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/abap-cloud-vs-classic-abap/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>6 min read</span></div>
+  <h3>ABAP Cloud vs Classic ABAP: What Changes for Developers</h3><p>ABAP Cloud is SAP&#x27;s development model for upgrade-stable extensions: a restricted language version, released APIs, RAP and ADT. Here is how it differs from classic ABAP, where each applies and how the clean core levels change the picture.</p>
+  <span class="post-foot"><time datetime="2026-11-30">30 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-clean-core-explained/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>3 min read</span></div>
+  <h3>SAP Clean Core Explained: What It Means and Why It Matters</h3><p>Clean core is the principle behind upgrade-friendly SAP systems. Here&#x27;s what it means in practice and how to move towards it, step by step.</p>
+  <span class="post-foot"><time datetime="2026-11-07">7 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/ecc-to-s4hana-migration-cost/">
+  <div class="post-meta"><span class="tag">Migration</span><span>6 min read</span></div>
+  <h3>How Much Does an ECC to S/4HANA Migration Cost? The Key Cost Drivers</h3><p>There is no honest single price for an S/4HANA migration, but the cost is predictable once you know what drives it. Here are the cost categories, the effort drivers SAP&#x27;s tools measure, and the levers that bring the number down.</p>
+  <span class="post-foot"><time datetime="2026-12-18">18 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

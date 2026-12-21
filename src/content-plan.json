@@ -223,7 +223,9 @@
    "category": "Finance",
    "intent": "informational",
    "services": "sap-s4hana-implementation",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-central-finance",
+   "published": "2026-12-21"
   },
   {
    "keyword": "sap btp explained",

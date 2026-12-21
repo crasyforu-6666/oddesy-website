@@ -1,0 +1,91 @@
+title: SAP Central Finance Explained: Use Cases and Pitfalls
+description: SAP Central Finance explained: how replication, mapping and error handling work, the main use cases, central processes, licensing points and common pitfalls.
+h1: SAP Central Finance Explained: Use Cases, Benefits and Pitfalls
+summary: Central Finance replicates financial postings from SAP and non-SAP ERP systems into one S/4HANA system in real time. Here is how it works, what it is good for, and where projects run into trouble.
+date: 2026-12-21
+updated: 2026-12-21
+category: Finance
+keyword: sap central finance
+services: sap-s4hana-implementation
+faq: What is SAP Central Finance? || SAP Central Finance is a deployment of SAP S/4HANA that receives financial accounting and controlling postings from multiple SAP and non-SAP source systems, maps them to common master data and stores them in the universal journal. It gives a single finance view and can run selected finance processes centrally, without first replacing the source ERP systems.
+faq: Does Central Finance replace the source ERP systems? || No. The source systems keep running their logistics and local accounting, and postings are replicated to Central Finance. Many organisations use it as a first step towards S/4HANA, later moving business units onto it or onto a new S/4HANA system.
+faq: Do I need SAP MDG for Central Finance? || Not necessarily. SAP's documentation states that Central Finance uses the MDG mapping functions and tables without an MDG licence; a licence is only needed if you use the MDG application, for example to govern and distribute master data. SAP recommends MDG for mapping master data, especially combined with the cost object mapping framework.
+faq: Can non-SAP systems feed Central Finance? || Yes. SAP provides a third-party system interface for Central Finance, using staging tables on the SAP LT Replication Server. SAP Note 2610660 covers connecting non-SAP ERP systems.
+---
+<p><strong>SAP Central Finance is an SAP S/4HANA system that receives financial postings from your existing SAP and non-SAP ERP systems in real time, maps them to one common set of master data and stores them in the universal journal.</strong> The source systems keep running. Finance gets a single, detailed view across the group, and selected processes such as payments can move to the central system. That makes it popular with groups running several ERPs, after acquisitions, or as a first step towards S/4HANA.</p>
+<p>This guide explains how Central Finance works, what it is good for, what it takes to run, and the pitfalls to plan for.</p>
+
+<h2>How Central Finance works</h2>
+<p>SAP's <a href="https://help.sap.com/doc/00ead8cc278c4f01a0262efb5ff397e5/1709%20002/en-US/PDFloio4857c0540cf5ef05e10000000a4450e5.pdf">Central Finance configuration guide</a> describes it as a way to transition to centralised S/4HANA "without disruption to your current system landscape", which can combine SAP systems of different releases and accounting approaches with non-SAP systems. The landscape has four main parts:</p>
+<ul>
+  <li><strong>Source systems:</strong> SAP ERP systems still in maintenance from SAP ERP 6.0, plus non-SAP systems through a third-party interface.</li>
+  <li><strong>SAP Landscape Transformation Replication Server (SLT):</strong> collects data written to the source databases and feeds it into the Central Finance accounting interface.</li>
+  <li><strong>Mapping:</strong> translates source identifiers and codes into Central Finance master data, using SAP Master Data Governance (MDG) mapping functions.</li>
+  <li><strong>The Central Finance system:</strong> an S/4HANA system that posts the replicated documents into the universal journal, with error handling in the SAP Application Interface Framework (AIF).</li>
+</ul>
+<p>Because postings land in the universal journal, financial accounting and controlling data are combined in one line-item table. Our explainer on the <a href="/blog/universal-journal-acdoca/">universal journal (ACDOCA)</a> covers what that changes for reporting.</p>
+<h3>What is replicated</h3>
+<p>The guide lists several replication scenarios:</p>
+<ul>
+  <li><strong>FI postings</strong>, including document changes, updating receivables and payables.</li>
+  <li><strong>CO internal postings</strong> that do not come through FI, such as cost centre allocations (actuals).</li>
+  <li><strong>Cost objects</strong> such as internal and production orders.</li>
+  <li><strong>Commitments</strong> from purchase requisitions and purchase orders, and their updates.</li>
+  <li><strong>Profit centre accounting postings</strong> and <strong>projects</strong> for central project reporting.</li>
+</ul>
+<p>SLT handles replication and the initial load of CO postings and cost objects. The initial load of FI data is run from Customizing in the Central Finance system. SAP's guide is clear on the order: mappings first, then the initial load, then ongoing replication. Comparison reports check that replicated data matches the source.</p>
+
+<h2>Mapping: the heart of the project</h2>
+<p>SAP's documentation on <a href="https://help.sap.com/saphelp_sfin200/helpdata/en/12/d3d15437f66674e10000000a44538d/content.htm">mapping in Central Finance</a> explains why mapping matters: the same customer might be 28900 in a source system and 13700 in Central Finance. Three kinds of mapping are needed:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mapping type</th><th>Examples</th><th>How it is done</th></tr></thead>
+  <tbody>
+    <tr><td>Business object identifiers</td><td>Customer, vendor, material IDs</td><td>MDG key mapping</td></tr>
+    <tr><td>Codes</td><td>Company code, business area, country</td><td>MDG value mapping</td></tr>
+    <tr><td>Short-lived cost objects</td><td>Production and internal orders</td><td>Cost object mapping framework in Central Finance Customizing</td></tr>
+  </tbody>
+</table></div>
+<p>Each mapping entity gets a <strong>mapping action</strong>: <em>keep data</em> (no mapping), <em>mapping obligatory</em> (an error if no mapping exists), <em>map if possible</em> (keep the source value if no mapping exists) or <em>clear data</em>. A BAdI can make the action depend on the field value or context.</p>
+<p>On licensing, SAP states that Central Finance uses the MDG mapping functions and tables without an MDG licence; the licence is only needed if you use the MDG application itself. SAP still recommends MDG for mapping master data, and MDG together with the cost object mapping framework for short-lived cost objects. If MDG already distributes your master data, much of the mapping information already exists.</p>
+<p>The practical lesson: mapping is a master data project. Decide early which master data is harmonised (one global chart of accounts, common profit centres, shared customers and vendors) and who owns the mappings in daily operation.</p>
+
+<h2>Error handling and monitoring</h2>
+<p>Some postings will fail, for example because a posting period is closed, a cost centre is blocked or a mapping is missing. SAP's guide states that errors from ongoing replication in all scenarios, and from the initial load of cost objects and CO postings, are handled in AIF in the Central Finance namespace <code>/FINCF</code>, where messages can be distributed to users, alerted and reported. Errors in the initial load of FI postings appear in a monitor in the initial load Customizing.</p>
+<p>In practice, Central Finance needs an operations model: a team that checks AIF daily, fixes mappings and master data, and coordinates with source-system owners. Plan it as part of the run organisation, not as an afterthought.</p>
+
+<h2>Use cases</h2>
+<h3>Central reporting across ERPs</h3>
+<p>The core use case. Mapping source entities to common master data creates a common reporting structure, with drill-back to the source documents. SAP's current <a href="https://www.sap.com/uk/products/financial-management/central-finance.html">Central Finance product page</a> describes reporting at segment, entity and group level, and integration with SAP Analytics Cloud and group reporting for planning and consolidation.</p>
+<h3>Central processes</h3>
+<p>Selected processes can run in the central system. With <strong>Central Payment</strong>, activated by company code, invoices posted in the source systems are technically cleared there and paid in Central Finance; for company codes not activated, invoices are paid locally and replicated for reporting only, which avoids duplicate payments. When SAP documented this in the 1709 guide, it was released with functional restrictions described in SAP Note 2346233, so check the current note for your release. SAP's product page also lists centralising receivables management and treasury.</p>
+<h3>A stepping stone to S/4HANA</h3>
+<p>Central Finance lets finance move to S/4HANA while logistics stays on the existing ERPs. Business units can later be moved onto S/4HANA in waves. It is not a substitute for converting or replacing the source systems, but it can reduce the risk of one big move. Our comparison of <a href="/blog/brownfield-vs-greenfield-s4hana-migration/">brownfield and greenfield approaches</a> explains the alternatives.</p>
+<h3>Mergers, acquisitions and divestments</h3>
+<p>Connecting a newly acquired company's ERP as a source system gives group finance visibility quickly, without forcing an immediate ERP migration.</p>
+
+<h2>Deployment and licensing points</h2>
+<ul>
+  <li><strong>Cloud option:</strong> SAP offers SAP S/4HANA Cloud for central finance, private edition, which centralises data from SAP and third-party ERP systems into a unified financial hub. See our comparison of <a href="/blog/s4hana-public-vs-private-cloud/">S/4HANA Cloud editions</a>.</li>
+  <li><strong>Central Finance licence:</strong> SAP's guide says you need a Central Finance licence and to check with your SAP account executive.</li>
+  <li><strong>SLT:</strong> the DMIS add-on is installed on the source systems and the SLT server; SAP's SLT documentation notes this requires the SAP LT Replication Server licence.</li>
+  <li><strong>Tax:</strong> if a source system uses an external tax engine, SAP advises connecting the same engine to Central Finance, because tax checks run in both systems. Central tax reporting is supported for a defined scope.</li>
+</ul>
+
+<h2>Common pitfalls</h2>
+<ul>
+  <li><strong>Underestimating master data harmonisation.</strong> Without a target chart of accounts and harmonised organisational structures, mapping becomes endless.</li>
+  <li><strong>Starting replication before mappings and configuration are ready.</strong> SAP's sequence is mapping, initial load, then replication; skipping steps fills AIF with errors.</li>
+  <li><strong>Loading too much history.</strong> Agree the initial load scope by company code and fiscal year, and filter cost objects to those that matter.</li>
+  <li><strong>No run organisation.</strong> Daily AIF monitoring, mapping maintenance and source-system coordination need named owners.</li>
+  <li><strong>Assuming central processes are full replacements.</strong> Check the release notes and restrictions for central payments and other central processes before designing around them.</li>
+  <li><strong>Treating it as the end state.</strong> Decide what happens to the source systems over time, or you run two finance platforms indefinitely.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Central Finance replicates FI and CO postings from SAP and non-SAP systems into an S/4HANA universal journal in real time, using SLT, mapping and AIF.</li>
+  <li>Mapping and master data harmonisation decide the project's success; MDG mapping functions are used without an MDG licence unless you use MDG itself.</li>
+  <li>Use cases include group reporting across ERPs, central payments and other shared-service processes, acquisitions, and a phased route to S/4HANA.</li>
+  <li>Plan the run organisation, the initial load scope and the long-term future of the source systems from the start.</li>
+</ul>
+<p>Considering Central Finance for a multi-ERP landscape? See our <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a> and <a href="/services/sap-integration/">SAP integration services</a>, or <a href="/contact/">contact us</a>.</p>

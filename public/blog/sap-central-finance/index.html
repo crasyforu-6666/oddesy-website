@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP Central Finance Explained: Use Cases and Pitfalls</title>
+<meta name="description" content="SAP Central Finance explained: how replication, mapping and error handling work, the main use cases, central processes, licensing points and common pitfalls.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/sap-central-finance/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="SAP Central Finance Explained: Use Cases and Pitfalls">
+<meta property="og:description" content="SAP Central Finance explained: how replication, mapping and error handling work, the main use cases, central processes, licensing points and common pitfalls.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/sap-central-finance/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Finance", "item": "https://oddesyconsultingandservices.com/blog/category/finance/"}, {"@type": "ListItem", "position": 4, "name": "SAP Central Finance Explained: Use Cases…", "item": "https://oddesyconsultingandservices.com/blog/sap-central-finance/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SAP Central Finance Explained: Use Cases, Benefits and Pitfalls", "description": "SAP Central Finance explained: how replication, mapping and error handling work, the main use cases, central processes, licensing points and common pitfalls.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "url": "https://oddesyconsultingandservices.com/blog/sap-central-finance/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/sap-central-finance/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Finance", "keywords": "sap central finance", "wordCount": 1315}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SAP Central Finance?", "acceptedAnswer": {"@type": "Answer", "text": "SAP Central Finance is a deployment of SAP S/4HANA that receives financial accounting and controlling postings from multiple SAP and non-SAP source systems, maps them to common master data and stores them in the universal journal. It gives a single finance view and can run selected finance processes centrally, without first replacing the source ERP systems."}}, {"@type": "Question", "name": "Does Central Finance replace the source ERP systems?", "acceptedAnswer": {"@type": "Answer", "text": "No. The source systems keep running their logistics and local accounting, and postings are replicated to Central Finance. Many organisations use it as a first step towards S/4HANA, later moving business units onto it or onto a new S/4HANA system."}}, {"@type": "Question", "name": "Do I need SAP MDG for Central Finance?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. SAP's documentation states that Central Finance uses the MDG mapping functions and tables without an MDG licence; a licence is only needed if you use the MDG application, for example to govern and distribute master data. SAP recommends MDG for mapping master data, especially combined with the cost object mapping framework."}}, {"@type": "Question", "name": "Can non-SAP systems feed Central Finance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SAP provides a third-party system interface for Central Finance, using staging tables on the SAP LT Replication Server. SAP Note 2610660 covers connecting non-SAP ERP systems."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/finance/">Finance</a></li><li aria-current="page">SAP Central Finance Explained: Use Cases…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Finance &middot; 6 min read</p>
+  <h1>SAP Central Finance Explained: Use Cases, Benefits and Pitfalls</h1>
+  <p class="lead">Central Finance replicates financial postings from SAP and non-SAP ERP systems into one S/4HANA system in real time. Here is how it works, what it is good for, and where projects run into trouble.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-12-21">21 Dec 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>SAP Central Finance is an SAP S/4HANA system that receives financial postings from your existing SAP and non-SAP ERP systems in real time, maps them to one common set of master data and stores them in the universal journal.</strong> The source systems keep running. Finance gets a single, detailed view across the group, and selected processes such as payments can move to the central system. That makes it popular with groups running several ERPs, after acquisitions, or as a first step towards S/4HANA.</p>
+<p>This guide explains how Central Finance works, what it is good for, what it takes to run, and the pitfalls to plan for.</p>
+
+<h2>How Central Finance works</h2>
+<p>SAP's <a href="https://help.sap.com/doc/00ead8cc278c4f01a0262efb5ff397e5/1709%20002/en-US/PDFloio4857c0540cf5ef05e10000000a4450e5.pdf">Central Finance configuration guide</a> describes it as a way to transition to centralised S/4HANA "without disruption to your current system landscape", which can combine SAP systems of different releases and accounting approaches with non-SAP systems. The landscape has four main parts:</p>
+<ul>
+  <li><strong>Source systems:</strong> SAP ERP systems still in maintenance from SAP ERP 6.0, plus non-SAP systems through a third-party interface.</li>
+  <li><strong>SAP Landscape Transformation Replication Server (SLT):</strong> collects data written to the source databases and feeds it into the Central Finance accounting interface.</li>
+  <li><strong>Mapping:</strong> translates source identifiers and codes into Central Finance master data, using SAP Master Data Governance (MDG) mapping functions.</li>
+  <li><strong>The Central Finance system:</strong> an S/4HANA system that posts the replicated documents into the universal journal, with error handling in the SAP Application Interface Framework (AIF).</li>
+</ul>
+<p>Because postings land in the universal journal, financial accounting and controlling data are combined in one line-item table. Our explainer on the <a href="/blog/universal-journal-acdoca/">universal journal (ACDOCA)</a> covers what that changes for reporting.</p>
+<h3>What is replicated</h3>
+<p>The guide lists several replication scenarios:</p>
+<ul>
+  <li><strong>FI postings</strong>, including document changes, updating receivables and payables.</li>
+  <li><strong>CO internal postings</strong> that do not come through FI, such as cost centre allocations (actuals).</li>
+  <li><strong>Cost objects</strong> such as internal and production orders.</li>
+  <li><strong>Commitments</strong> from purchase requisitions and purchase orders, and their updates.</li>
+  <li><strong>Profit centre accounting postings</strong> and <strong>projects</strong> for central project reporting.</li>
+</ul>
+<p>SLT handles replication and the initial load of CO postings and cost objects. The initial load of FI data is run from Customizing in the Central Finance system. SAP's guide is clear on the order: mappings first, then the initial load, then ongoing replication. Comparison reports check that replicated data matches the source.</p>
+
+<h2>Mapping: the heart of the project</h2>
+<p>SAP's documentation on <a href="https://help.sap.com/saphelp_sfin200/helpdata/en/12/d3d15437f66674e10000000a44538d/content.htm">mapping in Central Finance</a> explains why mapping matters: the same customer might be 28900 in a source system and 13700 in Central Finance. Three kinds of mapping are needed:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mapping type</th><th>Examples</th><th>How it is done</th></tr></thead>
+  <tbody>
+    <tr><td>Business object identifiers</td><td>Customer, vendor, material IDs</td><td>MDG key mapping</td></tr>
+    <tr><td>Codes</td><td>Company code, business area, country</td><td>MDG value mapping</td></tr>
+    <tr><td>Short-lived cost objects</td><td>Production and internal orders</td><td>Cost object mapping framework in Central Finance Customizing</td></tr>
+  </tbody>
+</table></div>
+<p>Each mapping entity gets a <strong>mapping action</strong>: <em>keep data</em> (no mapping), <em>mapping obligatory</em> (an error if no mapping exists), <em>map if possible</em> (keep the source value if no mapping exists) or <em>clear data</em>. A BAdI can make the action depend on the field value or context.</p>
+<p>On licensing, SAP states that Central Finance uses the MDG mapping functions and tables without an MDG licence; the licence is only needed if you use the MDG application itself. SAP still recommends MDG for mapping master data, and MDG together with the cost object mapping framework for short-lived cost objects. If MDG already distributes your master data, much of the mapping information already exists.</p>
+<p>The practical lesson: mapping is a master data project. Decide early which master data is harmonised (one global chart of accounts, common profit centres, shared customers and vendors) and who owns the mappings in daily operation.</p>
+
+<h2>Error handling and monitoring</h2>
+<p>Some postings will fail, for example because a posting period is closed, a cost centre is blocked or a mapping is missing. SAP's guide states that errors from ongoing replication in all scenarios, and from the initial load of cost objects and CO postings, are handled in AIF in the Central Finance namespace <code>/FINCF</code>, where messages can be distributed to users, alerted and reported. Errors in the initial load of FI postings appear in a monitor in the initial load Customizing.</p>
+<p>In practice, Central Finance needs an operations model: a team that checks AIF daily, fixes mappings and master data, and coordinates with source-system owners. Plan it as part of the run organisation, not as an afterthought.</p>
+
+<h2>Use cases</h2>
+<h3>Central reporting across ERPs</h3>
+<p>The core use case. Mapping source entities to common master data creates a common reporting structure, with drill-back to the source documents. SAP's current <a href="https://www.sap.com/uk/products/financial-management/central-finance.html">Central Finance product page</a> describes reporting at segment, entity and group level, and integration with SAP Analytics Cloud and group reporting for planning and consolidation.</p>
+<h3>Central processes</h3>
+<p>Selected processes can run in the central system. With <strong>Central Payment</strong>, activated by company code, invoices posted in the source systems are technically cleared there and paid in Central Finance; for company codes not activated, invoices are paid locally and replicated for reporting only, which avoids duplicate payments. When SAP documented this in the 1709 guide, it was released with functional restrictions described in SAP Note 2346233, so check the current note for your release. SAP's product page also lists centralising receivables management and treasury.</p>
+<h3>A stepping stone to S/4HANA</h3>
+<p>Central Finance lets finance move to S/4HANA while logistics stays on the existing ERPs. Business units can later be moved onto S/4HANA in waves. It is not a substitute for converting or replacing the source systems, but it can reduce the risk of one big move. Our comparison of <a href="/blog/brownfield-vs-greenfield-s4hana-migration/">brownfield and greenfield approaches</a> explains the alternatives.</p>
+<h3>Mergers, acquisitions and divestments</h3>
+<p>Connecting a newly acquired company's ERP as a source system gives group finance visibility quickly, without forcing an immediate ERP migration.</p>
+
+<h2>Deployment and licensing points</h2>
+<ul>
+  <li><strong>Cloud option:</strong> SAP offers SAP S/4HANA Cloud for central finance, private edition, which centralises data from SAP and third-party ERP systems into a unified financial hub. See our comparison of <a href="/blog/s4hana-public-vs-private-cloud/">S/4HANA Cloud editions</a>.</li>
+  <li><strong>Central Finance licence:</strong> SAP's guide says you need a Central Finance licence and to check with your SAP account executive.</li>
+  <li><strong>SLT:</strong> the DMIS add-on is installed on the source systems and the SLT server; SAP's SLT documentation notes this requires the SAP LT Replication Server licence.</li>
+  <li><strong>Tax:</strong> if a source system uses an external tax engine, SAP advises connecting the same engine to Central Finance, because tax checks run in both systems. Central tax reporting is supported for a defined scope.</li>
+</ul>
+
+<h2>Common pitfalls</h2>
+<ul>
+  <li><strong>Underestimating master data harmonisation.</strong> Without a target chart of accounts and harmonised organisational structures, mapping becomes endless.</li>
+  <li><strong>Starting replication before mappings and configuration are ready.</strong> SAP's sequence is mapping, initial load, then replication; skipping steps fills AIF with errors.</li>
+  <li><strong>Loading too much history.</strong> Agree the initial load scope by company code and fiscal year, and filter cost objects to those that matter.</li>
+  <li><strong>No run organisation.</strong> Daily AIF monitoring, mapping maintenance and source-system coordination need named owners.</li>
+  <li><strong>Assuming central processes are full replacements.</strong> Check the release notes and restrictions for central payments and other central processes before designing around them.</li>
+  <li><strong>Treating it as the end state.</strong> Decide what happens to the source systems over time, or you run two finance platforms indefinitely.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Central Finance replicates FI and CO postings from SAP and non-SAP systems into an S/4HANA universal journal in real time, using SLT, mapping and AIF.</li>
+  <li>Mapping and master data harmonisation decide the project's success; MDG mapping functions are used without an MDG licence unless you use MDG itself.</li>
+  <li>Use cases include group reporting across ERPs, central payments and other shared-service processes, acquisitions, and a phased route to S/4HANA.</li>
+  <li>Plan the run organisation, the initial load scope and the long-term future of the source systems from the start.</li>
+</ul>
+<p>Considering Central Finance for a multi-ERP landscape? See our <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a> and <a href="/services/sap-integration/">SAP integration services</a>, or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is SAP Central Finance?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP Central Finance is a deployment of SAP S/4HANA that receives financial accounting and controlling postings from multiple SAP and non-SAP source systems, maps them to common master data and stores them in the universal journal. It gives a single finance view and can run selected finance processes centrally, without first replacing the source ERP systems.</p></details><details><summary>Does Central Finance replace the source ERP systems?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. The source systems keep running their logistics and local accounting, and postings are replicated to Central Finance. Many organisations use it as a first step towards S/4HANA, later moving business units onto it or onto a new S/4HANA system.</p></details><details><summary>Do I need SAP MDG for Central Finance?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not necessarily. SAP&#x27;s documentation states that Central Finance uses the MDG mapping functions and tables without an MDG licence; a licence is only needed if you use the MDG application, for example to govern and distribute master data. SAP recommends MDG for mapping master data, especially combined with the cost object mapping framework.</p></details><details><summary>Can non-SAP systems feed Central Finance?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. SAP provides a third-party system interface for Central Finance, using staging tables on the SAP LT Replication Server. SAP Note 2610660 covers connecting non-SAP ERP systems.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-s4hana-implementation/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg>SAP S/4HANA Implementation</a></li></ul></div>
+    
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/universal-journal-acdoca/">
+  <div class="post-meta"><span class="tag">Finance</span><span>6 min read</span></div>
+  <h3>The Universal Journal (ACDOCA) in SAP S/4HANA Explained</h3><p>ACDOCA is the single line-item table for finance and controlling in S/4HANA. Here is what it replaced, what changed for cost elements, currencies and reporting, and what it means for your conversion and custom code.</p>
+  <span class="post-foot"><time datetime="2026-11-25">25 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/ecc-to-s4hana-migration-cost/">
+  <div class="post-meta"><span class="tag">Migration</span><span>6 min read</span></div>
+  <h3>How Much Does an ECC to S/4HANA Migration Cost? The Key Cost Drivers</h3><p>There is no honest single price for an S/4HANA migration, but the cost is predictable once you know what drives it. Here are the cost categories, the effort drivers SAP&#x27;s tools measure, and the levers that bring the number down.</p>
+  <span class="post-foot"><time datetime="2026-12-18">18 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-rap-restful-application-programming-model/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>8 min read</span></div>
+  <h3>SAP RAP: The ABAP RESTful Application Programming Model Explained</h3><p>RAP is SAP&#x27;s programming model for building SAP Fiori apps and Web APIs in ABAP. Here is how a RAP application is built, layer by layer, how managed and unmanaged implementations differ, and how to get started.</p>
+  <span class="post-foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

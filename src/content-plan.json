@@ -233,7 +233,9 @@
    "category": "Development & BTP",
    "intent": "informational",
    "services": "sap-btp-development",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-btp-explained",
+   "published": "2026-12-23"
   },
   {
    "keyword": "sap mm procure to pay process",

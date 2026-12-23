@@ -1,0 +1,100 @@
+title: SAP BTP Explained: A Plain-English Guide for Leaders
+description: SAP BTP explained in plain English: what the platform does, its key areas, how it fits the new SAP Business AI Platform, how it is bought and where to start.
+h1: What Is SAP BTP? A Plain-English Guide for Business Leaders
+summary: SAP Business Technology Platform is where you build extensions, connect systems, manage data and run AI around your SAP applications. Here is what it does, how it now fits into SAP Business AI Platform, how it is bought and how to start.
+date: 2026-12-23
+updated: 2026-12-23
+category: Development & BTP
+keyword: sap btp explained
+services: sap-btp-development, sap-integration
+faq: What is SAP BTP in simple terms? || SAP Business Technology Platform (BTP) is SAP's cloud platform for building apps and extensions, integrating SAP and non-SAP systems, managing data and running AI around your business applications. It lets you add what your business needs without modifying the core ERP system.
+faq: Has SAP BTP been renamed? || At SAP Sapphire in May 2026, SAP introduced SAP Business AI Platform, which unifies SAP Business Technology Platform, SAP Business Data Cloud and SAP Business AI. SAP now describes BTP's capabilities as part of, and underpinning, SAP Business AI Platform, while many tools such as the SAP BTP cockpit keep the BTP name.
+faq: How is SAP BTP priced? || SAP offers consumption-based models, such as the SAP BTP Enterprise Agreement (BTPEA) with prepaid credits and Pay-As-You-Go billed monthly in arrears, as well as subscriptions for specific services. Service prices are listed in the SAP Discovery Center, and usage beyond prepaid credits is invoiced at list price.
+faq: Do I need SAP BTP if I move to S/4HANA? || Not for every scenario, but most S/4HANA programmes use it. It is where side-by-side extensions, SAP Integration Suite for interfaces, and many AI and analytics services run, and it is central to keeping a clean core.
+---
+<p><strong>SAP Business Technology Platform (BTP) is the cloud platform that sits around your SAP applications.</strong> It is where you build extensions and apps, connect SAP and non-SAP systems, manage data and run AI, without modifying the ERP core. In May 2026 SAP folded BTP, together with SAP Business Data Cloud and SAP Business AI, into a single offering called SAP Business AI Platform, so you will now hear both names. For a business leader, the practical question is simple: what will we use it for, and how do we pay for it?</p>
+
+<h2>Why BTP exists</h2>
+<p>For decades, companies tailored SAP ERP by changing it from the inside: custom code, modifications and direct table access. That made every upgrade slower and riskier. In the cloud, SAP updates the core regularly, so customisations have to live alongside it and talk to it through stable interfaces. BTP is the place they live. Our article on <a href="/blog/sap-clean-core-explained/">SAP clean core</a> explains why this matters for upgrade costs.</p>
+<p>BTP also does jobs that never belonged in the ERP: connecting dozens of systems, building apps for users outside SAP, combining data from several sources and, increasingly, running AI agents.</p>
+
+<h2>The key areas, in plain English</h2>
+<p>SAP's training on <a href="https://learning.sap.com/courses/discovering-sap-business-technology-platform-1/describing-the-key-areas-of-sap-business-technology-platform_aa41bbd6-2059-47a2-8420-2b1d2cd096be">the key areas of SAP BTP</a> groups its capabilities into four areas:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Area</th><th>What it does for the business</th><th>Main SAP products</th></tr></thead>
+  <tbody>
+    <tr><td>Agent and application development</td><td>Build apps, automate processes, extend SAP applications and create AI agents</td><td>SAP Build (Code, Apps, Process Automation, Work Zone), Joule Studio</td></tr>
+    <tr><td>Integration</td><td>Connect SAP and non-SAP applications, partners and authorities</td><td>SAP Integration Suite, including API Management and Advanced Event Mesh</td></tr>
+    <tr><td>AI and data foundation</td><td>Provide the data, context and AI services that power AI scenarios</td><td>SAP AI Core and AI Launchpad, generative AI hub, SAP HANA Cloud, SAP Business Data Cloud</td></tr>
+    <tr><td>Core platform capabilities</td><td>Run, secure and manage everything above</td><td>Runtimes, identity and access, lifecycle and transport management, connectivity</td></tr>
+  </tbody>
+</table></div>
+<h3>Agent and application development</h3>
+<p>SAP Build is SAP's low-code, pro-code and AI-assisted development environment, for business users as well as professional developers. Joule Studio is the environment for building and managing AI agents that run within Joule. For classic ABAP skills, the ABAP environment lets developers build cloud extensions in ABAP; see <a href="/blog/abap-cloud-vs-classic-abap/">ABAP Cloud vs classic ABAP</a> and our guide to <a href="/blog/sap-rap-restful-application-programming-model/">SAP RAP</a>.</p>
+<h3>Integration</h3>
+<p>SAP Integration Suite is the main integration component. SAP's training describes it as covering application-to-application, business-to-business and business-to-government scenarios, with capabilities for process integration, API management, partner onboarding and event-based messaging. SAP operates the platform and delivers monthly feature updates, so customers do not upgrade it themselves; with the Edge Integration Cell, parts can also run on-premise. If you still run SAP PI/PO, this is its successor; see our article on <a href="/blog/sap-pi-po-end-of-maintenance/">PI/PO end of maintenance</a>.</p>
+<h3>AI and data foundation</h3>
+<p>This area provides AI lifecycle management with SAP AI Core and SAP AI Launchpad, ready-made AI services such as document information extraction, centralised access to large language models through the generative AI hub, and the vector engine in SAP HANA Cloud for grounding AI in business data. SAP Business Data Cloud brings data from multiple systems together in business terms. For the user-facing side, read <a href="/blog/what-is-sap-joule/">what SAP Joule is</a>.</p>
+<h3>Core platform capabilities</h3>
+<p>SAP calls this the engine room: application lifecycle management, security and identity, interoperability, and administration and operations. It runs on Amazon Web Services, Microsoft Azure, Google Cloud and SAP's own data centres.</p>
+
+<h2>How BTP fits into SAP Business AI Platform</h2>
+<p>At SAP Sapphire in May 2026, SAP announced that <a href="https://news.sap.com/2026/05/sap-sapphire-sap-unveils-autonomous-enterprise/">SAP Business AI Platform</a> "now unifies SAP Business Technology Platform, SAP Business Data Cloud and SAP Business AI into a single, governed environment". At its core is SAP Knowledge Graph, which gives AI agents a structured map of business entities and processes, with Joule Studio for building agents and applications.</p>
+<p>SAP's current material describes BTP's capabilities as underpinning SAP Business AI Platform, and the core platform capabilities as "now part of the SAP Business AI Platform". Some product names have already changed, for example SAP's training now refers to the "SAP Business AI Platform, ABAP environment". Others, such as the SAP BTP cockpit, keep the BTP name.</p>
+<p>What this means for you: the platform, tools and skills are the same; the branding has moved towards AI. Expect proposals and documents to use both names for some time, and check which specific services a proposal includes rather than relying on the label.</p>
+
+<h2>How BTP is organised</h2>
+<p>A few concepts help when reading proposals or bills:</p>
+<ul>
+  <li><strong>Global account:</strong> the contract-level account, linked to your commercial agreement.</li>
+  <li><strong>Subaccounts:</strong> where services are enabled and runtimes and service instances run. Many companies separate development, test and production this way.</li>
+  <li><strong>Runtimes:</strong> SAP's lesson on <a href="https://learning.sap.com/courses/operating-sap-business-ai-platform/describing-runtime-environments_a94b3fed-e862-4e04-978c-dae151b704ca">runtime environments</a> describes Cloud Foundry and the Kyma runtime (managed Kubernetes) as cloud-native environments for applications, and the ABAP environment as a runtime purely for ABAP applications. The older Neo environment is for existing customers only, and SAP suggests they plan a migration.</li>
+  <li><strong>Services:</strong> some are subscriptions with their own user interface, others are instances that developers use through APIs.</li>
+</ul>
+
+<h2>How BTP is bought</h2>
+<p>SAP's <a href="https://www.sap.com/products/technology-platform/pricing.html">BTP pricing page</a> describes these options:</p>
+<ul>
+  <li><strong>SAP BTP Enterprise Agreement (BTPEA):</strong> consumption-based, with credits over the contract that are consumed as services are used. It is the evolution of the older Cloud Platform Enterprise Agreement (CPEA). Usage beyond prepaid credits is invoiced monthly at list price.</li>
+  <li><strong>CPEA:</strong> existing customers can continue and renew. SAP suggests evaluating a move to BTPEA at renewal, and not all CPEA services are available in BTPEA. Both can exist, but in separate global accounts.</li>
+  <li><strong>Pay-As-You-Go:</strong> billed monthly in arrears for the previous month's usage.</li>
+  <li><strong>Free tier:</strong> available through BTPEA or Pay-As-You-Go, with access to more than 90 services with paid, free tier and always-free plans. A separate 90-day trial exists for non-commercial testing.</li>
+  <li><strong>Subscriptions</strong> for specific services remain an option, and SAP notes they can be more cost-effective for mature, well-defined use cases.</li>
+</ul>
+<p>Service prices are listed in the SAP Discovery Center. Some BTP entitlements also come bundled with RISE with SAP or SAP GROW contracts; see <a href="/blog/rise-with-sap-explained/">RISE with SAP explained</a>.</p>
+
+<h2>Typical first use cases</h2>
+<ol>
+  <li><strong>Replacing interfaces</strong> from SAP PI/PO or point-to-point connections with SAP Integration Suite.</li>
+  <li><strong>Moving custom code out of the core</strong> during an S/4HANA programme, as side-by-side extensions.</li>
+  <li><strong>Automating approvals and workflows</strong> with SAP Build Process Automation.</li>
+  <li><strong>Building simple apps</strong> for users who do not work in SAP daily, such as field or warehouse staff.</li>
+  <li><strong>Document processing</strong>, for example extracting data from supplier invoices with AI services.</li>
+  <li><strong>Building AI agents</strong> grounded in SAP data, now with Joule Studio.</li>
+</ol>
+
+<h2>Questions to ask before you commit</h2>
+<ul>
+  <li>Which business problems will BTP solve in the first year, and which services do they need?</li>
+  <li>Is consumption-based or subscription pricing better for our usage pattern, and who monitors credit use?</li>
+  <li>What do our RISE or GROW contracts already include?</li>
+  <li>Who governs the platform: account structure, security, transports and cost control?</li>
+  <li>Which skills do we have, and which do we need from a partner?</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Buying credits without a use-case plan,</strong> then letting them expire unused.</li>
+  <li><strong>No platform governance,</strong> leading to sprawling subaccounts and unclear costs.</li>
+  <li><strong>Rebuilding the ERP on BTP,</strong> instead of using it for genuine extensions and integration.</li>
+  <li><strong>Ignoring the renaming,</strong> and assuming "Business AI Platform" is a new product to buy on top.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>SAP BTP is SAP's cloud platform for development, integration, data and AI around your SAP applications.</li>
+  <li>Since May 2026, it is part of SAP Business AI Platform, alongside SAP Business Data Cloud and SAP Business AI.</li>
+  <li>It is bought mainly through consumption-based agreements such as BTPEA or Pay-As-You-Go, or through subscriptions.</li>
+  <li>Start with concrete use cases, such as integration or extensions moved out of the core, and put governance in place early.</li>
+</ul>
+<p>Planning your first BTP use cases or an integration move? See our <a href="/services/sap-btp-development/">SAP BTP development services</a> and <a href="/services/sap-integration/">SAP integration services</a>, or <a href="/contact/">contact us</a>.</p>

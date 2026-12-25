@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP BTP Explained: A Plain-English Guide for Leaders</title>
+<meta name="description" content="SAP BTP explained in plain English: what the platform does, its key areas, how it fits the new SAP Business AI Platform, how it is bought and where to start.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/sap-btp-explained/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="SAP BTP Explained: A Plain-English Guide for Leaders">
+<meta property="og:description" content="SAP BTP explained in plain English: what the platform does, its key areas, how it fits the new SAP Business AI Platform, how it is bought and where to start.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/sap-btp-explained/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Development & BTP", "item": "https://oddesyconsultingandservices.com/blog/category/development-btp/"}, {"@type": "ListItem", "position": 4, "name": "What Is SAP BTP? A Plain-English Guide f…", "item": "https://oddesyconsultingandservices.com/blog/sap-btp-explained/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Is SAP BTP? A Plain-English Guide for Business Leaders", "description": "SAP BTP explained in plain English: what the platform does, its key areas, how it fits the new SAP Business AI Platform, how it is bought and where to start.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "url": "https://oddesyconsultingandservices.com/blog/sap-btp-explained/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/sap-btp-explained/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Development & BTP", "keywords": "sap btp explained", "wordCount": 1316}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SAP BTP in simple terms?", "acceptedAnswer": {"@type": "Answer", "text": "SAP Business Technology Platform (BTP) is SAP's cloud platform for building apps and extensions, integrating SAP and non-SAP systems, managing data and running AI around your business applications. It lets you add what your business needs without modifying the core ERP system."}}, {"@type": "Question", "name": "Has SAP BTP been renamed?", "acceptedAnswer": {"@type": "Answer", "text": "At SAP Sapphire in May 2026, SAP introduced SAP Business AI Platform, which unifies SAP Business Technology Platform, SAP Business Data Cloud and SAP Business AI. SAP now describes BTP's capabilities as part of, and underpinning, SAP Business AI Platform, while many tools such as the SAP BTP cockpit keep the BTP name."}}, {"@type": "Question", "name": "How is SAP BTP priced?", "acceptedAnswer": {"@type": "Answer", "text": "SAP offers consumption-based models, such as the SAP BTP Enterprise Agreement (BTPEA) with prepaid credits and Pay-As-You-Go billed monthly in arrears, as well as subscriptions for specific services. Service prices are listed in the SAP Discovery Center, and usage beyond prepaid credits is invoiced at list price."}}, {"@type": "Question", "name": "Do I need SAP BTP if I move to S/4HANA?", "acceptedAnswer": {"@type": "Answer", "text": "Not for every scenario, but most S/4HANA programmes use it. It is where side-by-side extensions, SAP Integration Suite for interfaces, and many AI and analytics services run, and it is central to keeping a clean core."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/development-btp/">Development &amp; BTP</a></li><li aria-current="page">What Is SAP BTP? A Plain-English Guide f…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Development &amp; BTP &middot; 6 min read</p>
+  <h1>What Is SAP BTP? A Plain-English Guide for Business Leaders</h1>
+  <p class="lead">SAP Business Technology Platform is where you build extensions, connect systems, manage data and run AI around your SAP applications. Here is what it does, how it now fits into SAP Business AI Platform, how it is bought and how to start.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-12-23">23 Dec 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>SAP Business Technology Platform (BTP) is the cloud platform that sits around your SAP applications.</strong> It is where you build extensions and apps, connect SAP and non-SAP systems, manage data and run AI, without modifying the ERP core. In May 2026 SAP folded BTP, together with SAP Business Data Cloud and SAP Business AI, into a single offering called SAP Business AI Platform, so you will now hear both names. For a business leader, the practical question is simple: what will we use it for, and how do we pay for it?</p>
+
+<h2>Why BTP exists</h2>
+<p>For decades, companies tailored SAP ERP by changing it from the inside: custom code, modifications and direct table access. That made every upgrade slower and riskier. In the cloud, SAP updates the core regularly, so customisations have to live alongside it and talk to it through stable interfaces. BTP is the place they live. Our article on <a href="/blog/sap-clean-core-explained/">SAP clean core</a> explains why this matters for upgrade costs.</p>
+<p>BTP also does jobs that never belonged in the ERP: connecting dozens of systems, building apps for users outside SAP, combining data from several sources and, increasingly, running AI agents.</p>
+
+<h2>The key areas, in plain English</h2>
+<p>SAP's training on <a href="https://learning.sap.com/courses/discovering-sap-business-technology-platform-1/describing-the-key-areas-of-sap-business-technology-platform_aa41bbd6-2059-47a2-8420-2b1d2cd096be">the key areas of SAP BTP</a> groups its capabilities into four areas:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Area</th><th>What it does for the business</th><th>Main SAP products</th></tr></thead>
+  <tbody>
+    <tr><td>Agent and application development</td><td>Build apps, automate processes, extend SAP applications and create AI agents</td><td>SAP Build (Code, Apps, Process Automation, Work Zone), Joule Studio</td></tr>
+    <tr><td>Integration</td><td>Connect SAP and non-SAP applications, partners and authorities</td><td>SAP Integration Suite, including API Management and Advanced Event Mesh</td></tr>
+    <tr><td>AI and data foundation</td><td>Provide the data, context and AI services that power AI scenarios</td><td>SAP AI Core and AI Launchpad, generative AI hub, SAP HANA Cloud, SAP Business Data Cloud</td></tr>
+    <tr><td>Core platform capabilities</td><td>Run, secure and manage everything above</td><td>Runtimes, identity and access, lifecycle and transport management, connectivity</td></tr>
+  </tbody>
+</table></div>
+<h3>Agent and application development</h3>
+<p>SAP Build is SAP's low-code, pro-code and AI-assisted development environment, for business users as well as professional developers. Joule Studio is the environment for building and managing AI agents that run within Joule. For classic ABAP skills, the ABAP environment lets developers build cloud extensions in ABAP; see <a href="/blog/abap-cloud-vs-classic-abap/">ABAP Cloud vs classic ABAP</a> and our guide to <a href="/blog/sap-rap-restful-application-programming-model/">SAP RAP</a>.</p>
+<h3>Integration</h3>
+<p>SAP Integration Suite is the main integration component. SAP's training describes it as covering application-to-application, business-to-business and business-to-government scenarios, with capabilities for process integration, API management, partner onboarding and event-based messaging. SAP operates the platform and delivers monthly feature updates, so customers do not upgrade it themselves; with the Edge Integration Cell, parts can also run on-premise. If you still run SAP PI/PO, this is its successor; see our article on <a href="/blog/sap-pi-po-end-of-maintenance/">PI/PO end of maintenance</a>.</p>
+<h3>AI and data foundation</h3>
+<p>This area provides AI lifecycle management with SAP AI Core and SAP AI Launchpad, ready-made AI services such as document information extraction, centralised access to large language models through the generative AI hub, and the vector engine in SAP HANA Cloud for grounding AI in business data. SAP Business Data Cloud brings data from multiple systems together in business terms. For the user-facing side, read <a href="/blog/what-is-sap-joule/">what SAP Joule is</a>.</p>
+<h3>Core platform capabilities</h3>
+<p>SAP calls this the engine room: application lifecycle management, security and identity, interoperability, and administration and operations. It runs on Amazon Web Services, Microsoft Azure, Google Cloud and SAP's own data centres.</p>
+
+<h2>How BTP fits into SAP Business AI Platform</h2>
+<p>At SAP Sapphire in May 2026, SAP announced that <a href="https://news.sap.com/2026/05/sap-sapphire-sap-unveils-autonomous-enterprise/">SAP Business AI Platform</a> "now unifies SAP Business Technology Platform, SAP Business Data Cloud and SAP Business AI into a single, governed environment". At its core is SAP Knowledge Graph, which gives AI agents a structured map of business entities and processes, with Joule Studio for building agents and applications.</p>
+<p>SAP's current material describes BTP's capabilities as underpinning SAP Business AI Platform, and the core platform capabilities as "now part of the SAP Business AI Platform". Some product names have already changed, for example SAP's training now refers to the "SAP Business AI Platform, ABAP environment". Others, such as the SAP BTP cockpit, keep the BTP name.</p>
+<p>What this means for you: the platform, tools and skills are the same; the branding has moved towards AI. Expect proposals and documents to use both names for some time, and check which specific services a proposal includes rather than relying on the label.</p>
+
+<h2>How BTP is organised</h2>
+<p>A few concepts help when reading proposals or bills:</p>
+<ul>
+  <li><strong>Global account:</strong> the contract-level account, linked to your commercial agreement.</li>
+  <li><strong>Subaccounts:</strong> where services are enabled and runtimes and service instances run. Many companies separate development, test and production this way.</li>
+  <li><strong>Runtimes:</strong> SAP's lesson on <a href="https://learning.sap.com/courses/operating-sap-business-ai-platform/describing-runtime-environments_a94b3fed-e862-4e04-978c-dae151b704ca">runtime environments</a> describes Cloud Foundry and the Kyma runtime (managed Kubernetes) as cloud-native environments for applications, and the ABAP environment as a runtime purely for ABAP applications. The older Neo environment is for existing customers only, and SAP suggests they plan a migration.</li>
+  <li><strong>Services:</strong> some are subscriptions with their own user interface, others are instances that developers use through APIs.</li>
+</ul>
+
+<h2>How BTP is bought</h2>
+<p>SAP's <a href="https://www.sap.com/products/technology-platform/pricing.html">BTP pricing page</a> describes these options:</p>
+<ul>
+  <li><strong>SAP BTP Enterprise Agreement (BTPEA):</strong> consumption-based, with credits over the contract that are consumed as services are used. It is the evolution of the older Cloud Platform Enterprise Agreement (CPEA). Usage beyond prepaid credits is invoiced monthly at list price.</li>
+  <li><strong>CPEA:</strong> existing customers can continue and renew. SAP suggests evaluating a move to BTPEA at renewal, and not all CPEA services are available in BTPEA. Both can exist, but in separate global accounts.</li>
+  <li><strong>Pay-As-You-Go:</strong> billed monthly in arrears for the previous month's usage.</li>
+  <li><strong>Free tier:</strong> available through BTPEA or Pay-As-You-Go, with access to more than 90 services with paid, free tier and always-free plans. A separate 90-day trial exists for non-commercial testing.</li>
+  <li><strong>Subscriptions</strong> for specific services remain an option, and SAP notes they can be more cost-effective for mature, well-defined use cases.</li>
+</ul>
+<p>Service prices are listed in the SAP Discovery Center. Some BTP entitlements also come bundled with RISE with SAP or SAP GROW contracts; see <a href="/blog/rise-with-sap-explained/">RISE with SAP explained</a>.</p>
+
+<h2>Typical first use cases</h2>
+<ol>
+  <li><strong>Replacing interfaces</strong> from SAP PI/PO or point-to-point connections with SAP Integration Suite.</li>
+  <li><strong>Moving custom code out of the core</strong> during an S/4HANA programme, as side-by-side extensions.</li>
+  <li><strong>Automating approvals and workflows</strong> with SAP Build Process Automation.</li>
+  <li><strong>Building simple apps</strong> for users who do not work in SAP daily, such as field or warehouse staff.</li>
+  <li><strong>Document processing</strong>, for example extracting data from supplier invoices with AI services.</li>
+  <li><strong>Building AI agents</strong> grounded in SAP data, now with Joule Studio.</li>
+</ol>
+
+<h2>Questions to ask before you commit</h2>
+<ul>
+  <li>Which business problems will BTP solve in the first year, and which services do they need?</li>
+  <li>Is consumption-based or subscription pricing better for our usage pattern, and who monitors credit use?</li>
+  <li>What do our RISE or GROW contracts already include?</li>
+  <li>Who governs the platform: account structure, security, transports and cost control?</li>
+  <li>Which skills do we have, and which do we need from a partner?</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Buying credits without a use-case plan,</strong> then letting them expire unused.</li>
+  <li><strong>No platform governance,</strong> leading to sprawling subaccounts and unclear costs.</li>
+  <li><strong>Rebuilding the ERP on BTP,</strong> instead of using it for genuine extensions and integration.</li>
+  <li><strong>Ignoring the renaming,</strong> and assuming "Business AI Platform" is a new product to buy on top.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>SAP BTP is SAP's cloud platform for development, integration, data and AI around your SAP applications.</li>
+  <li>Since May 2026, it is part of SAP Business AI Platform, alongside SAP Business Data Cloud and SAP Business AI.</li>
+  <li>It is bought mainly through consumption-based agreements such as BTPEA or Pay-As-You-Go, or through subscriptions.</li>
+  <li>Start with concrete use cases, such as integration or extensions moved out of the core, and put governance in place early.</li>
+</ul>
+<p>Planning your first BTP use cases or an integration move? See our <a href="/services/sap-btp-development/">SAP BTP development services</a> and <a href="/services/sap-integration/">SAP integration services</a>, or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is SAP BTP in simple terms?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP Business Technology Platform (BTP) is SAP&#x27;s cloud platform for building apps and extensions, integrating SAP and non-SAP systems, managing data and running AI around your business applications. It lets you add what your business needs without modifying the core ERP system.</p></details><details><summary>Has SAP BTP been renamed?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>At SAP Sapphire in May 2026, SAP introduced SAP Business AI Platform, which unifies SAP Business Technology Platform, SAP Business Data Cloud and SAP Business AI. SAP now describes BTP&#x27;s capabilities as part of, and underpinning, SAP Business AI Platform, while many tools such as the SAP BTP cockpit keep the BTP name.</p></details><details><summary>How is SAP BTP priced?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP offers consumption-based models, such as the SAP BTP Enterprise Agreement (BTPEA) with prepaid credits and Pay-As-You-Go billed monthly in arrears, as well as subscriptions for specific services. Service prices are listed in the SAP Discovery Center, and usage beyond prepaid credits is invoiced at list price.</p></details><details><summary>Do I need SAP BTP if I move to S/4HANA?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not for every scenario, but most S/4HANA programmes use it. It is where side-by-side extensions, SAP Integration Suite for interfaces, and many AI and analytics services run, and it is central to keeping a clean core.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-integration/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>SAP Integration</a></li><li><a href="/services/sap-btp-development/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>SAP BTP &amp; Custom Development</a></li></ul></div>
+    
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/sap-rap-restful-application-programming-model/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>8 min read</span></div>
+  <h3>SAP RAP: The ABAP RESTful Application Programming Model Explained</h3><p>RAP is SAP&#x27;s programming model for building SAP Fiori apps and Web APIs in ABAP. Here is how a RAP application is built, layer by layer, how managed and unmanaged implementations differ, and how to get started.</p>
+  <span class="post-foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/abap-cloud-vs-classic-abap/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>6 min read</span></div>
+  <h3>ABAP Cloud vs Classic ABAP: What Changes for Developers</h3><p>ABAP Cloud is SAP&#x27;s development model for upgrade-stable extensions: a restricted language version, released APIs, RAP and ADT. Here is how it differs from classic ABAP, where each applies and how the clean core levels change the picture.</p>
+  <span class="post-foot"><time datetime="2026-11-30">30 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-clean-core-explained/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>3 min read</span></div>
+  <h3>SAP Clean Core Explained: What It Means and Why It Matters</h3><p>Clean core is the principle behind upgrade-friendly SAP systems. Here&#x27;s what it means in practice and how to move towards it, step by step.</p>
+  <span class="post-foot"><time datetime="2026-11-07">7 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded EWM vs Decentralised EWM: Which Should You Choose?</title>
+<meta name="description" content="Embedded EWM vs decentralised EWM in S/4HANA compared: architecture, master data and delivery integration, multiple ERPs, operations and how to decide.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/embedded-ewm-vs-decentralized-ewm/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="Embedded EWM vs Decentralised EWM: Which Should You Choose?">
+<meta property="og:description" content="Embedded EWM vs decentralised EWM in S/4HANA compared: architecture, master data and delivery integration, multiple ERPs, operations and how to decide.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/embedded-ewm-vs-decentralized-ewm/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Logistics & Supply Chain", "item": "https://oddesyconsultingandservices.com/blog/category/logistics-supply-chain/"}, {"@type": "ListItem", "position": 4, "name": "Embedded EWM vs Decentralised EWM: Which…", "item": "https://oddesyconsultingandservices.com/blog/embedded-ewm-vs-decentralized-ewm/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Embedded EWM vs Decentralised EWM: Which Should You Choose?", "description": "Embedded EWM vs decentralised EWM in S/4HANA compared: architecture, master data and delivery integration, multiple ERPs, operations and how to decide.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "url": "https://oddesyconsultingandservices.com/blog/embedded-ewm-vs-decentralized-ewm/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/embedded-ewm-vs-decentralized-ewm/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Logistics & Supply Chain", "keywords": "embedded ewm vs decentralized ewm", "wordCount": 1519}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between embedded and decentralised EWM?", "acceptedAnswer": {"@type": "Answer", "text": "Embedded EWM runs inside the SAP S/4HANA system that also runs finance, sales and procurement, and shares its master data. Decentralised EWM runs in a separate S/4HANA-based system used only for warehouse management, connected to one or more ERP systems that send it master data and deliveries."}}, {"@type": "Question", "name": "Does embedded EWM still use qRFC and deliveries?", "acceptedAnswer": {"@type": "Answer", "text": "Largely, yes. SAP's training notes that embedded EWM is technically also a decentralised solution: inbound and outbound deliveries are still distributed from the ERP part of the system to the EWM part. Some processes, such as synchronised goods movements, work without deliveries, depending on the release."}}, {"@type": "Question", "name": "Can one decentralised EWM serve several ERP systems?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SAP's integration guide states that multiple SAP ERP or SAP S/4HANA systems, or a mix of both, can be connected to a decentralised EWM on S/4HANA. Material numbers must be unique across those ERP systems, and business partner numbers too unless you map them with the Data Replication Framework."}}, {"@type": "Question", "name": "How is master data transferred to decentralised EWM on S/4HANA?", "acceptedAnswer": {"@type": "Answer", "text": "Not with the Core Interface. Master data is sent with ALE and IDocs, or for business partners with the Data Replication Framework, which requires Customer/Vendor Integration in the sending ERP. In embedded EWM no transfer is needed because the master data is shared."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/logistics-supply-chain/">Logistics &amp; Supply Chain</a></li><li aria-current="page">Embedded EWM vs Decentralised EWM: Which…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Logistics &amp; Supply Chain &middot; 7 min read</p>
+  <h1>Embedded EWM vs Decentralised EWM: Which Should You Choose?</h1>
+  <p class="lead">Embedded and decentralised EWM share the same application but differ in where it runs, how master data and deliveries reach it, and how it is operated. Here is what changes in practice and how to decide for each warehouse.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-12-14">14 Dec 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>Embedded EWM runs inside your SAP S/4HANA system and shares its master data; decentralised EWM runs in a separate S/4HANA-based system dedicated to the warehouse, fed with master data and deliveries from one or more ERP systems.</strong> The warehouse functions are largely the same. What differs is the system landscape, how data reaches the warehouse, how many ERP systems it can serve, and how independently it can be run and upgraded. For most standard warehouses, embedded is the simpler choice; decentralised earns its extra system when a warehouse must be isolated, serve several ERPs or move ahead of the ERP migration.</p>
+<p>This guide goes deeper than our overview of <a href="/blog/sap-ewm-vs-wm/">SAP EWM vs WM</a>: it covers how each option works technically and what that means for projects and operations.</p>
+
+<h2>How each option works</h2>
+<p>EWM was originally built as a decentralised warehouse system on the SAP SCM platform. SAP's training on <a href="https://learning.sap.com/courses/exploring-business-processes-in-sap-ewm-for-sap-s-4hana-cloud-private-edition/introducing-sap-s4-hana-extended-warehouse-management">introducing S/4HANA EWM</a> explains that EWM 9.5 was the last release on SCM; its successor is based on S/4HANA and can be used embedded or decentralised. Since S/4HANA 1610, EWM is included in S/4HANA, so the embedded option needs no separate installation.</p>
+<ul>
+  <li><strong>Embedded EWM</strong> runs in the same S/4HANA system and client as MM, SD, PP and finance.</li>
+  <li><strong>Decentralised EWM</strong> is, in SAP's words in its <a href="https://help.sap.com/doc/cae0ee080f144ca08e969756db05ae90/2021/en-US/HTG_Integration_SAP_ERP_with_decEWM_on_S41909_V2_7.pdf">integration how-to guide</a>, "an SAP S/4HANA on premise system for EWM usage". The stock in its warehouses is not managed by active inventory management in that system and client, and the core logistics applications are not used there for that stock. The ERP stays in the central system.</li>
+</ul>
+<p>In SAP S/4HANA Cloud Private Edition both options exist under different names: SAP calls the decentralised option <em>extra-stack</em> and the embedded option <em>in-stack</em>. Warehouse management in S/4HANA Cloud Public Edition is based on EWM with a smaller scope.</p>
+<p>One point surprises many teams: <strong>embedded EWM is still decoupled internally.</strong> SAP's training states that embedded EWM is technically also a decentralised solution, so inbound and outbound deliveries are still distributed from one part of the system to the other. The exception is synchronised goods movement, available only in embedded EWM, and some processes can run without deliveries depending on the release. Expect queues and delivery monitoring in both options.</p>
+
+<h2>Side-by-side comparison</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Embedded EWM</th><th>Decentralised EWM on S/4HANA</th></tr></thead>
+  <tbody>
+    <tr><th>Systems</th><td>One S/4HANA system</td><td>Separate S/4HANA system for the warehouse, plus the ERP</td></tr>
+    <tr><th>Master data</th><td>Shared with the ERP; no transfer</td><td>Replicated with ALE/IDocs or, for business partners, the Data Replication Framework</td></tr>
+    <tr><th>Deliveries</th><td>Distributed internally between the ERP and EWM parts</td><td>Sent between systems with qRFC</td></tr>
+    <tr><th>Connected ERPs</th><td>Only its own S/4HANA</td><td>SAP ERP 6.0 EhP 3 or higher, S/4HANA, or several of them</td></tr>
+    <tr><th>Basic and advanced scope</th><td>Choose basic or advanced warehouse management per warehouse</td><td>See the release information note for your release</td></tr>
+    <tr><th>Release and upgrade</th><td>Upgraded with S/4HANA</td><td>Own system, so its upgrade can be planned separately</td></tr>
+    <tr><th>Private Edition name</th><td>In-stack</td><td>Extra-stack</td></tr>
+  </tbody>
+</table></div>
+<p>The exact functional differences change by release. SAP points to Note 1606493 for deployment best practices and to the release information notes for each release, for example Notes 3376453 (EWM in S/4HANA 2023) and 3376455 (decentralised EWM on S/4HANA 2023). Check the notes for your target release before deciding.</p>
+
+<h2>Master data: shared or replicated</h2>
+<p>This is the biggest practical difference. SAP's lesson on <a href="https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/transferring-master-data-from-sap-erp-to-sap-ewm">transferring master data from SAP ERP to SAP EWM</a> explains both models.</p>
+<h3>Embedded EWM</h3>
+<ul>
+  <li>Master data is not transferred but shared: materials, batches, customers and suppliers are the same objects the ERP uses, enhanced with EWM-specific data.</li>
+  <li>There is no location for the plant and so no location product. Supply chain units for the warehouse and shipping or receiving points are created manually.</li>
+  <li>The warehouse product is created manually or through slotting.</li>
+</ul>
+<h3>Decentralised EWM on S/4HANA</h3>
+<ul>
+  <li>The Core Interface (CIF), used for SCM-based EWM up to 9.5, cannot be used for master data, because the EWM part uses the ERP master data objects of its own S/4HANA system, which CIF cannot create.</li>
+  <li>Master data is sent with an <strong>ALE distribution model and IDocs</strong>: materials, customers, vendors and carriers, addresses, batches and the classification system.</li>
+  <li>Business partners can alternatively be sent with the <strong>Data Replication Framework (DRF)</strong>, which requires Customer/Vendor Integration in the sending ERP. If you are still on ECC, our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI conversion</a> explains what that involves.</li>
+  <li>With ALE, changes are picked up through change pointers, which are usually processed on a schedule. With DRF, business partner changes can be sent immediately when the ERP is ECC 6.0 EhP 7 or S/4HANA. Batches can be sent immediately via IDoc (SAP Note 2881061).</li>
+  <li>The plant has to be created in the decentralised EWM system as it is in the ERP.</li>
+</ul>
+<p>In practice, decentralised EWM adds a master data integration workstream: distribution models, reduced message types, partner profiles, filters, change pointer jobs and monitoring. SAP's how-to guide walks through each of these settings.</p>
+
+<h2>Deliveries and integration</h2>
+<p>For transaction data, SAP's integration guide states that EWM communicates with the ERP via queued remote function calls (qRFC), which allow parallel processing. In the ERP, the business function <code>LOG_LE_INTEGRATION</code> has to be active. Inbound and outbound deliveries, goods movements and confirmations travel through these queues.</p>
+<p>For a decentralised system, plan the operational side from the start: RFC users and destinations, logical systems and business systems, qRFC monitoring, and IDoc monitoring. SAP's guide lists the usual tools, including the warehouse monitor <code>/SCWM/MON</code>, which can show EWM-relevant IDocs, and transactions WE02, WE05, BD87 and SM58. Quality management for decentralised EWM has its own configuration guide, attached to SAP Note 2775887.</p>
+
+<h2>One EWM for several ERP systems</h2>
+<p>This is something only the decentralised option can do. SAP's integration guide states that you can connect multiple SAP ERP or S/4HANA systems, or a combination, to one decentralised EWM. There are two conditions to plan for:</p>
+<ul>
+  <li><strong>Materials</strong> must have different material numbers across the connected ERP systems, because ALE offers no material number mapping.</li>
+  <li><strong>Business partners</strong> must also be unique if distributed with ALE. With DRF, key mapping lets ERP systems with overlapping business partner numbers share one EWM.</li>
+</ul>
+<p>Shared distribution centres serving several company ERPs, or a group consolidating warehouses while its ERP landscape is still fragmented, are typical reasons to use this.</p>
+
+<h2>Timing your migration</h2>
+<p>Decentralised EWM on S/4HANA can be connected to SAP ERP 6.0 from enhancement package 3. That allows a warehouse to move to EWM before the ERP moves to S/4HANA, separating the warehouse change from the ERP conversion. Plan and test how the warehouse will be connected to the converted system with your partner and the release notes.</p>
+<p>Embedded EWM, by contrast, arrives with your S/4HANA system: the warehouse moves when the ERP moves, unless you keep LE-WM or Stock Room Management for a period. Check the end dates that apply to your current solution: SAP's training notes that LE-WM in S/4HANA is part of the compatibility scope, and that mainstream maintenance for SCM-based EWM 9.5 was planned to end in 2025. Our <a href="/blog/sap-ewm-vs-wm/">EWM vs WM guide</a> covers those deadlines.</p>
+
+<h2>How to decide, warehouse by warehouse</h2>
+<p>Start from embedded and move to decentralised only when there is a concrete reason. Ask these questions for each warehouse:</p>
+<ol>
+  <li><strong>Must the warehouse keep running when the ERP system is down or being upgraded?</strong> If yes, decentralised gives it its own system and maintenance window.</li>
+  <li><strong>Does it serve more than one ERP system?</strong> Only decentralised can do that.</li>
+  <li><strong>Must the warehouse go live before the ERP moves to S/4HANA?</strong> Decentralised can connect to ECC first.</li>
+  <li><strong>Is throughput or automation so demanding</strong> that you want to size and tune the warehouse system separately? Evaluate decentralised, and size both options.</li>
+  <li><strong>Do you need functions that differ between the options</strong> in your release? Check the release information notes.</li>
+  <li><strong>Can your team run the extra integration?</strong> Decentralised means another system to patch, monitor and keep in sync, plus a master data interface.</li>
+</ol>
+<p>If none of the first four apply, embedded is usually the better answer: one system, no master data replication, synchronised goods movements and a smaller support burden.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Assuming embedded means "no interfaces".</strong> Deliveries still flow through queues internally; plan monitoring either way.</li>
+  <li><strong>Underestimating master data replication</strong> in decentralised projects, especially change handling and batch and classification data.</li>
+  <li><strong>Overlapping numbers</strong> when connecting several ERP systems to one EWM.</li>
+  <li><strong>Choosing decentralised by habit</strong> because EWM 9.5 was decentralised, without a current business reason.</li>
+  <li><strong>Ignoring the release notes.</strong> Feature differences between the options change from release to release.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Both options run the same S/4HANA-based EWM; embedded shares the ERP system, decentralised has its own.</li>
+  <li>Embedded shares master data; decentralised replicates it with ALE/IDocs or DRF, and deliveries flow via qRFC.</li>
+  <li>Only decentralised can serve several ERP systems or connect to ECC ahead of an S/4HANA migration.</li>
+  <li>Default to embedded; choose decentralised for isolation, multiple ERPs or migration sequencing, and check the release notes for functional differences.</li>
+</ul>
+<p>Designing your S/4HANA warehouse landscape? See our <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a> and <a href="/services/sap-integration/">SAP integration services</a>, or <a href="/contact/">contact us</a>. If you want hands-on EWM training for your team, <a href="https://youronementor.com">youronementor.com</a> offers SAP MM and EWM training.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is the difference between embedded and decentralised EWM?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Embedded EWM runs inside the SAP S/4HANA system that also runs finance, sales and procurement, and shares its master data. Decentralised EWM runs in a separate S/4HANA-based system used only for warehouse management, connected to one or more ERP systems that send it master data and deliveries.</p></details><details><summary>Does embedded EWM still use qRFC and deliveries?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Largely, yes. SAP&#x27;s training notes that embedded EWM is technically also a decentralised solution: inbound and outbound deliveries are still distributed from the ERP part of the system to the EWM part. Some processes, such as synchronised goods movements, work without deliveries, depending on the release.</p></details><details><summary>Can one decentralised EWM serve several ERP systems?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. SAP&#x27;s integration guide states that multiple SAP ERP or SAP S/4HANA systems, or a mix of both, can be connected to a decentralised EWM on S/4HANA. Material numbers must be unique across those ERP systems, and business partner numbers too unless you map them with the Data Replication Framework.</p></details><details><summary>How is master data transferred to decentralised EWM on S/4HANA?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not with the Core Interface. Master data is sent with ALE and IDocs, or for business partners with the Data Replication Framework, which requires Customer/Vendor Integration in the sending ERP. In embedded EWM no transfer is needed because the master data is shared.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-s4hana-implementation/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg>SAP S/4HANA Implementation</a></li></ul></div>
+    <div class="side-box side-train"><h2 class="side-h">Learn SAP MM &amp; EWM</h2><p>Live batches, self-paced courses and 1-on-1 mentorship.</p><a href="https://youronementor.com" target="_blank" rel="noopener" class="btn btn-dark btn-block">Explore training <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><span class="sr">(opens in a new tab)</span></a></div>
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/sap-mm-procure-to-pay-process/">
+  <div class="post-meta"><span class="tag">Logistics &amp; Supply Chain</span><span>6 min read</span></div>
+  <h3>SAP MM Procure-to-Pay Process: Step by Step in S/4HANA</h3><p>Procure-to-pay runs from a purchase requisition to the payment of the supplier. Here is each step in S/4HANA, with the documents, apps, accounting entries and controls involved, including a worked posting example.</p>
+  <span class="post-foot"><time datetime="2026-12-25">25 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-ewm-vs-wm/">
+  <div class="post-meta"><span class="tag">Logistics &amp; Supply Chain</span><span>7 min read</span></div>
+  <h3>SAP EWM vs WM: Key Differences and How to Plan the Move in S/4HANA</h3><p>LE-WM is no longer the target for warehouse management in S/4HANA. This guide compares WM, Stock Room Management and basic and advanced EWM, and shows how to decide where your warehouses should go.</p>
+  <span class="post-foot"><time datetime="2026-11-16">16 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-btp-explained/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>6 min read</span></div>
+  <h3>What Is SAP BTP? A Plain-English Guide for Business Leaders</h3><p>SAP Business Technology Platform is where you build extensions, connect systems, manage data and run AI around your SAP applications. Here is what it does, how it now fits into SAP Business AI Platform, how it is bought and how to start.</p>
+  <span class="post-foot"><time datetime="2026-12-23">23 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

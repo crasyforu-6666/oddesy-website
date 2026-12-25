@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP MM Procure-to-Pay Process: Step by Step in S/4HANA</title>
+<meta name="description" content="The SAP MM procure-to-pay process in S/4HANA, step by step: documents, Fiori apps and transactions, accounting entries, invoice blocks and common problems.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/sap-mm-procure-to-pay-process/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="SAP MM Procure-to-Pay Process: Step by Step in S/4HANA">
+<meta property="og:description" content="The SAP MM procure-to-pay process in S/4HANA, step by step: documents, Fiori apps and transactions, accounting entries, invoice blocks and common problems.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/sap-mm-procure-to-pay-process/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Logistics & Supply Chain", "item": "https://oddesyconsultingandservices.com/blog/category/logistics-supply-chain/"}, {"@type": "ListItem", "position": 4, "name": "SAP MM Procure-to-Pay Process: Step by S…", "item": "https://oddesyconsultingandservices.com/blog/sap-mm-procure-to-pay-process/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SAP MM Procure-to-Pay Process: Step by Step in S/4HANA", "description": "The SAP MM procure-to-pay process in S/4HANA, step by step: documents, Fiori apps and transactions, accounting entries, invoice blocks and common problems.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://oddesyconsultingandservices.com/blog/sap-mm-procure-to-pay-process/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/sap-mm-procure-to-pay-process/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Logistics & Supply Chain", "keywords": "sap mm procure to pay process", "wordCount": 1346}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the steps of the procure-to-pay process in SAP?", "acceptedAnswer": {"@type": "Answer", "text": "SAP describes six typical steps: requirement determination (purchase requisition), source of supply determination, purchase order processing, goods receipt or service entry, invoice entry and verification, and payment processing in Financial Accounting."}}, {"@type": "Question", "name": "What accounting entries does procure-to-pay create?", "acceptedAnswer": {"@type": "Answer", "text": "There is no financial posting for the requisition or purchase order. At goods receipt, the stock account is debited and the GR/IR clearing account credited. At invoice receipt, the GR/IR clearing account is debited and the supplier account credited, with any price differences and input tax posted to their own accounts. Payment then clears the supplier liability."}}, {"@type": "Question", "name": "Why is a supplier invoice blocked for payment?", "acceptedAnswer": {"@type": "Answer", "text": "If the invoice differs from the purchase order or goods receipt by more than the configured tolerances, for example in price or quantity, S/4HANA posts the invoice but blocks it for payment. It can be released manually or automatically once the reason no longer applies, for example after a further delivery or a price correction."}}, {"@type": "Question", "name": "Which Fiori apps are used in procure-to-pay?", "acceptedAnswer": {"@type": "Answer", "text": "Common apps include Manage Purchase Requisitions, Manage Purchase Orders, Post Goods Receipt for Purchasing Document, Create Supplier Invoice and Release Blocked Invoices. In SAP GUI, the corresponding classic transactions are ME51N, ME21N, MIGO, MIRO and MRBR."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/logistics-supply-chain/">Logistics &amp; Supply Chain</a></li><li aria-current="page">SAP MM Procure-to-Pay Process: Step by S…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Logistics &amp; Supply Chain &middot; 6 min read</p>
+  <h1>SAP MM Procure-to-Pay Process: Step by Step in S/4HANA</h1>
+  <p class="lead">Procure-to-pay runs from a purchase requisition to the payment of the supplier. Here is each step in S/4HANA, with the documents, apps, accounting entries and controls involved, including a worked posting example.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-12-25">25 Dec 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>Procure-to-pay (P2P) is the process from recognising a need to buy something to paying the supplier for it.</strong> In SAP S/4HANA it runs across purchasing, inventory management, invoice verification and Financial Accounting: a purchase requisition becomes a purchase order, the goods receipt records the delivery, the supplier invoice is checked against both, and the payment program settles the liability. Each step creates a document linked to the purchase order, so the whole flow can be traced from one place.</p>
+<p>This guide walks through each step with the documents, apps and transactions involved, then shows the accounting entries using a worked example from SAP's own training.</p>
+
+<h2>The six steps at a glance</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/outlining-a-general-procurement-process_dfbc33f8-72f1-4d30-a4cd-bd63d48d7a70">the general procurement process</a> describes these steps:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step</th><th>Document</th><th>Typical app or transaction</th><th>Who</th></tr></thead>
+  <tbody>
+    <tr><td>1. Requirement determination</td><td>Purchase requisition</td><td>Manage Purchase Requisitions; ME51N; or an MRP run</td><td>User department, MRP planner</td></tr>
+    <tr><td>2. Source of supply</td><td>RFQ, quotation, info record, contract</td><td>Source determination in the requisition</td><td>Purchasing</td></tr>
+    <tr><td>3. Purchase order</td><td>Purchase order</td><td>Manage Purchase Orders; ME21N; or automatic conversion</td><td>Purchasing</td></tr>
+    <tr><td>4. Goods receipt or service entry</td><td>Material document, or service entry sheet</td><td>Post Goods Receipt for Purchasing Document; MIGO</td><td>Warehouse, or requester for services</td></tr>
+    <tr><td>5. Invoice entry and verification</td><td>Supplier invoice</td><td>Create Supplier Invoice; MIRO</td><td>Accounts payable</td></tr>
+    <tr><td>6. Payment</td><td>Payment document</td><td>Payment program in Financial Accounting</td><td>Accounts payable, treasury</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Step by step</h2>
+<h3>1. Requirement determination: the purchase requisition</h3>
+<p>A purchase requisition tells purchasing that a material or service is needed. SAP notes it can be created manually, for example by a user department, or automatically, for example by an MRP run. It is an internal document: no supplier sees it and nothing is posted in Finance. Approval workflows, where used, usually apply here.</p>
+<h3>2. Source of supply determination</h3>
+<p>Purchasing identifies a supplier. The system supports this by proposing existing sources: previous purchase orders, outline agreements (contracts and scheduling agreements) and purchasing info records. Where no source exists, purchasing can send requests for quotation (RFQs) and compare quotations. Good master data here, such as maintained info records, is what makes later automation possible.</p>
+<h3>3. Purchase order processing</h3>
+<p>Once a source is assigned, the requisition is converted into a purchase order, manually or automatically. The purchase order is the external commitment to the supplier: material, quantity, price, delivery date, plant and terms. It is also the anchor document for everything that follows. Still no posting in Finance.</p>
+<h3>4. Goods receipt or service entry</h3>
+<p>SAP distinguishes materials from services here. For materials, a goods receipt is posted with reference to the purchase order. For services, a service entry sheet is created with reference to the purchase order and must be accepted. Because the items are proposed from the purchase order, the person posting can check that what arrived matches what was ordered. For stock material, this is the first step with an accounting impact.</p>
+<h3>5. Invoice entry and verification</h3>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana/executing-the-incoming-invoice-process-and-the-integration-to-sap-s-4hana-finance">the incoming invoice process</a> describes the accounts payable clerk entering the invoice data, such as gross amount, tax, invoice date and the supplier's reference, in the Create Supplier Invoice app. When the invoice references a purchase order, the system proposes the purchase order items and goods receipts, and the clerk corrects amounts, quantities or tax codes where the supplier's invoice differs.</p>
+<p>The system then compares each invoice item with the purchase order and goods receipt. This is the familiar <strong>three-way match</strong>. If a deviation is outside the defined tolerances, the invoice is still posted, but it is blocked for payment until the issue is clarified. Invoice entry also updates the purchase order history.</p>
+<h3>6. Payment processing</h3>
+<p>The supplier liability created by the invoice is paid, usually through the payment program run by Financial Accounting. SAP's training notes that logistics invoice verification does not include the payment itself; that is a Finance task. Blocked invoices are excluded until released.</p>
+
+<h2>The accounting entries: a worked example</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/describing-automatic-account-determination">automatic account determination</a> uses this example: a purchase order for 10 pieces at EUR 12 each, for a material valued at a standard price of EUR 10 each. The supplier then invoices EUR 11 per piece, plus 10% VAT.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step</th><th>Account (example)</th><th>Debit</th><th>Credit</th></tr></thead>
+  <tbody>
+    <tr><td>Goods receipt</td><td>Stock 13100000 (standard price)</td><td>EUR 100</td><td></td></tr>
+    <tr><td>Goods receipt</td><td>Price difference 52041000</td><td>EUR 20</td><td></td></tr>
+    <tr><td>Goods receipt</td><td>GR/IR clearing 21120000 (expected invoice value)</td><td></td><td>EUR 120</td></tr>
+    <tr><td>Invoice receipt</td><td>GR/IR clearing 21120000</td><td>EUR 120</td><td></td></tr>
+    <tr><td>Invoice receipt</td><td>Input tax 12600000</td><td>EUR 11</td><td></td></tr>
+    <tr><td>Invoice receipt</td><td>Price difference 52541000 (revenue)</td><td></td><td>EUR 10</td></tr>
+    <tr><td>Invoice receipt</td><td>Supplier (reconciliation account)</td><td></td><td>EUR 121</td></tr>
+  </tbody>
+</table></div>
+<p>What this shows:</p>
+<ul>
+  <li>At goods receipt, stock is valued at the standard price, while the GR/IR clearing account is credited with the expected invoice value from the purchase order. The difference goes to a price difference account.</li>
+  <li>At invoice receipt, GR/IR is cleared with the goods receipt value because the full quantity was invoiced, the supplier is credited with the gross amount, and the new difference between invoice and order price is posted as price difference revenue.</li>
+  <li>The G/L accounts are found automatically. SAP explains that a goods receipt consists of accounting operations such as the stock posting (transaction key <code>BSX</code>) and the GR/IR clearing posting (<code>WRX</code>), maintained in automatic account determination for each chart of accounts. The supplier account comes from the reconciliation account in the business partner.</li>
+</ul>
+<p>Because all of this lands in the universal journal, Finance and Controlling see the same line items; see our explainer on <a href="/blog/universal-journal-acdoca/">ACDOCA</a>.</p>
+
+<h2>Blocked invoices and how they are released</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/releasing-blocked-invoices-1">releasing blocked invoices</a> covers transaction MRBR, also available as an app in the Fiori launchpad:</p>
+<ul>
+  <li><strong>Selection by blocking procedure:</strong> blocked due to variances, manual payment block, or stochastically blocked.</li>
+  <li><strong>Automatic release</strong> works only for invoices blocked due to variances. The system checks whether each blocking reason still applies and deletes those that no longer do; when none remain, the invoice is released. A quantity block can lapse after a further delivery or credit memo, a price block after a PO price change or subsequent credit, a quality block after a positive usage decision, and a date block once the delivery date is reached. Program <code>RM08RELEASE</code> runs this in the background.</li>
+  <li><strong>Header-level manual payment blocks</strong> are not released automatically, even if all item reasons are gone.</li>
+  <li><strong>Manual release</strong> lets a clerk delete individual blocking reasons or release a whole invoice. Authorisation objects such as <code>M_RECH_SPG</code> control which reasons a user may delete.</li>
+  <li><strong>Cash discount:</strong> when releasing, the cash discount days can be moved so a discount is not lost because of the block.</li>
+</ul>
+<p>SAP also notes that S/4HANA offers a flexible workflow scenario for releasing invoices blocked for price reasons.</p>
+
+<h2>Common problems in P2P, and how to prevent them</h2>
+<ul>
+  <li><strong>Open balances on the GR/IR account.</strong> Goods received but not invoiced, or the other way round. Monitor them regularly and investigate before clearing.</li>
+  <li><strong>Invoices blocked for price.</strong> Usually a purchase order price that was never updated. Maintain info records and contracts.</li>
+  <li><strong>Invoices before goods receipts.</strong> Agree how the warehouse posts receipts promptly, and how invoices without receipts are handled.</li>
+  <li><strong>Services without accepted entry sheets.</strong> Make acceptance part of the requester's job, not accounts payable's.</li>
+  <li><strong>Missing account determination.</strong> New material types or valuation classes without <code>BSX</code> or <code>WRX</code> settings cause posting errors; test them before go-live.</li>
+  <li><strong>Supplier master data issues.</strong> In S/4HANA, suppliers are business partners; incomplete roles or bank data stop payments. Our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI</a> covers the model.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>P2P has six steps: requisition, source of supply, purchase order, goods receipt or service entry, invoice verification and payment.</li>
+  <li>The purchase order is the anchor; every later document references it and updates its history.</li>
+  <li>Finance is first affected at goods receipt for stock material, through automatic account determination (for example <code>BSX</code> and <code>WRX</code>).</li>
+  <li>Invoices outside tolerance are posted but blocked; MRBR and its automatic release clear blocks once the reason is resolved.</li>
+</ul>
+<p>Preparing for an MM role? Our <a href="/blog/sap-mm-interview-questions/">SAP MM interview questions</a> test this process in depth, and <a href="https://youronementor.com">youronementor.com</a> offers SAP MM and EWM training. Implementing or improving procurement in S/4HANA? See our <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a> or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What are the steps of the procure-to-pay process in SAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP describes six typical steps: requirement determination (purchase requisition), source of supply determination, purchase order processing, goods receipt or service entry, invoice entry and verification, and payment processing in Financial Accounting.</p></details><details><summary>What accounting entries does procure-to-pay create?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>There is no financial posting for the requisition or purchase order. At goods receipt, the stock account is debited and the GR/IR clearing account credited. At invoice receipt, the GR/IR clearing account is debited and the supplier account credited, with any price differences and input tax posted to their own accounts. Payment then clears the supplier liability.</p></details><details><summary>Why is a supplier invoice blocked for payment?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>If the invoice differs from the purchase order or goods receipt by more than the configured tolerances, for example in price or quantity, S/4HANA posts the invoice but blocks it for payment. It can be released manually or automatically once the reason no longer applies, for example after a further delivery or a price correction.</p></details><details><summary>Which Fiori apps are used in procure-to-pay?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Common apps include Manage Purchase Requisitions, Manage Purchase Orders, Post Goods Receipt for Purchasing Document, Create Supplier Invoice and Release Blocked Invoices. In SAP GUI, the corresponding classic transactions are ME51N, ME21N, MIGO, MIRO and MRBR.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-s4hana-implementation/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg>SAP S/4HANA Implementation</a></li></ul></div>
+    <div class="side-box side-train"><h2 class="side-h">Learn SAP MM &amp; EWM</h2><p>Live batches, self-paced courses and 1-on-1 mentorship.</p><a href="https://youronementor.com" target="_blank" rel="noopener" class="btn btn-dark btn-block">Explore training <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><span class="sr">(opens in a new tab)</span></a></div>
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/embedded-ewm-vs-decentralized-ewm/">
+  <div class="post-meta"><span class="tag">Logistics &amp; Supply Chain</span><span>7 min read</span></div>
+  <h3>Embedded EWM vs Decentralised EWM: Which Should You Choose?</h3><p>Embedded and decentralised EWM share the same application but differ in where it runs, how master data and deliveries reach it, and how it is operated. Here is what changes in practice and how to decide for each warehouse.</p>
+  <span class="post-foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-ewm-vs-wm/">
+  <div class="post-meta"><span class="tag">Logistics &amp; Supply Chain</span><span>7 min read</span></div>
+  <h3>SAP EWM vs WM: Key Differences and How to Plan the Move in S/4HANA</h3><p>LE-WM is no longer the target for warehouse management in S/4HANA. This guide compares WM, Stock Room Management and basic and advanced EWM, and shows how to decide where your warehouses should go.</p>
+  <span class="post-foot"><time datetime="2026-11-16">16 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-btp-explained/">
+  <div class="post-meta"><span class="tag">Development &amp; BTP</span><span>6 min read</span></div>
+  <h3>What Is SAP BTP? A Plain-English Guide for Business Leaders</h3><p>SAP Business Technology Platform is where you build extensions, connect systems, manage data and run AI around your SAP applications. Here is what it does, how it now fits into SAP Business AI Platform, how it is bought and how to start.</p>
+  <span class="post-foot"><time datetime="2026-12-23">23 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+title: SAP MM Procure-to-Pay Process: Step by Step in S/4HANA
+description: The SAP MM procure-to-pay process in S/4HANA, step by step: documents, Fiori apps and transactions, accounting entries, invoice blocks and common problems.
+h1: SAP MM Procure-to-Pay Process: Step by Step in S/4HANA
+summary: Procure-to-pay runs from a purchase requisition to the payment of the supplier. Here is each step in S/4HANA, with the documents, apps, accounting entries and controls involved, including a worked posting example.
+date: 2026-12-25
+updated: 2026-12-25
+category: Logistics & Supply Chain
+keyword: sap mm procure to pay process
+services: sap-s4hana-implementation
+faq: What are the steps of the procure-to-pay process in SAP? || SAP describes six typical steps: requirement determination (purchase requisition), source of supply determination, purchase order processing, goods receipt or service entry, invoice entry and verification, and payment processing in Financial Accounting.
+faq: What accounting entries does procure-to-pay create? || There is no financial posting for the requisition or purchase order. At goods receipt, the stock account is debited and the GR/IR clearing account credited. At invoice receipt, the GR/IR clearing account is debited and the supplier account credited, with any price differences and input tax posted to their own accounts. Payment then clears the supplier liability.
+faq: Why is a supplier invoice blocked for payment? || If the invoice differs from the purchase order or goods receipt by more than the configured tolerances, for example in price or quantity, S/4HANA posts the invoice but blocks it for payment. It can be released manually or automatically once the reason no longer applies, for example after a further delivery or a price correction.
+faq: Which Fiori apps are used in procure-to-pay? || Common apps include Manage Purchase Requisitions, Manage Purchase Orders, Post Goods Receipt for Purchasing Document, Create Supplier Invoice and Release Blocked Invoices. In SAP GUI, the corresponding classic transactions are ME51N, ME21N, MIGO, MIRO and MRBR.
+---
+<p><strong>Procure-to-pay (P2P) is the process from recognising a need to buy something to paying the supplier for it.</strong> In SAP S/4HANA it runs across purchasing, inventory management, invoice verification and Financial Accounting: a purchase requisition becomes a purchase order, the goods receipt records the delivery, the supplier invoice is checked against both, and the payment program settles the liability. Each step creates a document linked to the purchase order, so the whole flow can be traced from one place.</p>
+<p>This guide walks through each step with the documents, apps and transactions involved, then shows the accounting entries using a worked example from SAP's own training.</p>
+
+<h2>The six steps at a glance</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/outlining-a-general-procurement-process_dfbc33f8-72f1-4d30-a4cd-bd63d48d7a70">the general procurement process</a> describes these steps:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step</th><th>Document</th><th>Typical app or transaction</th><th>Who</th></tr></thead>
+  <tbody>
+    <tr><td>1. Requirement determination</td><td>Purchase requisition</td><td>Manage Purchase Requisitions; ME51N; or an MRP run</td><td>User department, MRP planner</td></tr>
+    <tr><td>2. Source of supply</td><td>RFQ, quotation, info record, contract</td><td>Source determination in the requisition</td><td>Purchasing</td></tr>
+    <tr><td>3. Purchase order</td><td>Purchase order</td><td>Manage Purchase Orders; ME21N; or automatic conversion</td><td>Purchasing</td></tr>
+    <tr><td>4. Goods receipt or service entry</td><td>Material document, or service entry sheet</td><td>Post Goods Receipt for Purchasing Document; MIGO</td><td>Warehouse, or requester for services</td></tr>
+    <tr><td>5. Invoice entry and verification</td><td>Supplier invoice</td><td>Create Supplier Invoice; MIRO</td><td>Accounts payable</td></tr>
+    <tr><td>6. Payment</td><td>Payment document</td><td>Payment program in Financial Accounting</td><td>Accounts payable, treasury</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Step by step</h2>
+<h3>1. Requirement determination: the purchase requisition</h3>
+<p>A purchase requisition tells purchasing that a material or service is needed. SAP notes it can be created manually, for example by a user department, or automatically, for example by an MRP run. It is an internal document: no supplier sees it and nothing is posted in Finance. Approval workflows, where used, usually apply here.</p>
+<h3>2. Source of supply determination</h3>
+<p>Purchasing identifies a supplier. The system supports this by proposing existing sources: previous purchase orders, outline agreements (contracts and scheduling agreements) and purchasing info records. Where no source exists, purchasing can send requests for quotation (RFQs) and compare quotations. Good master data here, such as maintained info records, is what makes later automation possible.</p>
+<h3>3. Purchase order processing</h3>
+<p>Once a source is assigned, the requisition is converted into a purchase order, manually or automatically. The purchase order is the external commitment to the supplier: material, quantity, price, delivery date, plant and terms. It is also the anchor document for everything that follows. Still no posting in Finance.</p>
+<h3>4. Goods receipt or service entry</h3>
+<p>SAP distinguishes materials from services here. For materials, a goods receipt is posted with reference to the purchase order. For services, a service entry sheet is created with reference to the purchase order and must be accepted. Because the items are proposed from the purchase order, the person posting can check that what arrived matches what was ordered. For stock material, this is the first step with an accounting impact.</p>
+<h3>5. Invoice entry and verification</h3>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana/executing-the-incoming-invoice-process-and-the-integration-to-sap-s-4hana-finance">the incoming invoice process</a> describes the accounts payable clerk entering the invoice data, such as gross amount, tax, invoice date and the supplier's reference, in the Create Supplier Invoice app. When the invoice references a purchase order, the system proposes the purchase order items and goods receipts, and the clerk corrects amounts, quantities or tax codes where the supplier's invoice differs.</p>
+<p>The system then compares each invoice item with the purchase order and goods receipt. This is the familiar <strong>three-way match</strong>. If a deviation is outside the defined tolerances, the invoice is still posted, but it is blocked for payment until the issue is clarified. Invoice entry also updates the purchase order history.</p>
+<h3>6. Payment processing</h3>
+<p>The supplier liability created by the invoice is paid, usually through the payment program run by Financial Accounting. SAP's training notes that logistics invoice verification does not include the payment itself; that is a Finance task. Blocked invoices are excluded until released.</p>
+
+<h2>The accounting entries: a worked example</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/describing-automatic-account-determination">automatic account determination</a> uses this example: a purchase order for 10 pieces at EUR 12 each, for a material valued at a standard price of EUR 10 each. The supplier then invoices EUR 11 per piece, plus 10% VAT.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step</th><th>Account (example)</th><th>Debit</th><th>Credit</th></tr></thead>
+  <tbody>
+    <tr><td>Goods receipt</td><td>Stock 13100000 (standard price)</td><td>EUR 100</td><td></td></tr>
+    <tr><td>Goods receipt</td><td>Price difference 52041000</td><td>EUR 20</td><td></td></tr>
+    <tr><td>Goods receipt</td><td>GR/IR clearing 21120000 (expected invoice value)</td><td></td><td>EUR 120</td></tr>
+    <tr><td>Invoice receipt</td><td>GR/IR clearing 21120000</td><td>EUR 120</td><td></td></tr>
+    <tr><td>Invoice receipt</td><td>Input tax 12600000</td><td>EUR 11</td><td></td></tr>
+    <tr><td>Invoice receipt</td><td>Price difference 52541000 (revenue)</td><td></td><td>EUR 10</td></tr>
+    <tr><td>Invoice receipt</td><td>Supplier (reconciliation account)</td><td></td><td>EUR 121</td></tr>
+  </tbody>
+</table></div>
+<p>What this shows:</p>
+<ul>
+  <li>At goods receipt, stock is valued at the standard price, while the GR/IR clearing account is credited with the expected invoice value from the purchase order. The difference goes to a price difference account.</li>
+  <li>At invoice receipt, GR/IR is cleared with the goods receipt value because the full quantity was invoiced, the supplier is credited with the gross amount, and the new difference between invoice and order price is posted as price difference revenue.</li>
+  <li>The G/L accounts are found automatically. SAP explains that a goods receipt consists of accounting operations such as the stock posting (transaction key <code>BSX</code>) and the GR/IR clearing posting (<code>WRX</code>), maintained in automatic account determination for each chart of accounts. The supplier account comes from the reconciliation account in the business partner.</li>
+</ul>
+<p>Because all of this lands in the universal journal, Finance and Controlling see the same line items; see our explainer on <a href="/blog/universal-journal-acdoca/">ACDOCA</a>.</p>
+
+<h2>Blocked invoices and how they are released</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/releasing-blocked-invoices-1">releasing blocked invoices</a> covers transaction MRBR, also available as an app in the Fiori launchpad:</p>
+<ul>
+  <li><strong>Selection by blocking procedure:</strong> blocked due to variances, manual payment block, or stochastically blocked.</li>
+  <li><strong>Automatic release</strong> works only for invoices blocked due to variances. The system checks whether each blocking reason still applies and deletes those that no longer do; when none remain, the invoice is released. A quantity block can lapse after a further delivery or credit memo, a price block after a PO price change or subsequent credit, a quality block after a positive usage decision, and a date block once the delivery date is reached. Program <code>RM08RELEASE</code> runs this in the background.</li>
+  <li><strong>Header-level manual payment blocks</strong> are not released automatically, even if all item reasons are gone.</li>
+  <li><strong>Manual release</strong> lets a clerk delete individual blocking reasons or release a whole invoice. Authorisation objects such as <code>M_RECH_SPG</code> control which reasons a user may delete.</li>
+  <li><strong>Cash discount:</strong> when releasing, the cash discount days can be moved so a discount is not lost because of the block.</li>
+</ul>
+<p>SAP also notes that S/4HANA offers a flexible workflow scenario for releasing invoices blocked for price reasons.</p>
+
+<h2>Common problems in P2P, and how to prevent them</h2>
+<ul>
+  <li><strong>Open balances on the GR/IR account.</strong> Goods received but not invoiced, or the other way round. Monitor them regularly and investigate before clearing.</li>
+  <li><strong>Invoices blocked for price.</strong> Usually a purchase order price that was never updated. Maintain info records and contracts.</li>
+  <li><strong>Invoices before goods receipts.</strong> Agree how the warehouse posts receipts promptly, and how invoices without receipts are handled.</li>
+  <li><strong>Services without accepted entry sheets.</strong> Make acceptance part of the requester's job, not accounts payable's.</li>
+  <li><strong>Missing account determination.</strong> New material types or valuation classes without <code>BSX</code> or <code>WRX</code> settings cause posting errors; test them before go-live.</li>
+  <li><strong>Supplier master data issues.</strong> In S/4HANA, suppliers are business partners; incomplete roles or bank data stop payments. Our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI</a> covers the model.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>P2P has six steps: requisition, source of supply, purchase order, goods receipt or service entry, invoice verification and payment.</li>
+  <li>The purchase order is the anchor; every later document references it and updates its history.</li>
+  <li>Finance is first affected at goods receipt for stock material, through automatic account determination (for example <code>BSX</code> and <code>WRX</code>).</li>
+  <li>Invoices outside tolerance are posted but blocked; MRBR and its automatic release clear blocks once the reason is resolved.</li>
+</ul>
+<p>Preparing for an MM role? Our <a href="/blog/sap-mm-interview-questions/">SAP MM interview questions</a> test this process in depth, and <a href="https://youronementor.com">youronementor.com</a> offers SAP MM and EWM training. Implementing or improving procurement in S/4HANA? See our <a href="/services/sap-s4hana-implementation/">S/4HANA implementation services</a> or <a href="/contact/">contact us</a>.</p>

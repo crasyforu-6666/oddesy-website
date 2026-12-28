@@ -253,7 +253,9 @@
    "category": "Careers & Skills",
    "intent": "informational",
    "services": "sap-staffing",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-fico-interview-questions",
+   "published": "2026-12-28"
   },
   {
    "keyword": "sap idoc explained",

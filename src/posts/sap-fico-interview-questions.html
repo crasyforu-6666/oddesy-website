@@ -1,0 +1,101 @@
+title: SAP FICO Interview Questions and Answers for S/4HANA
+description: SAP FICO interview questions with clear answers for S/4HANA: universal journal, ledgers, document splitting, asset accounting, margin analysis and closing.
+h1: SAP FICO Interview Questions and Answers for S/4HANA
+summary: The SAP FICO questions interviewers ask most, with concise answers checked against SAP's own training: from the universal journal and ledgers to document splitting, asset accounting, margin analysis and year-end closing.
+date: 2026-12-28
+updated: 2026-12-28
+category: Careers & Skills
+keyword: sap fico interview questions
+services: sap-staffing
+faq: What are the most common SAP FICO interview questions? || Expect questions on the universal journal (ACDOCA), leading and parallel ledgers, document splitting, the integration of FI with MM and SD, asset accounting, cost centre and profit centre accounting, margin analysis and period-end closing. For S/4HANA roles, interviewers also test what changed from ECC.
+faq: What S/4HANA changes should a FICO consultant know? || The key ones are the universal journal combining FI and CO line items, cost elements becoming G/L accounts, the Business Partner replacing separate customer and vendor masters, new asset accounting with parallel valuation through depreciation areas and ledgers, and margin analysis replacing account-based CO-PA.
+faq: How should I prepare for an SAP FICO interview? || Practise explaining the configuration and the accounting entries behind each process, not just the transactions. Be ready to describe a real problem you solved, such as a document splitting error or a GR/IR reconciliation issue, and how you found the cause.
+---
+<p><strong>SAP FICO interviews test three things: whether you understand the accounting, whether you know how SAP models it, and whether you can explain what changed in S/4HANA.</strong> Expect questions on ledgers, document splitting, the integration with logistics, asset accounting, controlling and period-end closing, followed by scenario questions about real problems. The answers below are short enough to say aloud, and checked against SAP's own training material.</p>
+<p>Use them to structure your own answers, then add examples from your experience. Interviewers notice the difference between a memorised definition and a consultant who has configured it.</p>
+
+<h2>S/4HANA fundamentals</h2>
+<h3>1. What is the universal journal?</h3>
+<p>It is the single line-item table, ACDOCA, where S/4HANA stores the journal entries of General Ledger, controlling, asset accounting and margin analysis together. Instead of reconciling FI and CO after the fact, both read the same line items. Our explainer on the <a href="/blog/universal-journal-acdoca/">universal journal (ACDOCA)</a> covers what happened to the old tables.</p>
+<h3>2. What happened to cost elements in S/4HANA?</h3>
+<p>They became G/L accounts. Cost elements are part of the chart of accounts and maintained in the G/L account master, with no separate cost element master data. G/L account types include primary costs or revenue and secondary costs, the latter for internal flows such as allocations and settlement. Because secondary cost elements are G/L accounts, CO-internal postings are visible in the General Ledger and the old reconciliation ledger is no longer needed.</p>
+<h3>3. How are customers and vendors maintained in S/4HANA?</h3>
+<p>Through the Business Partner, in transaction BP, with customer and supplier roles. The old customer and vendor master transactions are redirected to BP. In a conversion, every customer and vendor must be synchronised to a Business Partner through Customer Vendor Integration first; see our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI conversion</a>.</p>
+
+<h2>Ledgers and parallel accounting</h2>
+<p>These answers follow SAP's lesson on <a href="https://learning.sap.com/courses/maintaining-financial-accounting-core-settings/maintaining-ledgers-in-financial-accounting">maintaining ledgers in Financial Accounting</a>.</p>
+<h3>4. What is the leading ledger?</h3>
+<p>Every S/4HANA system must have at least one standard ledger, the leading ledger, by default ledger 0L. Only one ledger can be the leading ledger, and it is mandatory for every company code. In each company code it uses the company code's settings: currencies, fiscal year variant and posting period variant.</p>
+<h3>5. What is the difference between a standard ledger and an extension ledger?</h3>
+<p>A standard ledger, leading or non-leading, holds a full set of postings; journal entries that are not ledger-specific are posted identically to every standard ledger. An extension ledger stores only its own adjustments on top of an underlying standard ledger and reads the rest from it, so there is no data redundancy. SAP lists uses such as management and tax adjustments, predictive accounting, statistical sales conditions and purchase commitments.</p>
+<h3>6. How do you handle IFRS and local GAAP in parallel?</h3>
+<p>Typically with a non-leading ledger for the second accounting principle, for example ledger 2L for IFRS, activated for each company code, plus ledger-specific adjustment postings. SAP's training notes the trade-off: each standard ledger holds a complete set of data, which gives full traceability but increases database size.</p>
+
+<h2>General Ledger and document splitting</h2>
+<p>These answers follow SAP's lesson on <a href="https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/analyzing-document-splitting">analysing document splitting</a>.</p>
+<h3>7. What is document splitting, and why use it?</h3>
+<p>It splits line items such as payables, receivables and tax according to the account assignments in the document, for example profit centre or segment, so you can create complete balance sheets for those objects. SAP notes it is only needed if you want or have to report a further characteristic on the balance sheet, such as segment, in addition to company code.</p>
+<h3>8. What are the entry view and the general ledger view?</h3>
+<p>Every FI document has both. The entry view shows the document as entered; the general ledger view shows it as split. Without document splitting, the two views are identical.</p>
+<h3>9. How is document splitting configured?</h3>
+<p>You activate it in Customizing. SAP delivers splitting method 0000000012, which you copy to your own entry before making changes. Splitting is activated per client and can be deactivated per company code; all company codes in a client use the same splitting method. Inheritance should always be set; a default account assignment can fill missing values, but SAP warns that it can reduce data quality and hide wrong splitting rules.</p>
+<h3>10. What is zero balancing?</h3>
+<p>It adds clearing lines so that a characteristic, such as segment, balances to zero within each document. Without it, a transfer between segment A and segment B on the same account would leave each segment out of balance.</p>
+
+<h2>Integration with logistics</h2>
+<h3>11. What postings does a goods receipt for a purchase order create?</h3>
+<p>For stock material, it debits the stock account (transaction key BSX) and credits the GR/IR clearing account (WRX). If the material uses a standard price that differs from the order price, the difference goes to a price difference account. At invoice receipt, the GR/IR account is debited and the supplier credited. Our <a href="/blog/sap-mm-procure-to-pay-process/">procure-to-pay guide</a> walks through SAP's worked example with figures.</p>
+<h3>12. What is the GR/IR clearing account, and how is it handled at period end?</h3>
+<p>It is the interim account between goods receipt and invoice receipt. At period end it is analysed and its balance regrouped, so that goods received but not invoiced and goods invoiced but not received are shown correctly in the balance sheet. A persistent balance needs investigation before clearing.</p>
+<h3>13. How are G/L accounts determined automatically in logistics postings?</h3>
+<p>Through automatic account determination, set up for each chart of accounts. Each logistics transaction consists of accounting operations identified by transaction keys, and the accounts can depend on the organisational level, the material or material type, and the business process, such as the movement type of a goods issue.</p>
+
+<h2>Asset accounting</h2>
+<p>These answers follow SAP's lesson on <a href="https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/parallel-accounting-in-asset-accounting">parallel accounting in asset accounting</a>.</p>
+<h3>14. How does new asset accounting handle parallel valuation?</h3>
+<p>Through depreciation areas, each assigned to an accounting principle. You can use the <strong>ledger approach</strong>, where valuations are in separate ledgers using the same accounts, or the <strong>accounts approach</strong>, where valuations use separate sets of accounts in the same ledger. In both, separate documents are posted for each valuation, with full values rather than deltas, in real time.</p>
+<h3>15. What does "area posts in real time" mean?</h3>
+<p>For each valuation there is one depreciation area that posts to the General Ledger in real time and manages acquisition and production costs. In the ledger approach this applies to the leading and all parallel valuations. In the accounts approach, the leading valuation posts in real time, while parallel valuations post APC immediately and depreciation periodically.</p>
+<h3>16. What is a unilateral asset?</h3>
+<p>An asset that is capitalised under some accounting principles but not others. SAP recommends separate asset classes for such assets, or deactivating the relevant depreciation areas in the asset master record.</p>
+
+<h2>Controlling</h2>
+<h3>17. What is the difference between costing-based CO-PA and margin analysis?</h3>
+<p>SAP's training on <a href="https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/costing-based-co-pa-vs-margin-analysis-1">costing-based CO-PA versus margin analysis</a> states that margin analysis replaces account-based CO-PA, with more integrated features. Margin analysis works on G/L accounts in the universal journal; costing-based CO-PA uses value fields and separate storage. The two differ in master data handling, valuation, planning and reporting.</p>
+
+<h2>Period-end and year-end closing</h2>
+<p>These answers follow SAP's lesson on <a href="https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-technical-steps-during-the-period-end-closing-activities">technical steps in period-end closing</a>.</p>
+<h3>18. What are the main year-end closing steps in the General Ledger?</h3>
+<p>Run the balance carryforward at the start of the new year; block the old year's normal posting periods and open the special periods; value foreign currency items, post accruals and analyse and regroup the GR/IR accounts; close the special periods; then run the balance audit trail and create the financial statements.</p>
+<h3>19. What does the balance carryforward do?</h3>
+<p>Transaction FAGLGVTR carries balance sheet account balances forward to the new year and P&amp;L accounts to the retained earnings account defined in Customizing. Carrying forward the leading ledger's G/L accounts also carries forward customer and vendor accounts, which can be run separately with program SAPF010. Asset balances are carried forward too, and the system then recalculates planned depreciation for the new year.</p>
+<h3>20. How are posting periods controlled?</h3>
+<p>Through the fiscal year variant, which defines the year, up to 16 normal periods plus special periods, and the posting period variant assigned to company codes, which opens and closes periods by account type. SAP stresses that subledgers, including asset accounting, must be closed before the fiscal year is closed in the General Ledger.</p>
+
+<h2>Scenario questions to prepare</h2>
+<ul>
+  <li>A segment balance sheet does not balance. How do you find the cause?</li>
+  <li>The GR/IR account carries old balances. What do you check before clearing them?</li>
+  <li>A company needs IFRS and local GAAP. Would you use parallel ledgers or the accounts approach, and why?</li>
+  <li>An invoice posts with the wrong profit centre. Where would you look first?</li>
+  <li>How did you handle finance data during an S/4HANA conversion?</li>
+</ul>
+<p>Prepare one real example for each, with what you found and what you changed.</p>
+
+<h2>How to prepare</h2>
+<ol>
+  <li><strong>Practise end-to-end processes</strong> in a system, such as procure-to-pay, order-to-cash and asset acquisition to retirement, noting the accounting entries.</li>
+  <li><strong>Know the S/4HANA changes</strong>: universal journal, cost elements as G/L accounts, Business Partner, new asset accounting, margin analysis.</li>
+  <li><strong>Prepare configuration stories</strong> about ledgers, document splitting, account determination or closing.</li>
+  <li><strong>Learn the tools of the trade</strong>, such as SAP Readiness Check and data migration, if you are aiming at migration projects.</li>
+</ol>
+<p>Starting out in SAP? Read our roadmap on <a href="/blog/how-to-become-an-sap-consultant/">how to become an SAP consultant</a>.</p>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>Expect questions on ledgers, document splitting, logistics integration, asset accounting, controlling and closing.</li>
+  <li>For S/4HANA roles, be fluent in the universal journal, cost elements as G/L accounts, the Business Partner and margin analysis.</li>
+  <li>Explain the accounting behind each step, not just the transaction codes.</li>
+  <li>Back every answer with a real example where you can.</li>
+</ul>
+<p>Looking for your next SAP finance role? See our <a href="/careers/">careers page</a> or our <a href="/services/sap-staffing/">SAP staffing services</a>, where we place FICO consultants on S/4HANA projects.</p>

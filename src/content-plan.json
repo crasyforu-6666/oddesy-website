@@ -263,7 +263,9 @@
    "category": "Integration",
    "intent": "informational",
    "services": "sap-integration",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-idoc-explained",
+   "published": "2026-12-30"
   },
   {
    "keyword": "sap fue licensing",

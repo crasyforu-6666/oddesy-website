@@ -1,0 +1,101 @@
+title: SAP IDocs Explained: Structure, Monitoring and Fixes
+description: SAP IDocs explained: control, data and status records, IDoc and message types, ALE set-up, monitoring, troubleshooting and IDocs in S/4HANA.
+h1: SAP IDocs Explained: Structure, Monitoring and Troubleshooting
+summary: IDocs are SAP's standard containers for exchanging business documents asynchronously. Here is how they are structured, how ALE and EDI use them, how to monitor and troubleshoot them, and where they fit in a clean-core S/4HANA landscape.
+date: 2026-12-30
+updated: 2026-12-30
+category: Integration
+keyword: sap idoc explained
+services: sap-integration
+faq: What is an IDoc in SAP? || An IDoc (intermediate document) is SAP's standardised data container for exchanging business documents, such as orders, invoices or master data, between SAP systems and external systems. It supports asynchronous communication and is the basis of ALE and EDI integration.
+faq: What are the parts of an IDoc? || Every IDoc has one control record with administration data such as sender, receiver, IDoc type and message type; one or more data records containing the business data in segments; and status records that log each processing step. The status records are stored with the IDoc but not sent between systems as part of it.
+faq: What is the difference between an IDoc type and a message type? || The IDoc type, or basic type, defines the technical structure: which segments are allowed and how they are nested. The message type describes the business meaning, such as an order or a material master. Customers can extend a basic type with their own segments, created in the customer namespace.
+faq: Are IDocs still used in S/4HANA? || Yes, IDocs remain widely used in S/4HANA on-premise and Private Edition, and SAP Integration Suite has an IDoc adapter. For new integrations, especially between S/4HANA systems, SAP generally points to released APIs and web services; for Business Partner data between S/4HANA systems, SAP's simplification list does not recommend the DEBMAS and CREMAS IDocs.
+---
+<p><strong>An IDoc, short for intermediate document, is SAP's standard container for exchanging business documents such as orders, invoices and master data between systems.</strong> Each IDoc has a control record that says who sent it, to whom and what it is, data records that carry the business content in segments, and status records that log every processing step. IDocs are asynchronous, so sender and receiver do not need to be available at the same moment. They are the backbone of ALE between SAP systems and of most EDI with business partners, and they are still everywhere in ECC and S/4HANA landscapes.</p>
+<p>This guide explains the structure, the configuration behind an IDoc interface, how to monitor and troubleshoot, and where IDocs fit as S/4HANA moves towards APIs.</p>
+
+<h2>What an IDoc is for</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/configuring-sap-business-network-inbound-idoc-transaction-data-integration/understanding-idoc-1">understanding IDoc</a> describes it as a standardised data structure for exchanging information between SAP and external systems, and a key component of EDI and Application Link Enabling (ALE). It lists its strengths: a consistent format, asynchronous processing that decouples systems, status records for monitoring and auditing, reusable and extendable types and segments, and suitability for high volumes and mass data transfers.</p>
+<p>Typical uses include purchase orders and order confirmations with suppliers, invoices, delivery notifications, and the distribution of master data such as materials, customers and suppliers between systems.</p>
+
+<h2>The structure of an IDoc</h2>
+<p>SAP's documentation on <a href="https://help.sap.com/SAPhelp_nw73/helpdata/en/4b/38633ead7f74fee10000000a421937/content.htm">the technical implementation of the IDoc structure</a> states that IDocs are stored in three database tables, one for each record type.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Record</th><th>How many</th><th>What it contains</th></tr></thead>
+  <tbody>
+    <tr><td>Control record</td><td>One per IDoc, same format for all IDoc types</td><td>Administration data: sender, receiver, message and IDoc type, plus the last processing status</td></tr>
+    <tr><td>Data records</td><td>One or more</td><td>The segments with the business data, plus administration data such as the parent segment and hierarchy level</td></tr>
+    <tr><td>Status records</td><td>One per processing step</td><td>The history of processing statuses, with details of errors; not sent between systems as part of the IDoc</td></tr>
+  </tbody>
+</table></div>
+<p>Inside each data record, the application data sits in the field <code>SDATA</code>; the fields <code>PSGNUM</code> (parent segment number) and <code>HLEVEL</code> (hierarchy level) build the parent-child structure of segments. If a syntax error occurs, the status record points to the segment and field involved.</p>
+<h3>IDoc types, segments and message types</h3>
+<p>SAP's page on <a href="https://help.sap.com/saphelp_em92/helpdata/en/4b/38625bad7f74fee10000000a421937/content.htm">IDoc structure</a> explains that an IDoc type is defined by its permitted segments, which can be nested as parent and child segments; the same segment can be reused in different IDoc types. A segment is made up of segment fields, its smallest unit.</p>
+<ul>
+  <li><strong>Basic type:</strong> the IDoc type delivered by SAP, for example <code>ORDERS05</code> for orders.</li>
+  <li><strong>Extension:</strong> customer segments appended as children of existing segments in the basic type. Extensions and new segments must be in the customer namespace; SAP's own segment names start with <code>E1</code>.</li>
+  <li><strong>Message type:</strong> the business meaning, such as <code>ORDERS</code>. An IDoc type can carry several message types.</li>
+</ul>
+<p>The IDoc interface can check whether the segments in each IDoc match the definition of its type. This syntax check is switched on or off in the partner profiles, separately for inbound and outbound processing.</p>
+
+<h2>How an IDoc interface is set up</h2>
+<p>Whether the partner is another SAP system (ALE) or a business partner reached through EDI or middleware, the same building blocks appear. SAP's <a href="https://help.sap.com/doc/cae0ee080f144ca08e969756db05ae90/2021/en-US/HTG_Integration_SAP_ERP_with_decEWM_on_S41909_V2_7.pdf">how-to guide for integrating SAP ERP with decentralised EWM</a> is a good real-world example of the full set:</p>
+<ol>
+  <li><strong>Logical systems and RFC destinations</strong> identify the systems and how to reach them.</li>
+  <li><strong>A port</strong> defines the technical channel for IDoc processing.</li>
+  <li><strong>Reduced message types</strong> (optional) limit which segments and fields are sent, for example for material master distribution.</li>
+  <li><strong>A distribution model</strong> (for ALE) defines which message types flow from which sender to which receiver, with filters where needed.</li>
+  <li><strong>Partner profiles</strong> in sender and receiver define, per partner and message type, the port, IDoc type and processing options. For inbound IDocs, a process code determines how the IDoc is posted.</li>
+  <li><strong>Change pointers</strong> (for master data distribution) record changes to objects so that only changed data is sent, usually by a scheduled job.</li>
+</ol>
+<p>The guide also notes that ALE IDoc communication uses transactional RFC (tRFC), while delivery documents in that scenario use queued RFC (qRFC). Outbound business documents are usually triggered by output control, for example when a purchase order is saved; inbound IDocs are posted through the function assigned to the process code.</p>
+
+<h2>Monitoring IDocs</h2>
+<p>IDocs are only reliable if someone watches them. SAP's tools cover different levels:</p>
+<ul>
+  <li><strong>IDoc lists and display:</strong> the decentralised EWM guide lists transaction WE05 (IDoc list), WE02 (display IDoc), BD87 (status monitor for ALE messages, used to reprocess failed IDocs in the receiver), SM58 (transactional RFC) and SALE (ALE Customizing).</li>
+  <li><strong>SAP Application Interface Framework (AIF):</strong> SAP's AIF documentation describes Fiori apps for message monitoring, alerts to business users when an interface fails, and generation of structures and interfaces for IDocs, so that IDoc errors can be handled by business users rather than only by IT.</li>
+  <li><strong>SAP Cloud ALM:</strong> its <a href="https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/integration-monitoring/calm-s4-onprem.html">integration monitoring for S/4HANA</a> covers IDocs sent or received by the S/4HANA system, alongside web services and other channels.</li>
+  <li><strong>SAP Focused Run:</strong> SAP's description of <a href="https://support.sap.com/en/alm/sap-focused-run/expert-portal/integration-cloud-monitoring/Idoc.html">IDoc monitoring</a> groups IDoc statuses into error, intermediate (backlog) and success situations, and offers metrics such as IDocs in error or in backlog for longer than a given number of minutes, filterable by direction, partner, port, message type and basic type.</li>
+</ul>
+<p>The status groups are the useful mental model: <strong>errors</strong> need action, <strong>intermediate statuses</strong> that persist mean a backlog, for example a stuck queue or job, and <strong>success</strong> statuses close the loop. For end-to-end ALE monitoring, SAP stresses watching statuses in both the outbound and inbound direction.</p>
+
+<h2>Troubleshooting: a practical routine</h2>
+<ol>
+  <li><strong>Find the IDoc</strong> by message type, partner, date or business key, using WE05 or WE02, or AIF if it is configured.</li>
+  <li><strong>Read the status records</strong> from newest to oldest. The status text and the referenced segment or field usually point straight at the cause.</li>
+  <li><strong>Classify the error:</strong> technical (port, RFC, queue, partner profile), syntax (missing or wrong segment), or application (the business data could not be posted, such as missing master data, a blocked material or a closed period).</li>
+  <li><strong>Fix the cause</strong> in the master data, Customizing or the sending system, not only the symptom.</li>
+  <li><strong>Reprocess</strong> with BD87 once the cause is fixed, and check that the business document was created.</li>
+  <li><strong>Prevent repeats:</strong> add the case to monitoring and, if it recurs, fix it at source.</li>
+</ol>
+<p>Two habits save a lot of time: agree who owns application errors (usually the business), and keep the backlog small, because old failed IDocs make it hard to see new problems.</p>
+
+<h2>IDocs in S/4HANA and the cloud</h2>
+<p>IDocs remain a supported, heavily used technology in S/4HANA on-premise and Private Edition, but the direction of travel is towards APIs and events:</p>
+<ul>
+  <li><strong>Between S/4HANA systems</strong>, SAP's simplification list does not recommend the DEBMAS and CREMAS IDocs for Business Partner data, and points to Business Partner web services instead; IDocs are recommended only when the source system has customers or suppliers without Business Partners. Our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI</a> explains the background.</li>
+  <li><strong>Interfaces that bypass CVI:</strong> SAP's training states that IDocs or BAPIs creating customers or vendors without calling the CVI inbound function can no longer be used.</li>
+  <li><strong>Middleware:</strong> SAP Integration Suite includes an IDoc adapter among its SAP-specific adapters, so IDoc interfaces can move from SAP PI/PO without rewriting the ERP side; see our article on <a href="/blog/sap-pi-po-end-of-maintenance/">PI/PO end of maintenance</a>. SAP's PI documentation also advises not to replace functioning IDoc scenarios without serious consideration.</li>
+  <li><strong>New integrations</strong> in a clean-core design should start from released APIs and events where they exist, keeping IDocs where they are the best available standard interface. Our <a href="/blog/sap-btp-explained/">SAP BTP guide</a> covers the integration tools.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>No monitoring ownership,</strong> so errors pile up until a business process breaks.</li>
+  <li><strong>Reprocessing without fixing the cause,</strong> which just creates new errors.</li>
+  <li><strong>Over-extended basic types</strong> carrying fields nobody uses, instead of reduced message types or a better standard type.</li>
+  <li><strong>Hard-coded partner settings</strong> that differ between test and production.</li>
+  <li><strong>Replacing working IDocs for the sake of it</strong> during a migration, adding risk without business value.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>An IDoc has one control record, one or more data records with segments, and status records that log processing.</li>
+  <li>The IDoc type defines the structure, the message type the business meaning; extensions add customer segments.</li>
+  <li>ALE set-up combines logical systems, ports, distribution models, partner profiles and, for master data, change pointers.</li>
+  <li>Monitor errors and backlogs in both directions with WE05, WE02 and BD87, or with AIF, Cloud ALM or Focused Run.</li>
+  <li>IDocs remain valid in S/4HANA, but new integrations should prefer released APIs where available.</li>
+</ul>
+<p>Need help stabilising IDoc interfaces or planning an integration move? See our <a href="/services/sap-integration/">SAP integration services</a> or <a href="/contact/">contact us</a>.</p>

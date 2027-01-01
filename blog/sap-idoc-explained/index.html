@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP IDocs Explained: Structure, Monitoring and Fixes</title>
+<meta name="description" content="SAP IDocs explained: control, data and status records, IDoc and message types, ALE set-up, monitoring, troubleshooting and IDocs in S/4HANA.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/sap-idoc-explained/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="SAP IDocs Explained: Structure, Monitoring and Fixes">
+<meta property="og:description" content="SAP IDocs explained: control, data and status records, IDoc and message types, ALE set-up, monitoring, troubleshooting and IDocs in S/4HANA.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/sap-idoc-explained/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Integration", "item": "https://oddesyconsultingandservices.com/blog/category/integration/"}, {"@type": "ListItem", "position": 4, "name": "SAP IDocs Explained: Structure, Monitori…", "item": "https://oddesyconsultingandservices.com/blog/sap-idoc-explained/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SAP IDocs Explained: Structure, Monitoring and Troubleshooting", "description": "SAP IDocs explained: control, data and status records, IDoc and message types, ALE set-up, monitoring, troubleshooting and IDocs in S/4HANA.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://oddesyconsultingandservices.com/blog/sap-idoc-explained/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/sap-idoc-explained/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Integration", "keywords": "sap idoc explained", "wordCount": 1464}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an IDoc in SAP?", "acceptedAnswer": {"@type": "Answer", "text": "An IDoc (intermediate document) is SAP's standardised data container for exchanging business documents, such as orders, invoices or master data, between SAP systems and external systems. It supports asynchronous communication and is the basis of ALE and EDI integration."}}, {"@type": "Question", "name": "What are the parts of an IDoc?", "acceptedAnswer": {"@type": "Answer", "text": "Every IDoc has one control record with administration data such as sender, receiver, IDoc type and message type; one or more data records containing the business data in segments; and status records that log each processing step. The status records are stored with the IDoc but not sent between systems as part of it."}}, {"@type": "Question", "name": "What is the difference between an IDoc type and a message type?", "acceptedAnswer": {"@type": "Answer", "text": "The IDoc type, or basic type, defines the technical structure: which segments are allowed and how they are nested. The message type describes the business meaning, such as an order or a material master. Customers can extend a basic type with their own segments, created in the customer namespace."}}, {"@type": "Question", "name": "Are IDocs still used in S/4HANA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, IDocs remain widely used in S/4HANA on-premise and Private Edition, and SAP Integration Suite has an IDoc adapter. For new integrations, especially between S/4HANA systems, SAP generally points to released APIs and web services; for Business Partner data between S/4HANA systems, SAP's simplification list does not recommend the DEBMAS and CREMAS IDocs."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/integration/">Integration</a></li><li aria-current="page">SAP IDocs Explained: Structure, Monitori…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Integration &middot; 7 min read</p>
+  <h1>SAP IDocs Explained: Structure, Monitoring and Troubleshooting</h1>
+  <p class="lead">IDocs are SAP&#x27;s standard containers for exchanging business documents asynchronously. Here is how they are structured, how ALE and EDI use them, how to monitor and troubleshoot them, and where they fit in a clean-core S/4HANA landscape.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2026-12-30">30 Dec 2026</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>An IDoc, short for intermediate document, is SAP's standard container for exchanging business documents such as orders, invoices and master data between systems.</strong> Each IDoc has a control record that says who sent it, to whom and what it is, data records that carry the business content in segments, and status records that log every processing step. IDocs are asynchronous, so sender and receiver do not need to be available at the same moment. They are the backbone of ALE between SAP systems and of most EDI with business partners, and they are still everywhere in ECC and S/4HANA landscapes.</p>
+<p>This guide explains the structure, the configuration behind an IDoc interface, how to monitor and troubleshoot, and where IDocs fit as S/4HANA moves towards APIs.</p>
+
+<h2>What an IDoc is for</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/configuring-sap-business-network-inbound-idoc-transaction-data-integration/understanding-idoc-1">understanding IDoc</a> describes it as a standardised data structure for exchanging information between SAP and external systems, and a key component of EDI and Application Link Enabling (ALE). It lists its strengths: a consistent format, asynchronous processing that decouples systems, status records for monitoring and auditing, reusable and extendable types and segments, and suitability for high volumes and mass data transfers.</p>
+<p>Typical uses include purchase orders and order confirmations with suppliers, invoices, delivery notifications, and the distribution of master data such as materials, customers and suppliers between systems.</p>
+
+<h2>The structure of an IDoc</h2>
+<p>SAP's documentation on <a href="https://help.sap.com/SAPhelp_nw73/helpdata/en/4b/38633ead7f74fee10000000a421937/content.htm">the technical implementation of the IDoc structure</a> states that IDocs are stored in three database tables, one for each record type.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Record</th><th>How many</th><th>What it contains</th></tr></thead>
+  <tbody>
+    <tr><td>Control record</td><td>One per IDoc, same format for all IDoc types</td><td>Administration data: sender, receiver, message and IDoc type, plus the last processing status</td></tr>
+    <tr><td>Data records</td><td>One or more</td><td>The segments with the business data, plus administration data such as the parent segment and hierarchy level</td></tr>
+    <tr><td>Status records</td><td>One per processing step</td><td>The history of processing statuses, with details of errors; not sent between systems as part of the IDoc</td></tr>
+  </tbody>
+</table></div>
+<p>Inside each data record, the application data sits in the field <code>SDATA</code>; the fields <code>PSGNUM</code> (parent segment number) and <code>HLEVEL</code> (hierarchy level) build the parent-child structure of segments. If a syntax error occurs, the status record points to the segment and field involved.</p>
+<h3>IDoc types, segments and message types</h3>
+<p>SAP's page on <a href="https://help.sap.com/saphelp_em92/helpdata/en/4b/38625bad7f74fee10000000a421937/content.htm">IDoc structure</a> explains that an IDoc type is defined by its permitted segments, which can be nested as parent and child segments; the same segment can be reused in different IDoc types. A segment is made up of segment fields, its smallest unit.</p>
+<ul>
+  <li><strong>Basic type:</strong> the IDoc type delivered by SAP, for example <code>ORDERS05</code> for orders.</li>
+  <li><strong>Extension:</strong> customer segments appended as children of existing segments in the basic type. Extensions and new segments must be in the customer namespace; SAP's own segment names start with <code>E1</code>.</li>
+  <li><strong>Message type:</strong> the business meaning, such as <code>ORDERS</code>. An IDoc type can carry several message types.</li>
+</ul>
+<p>The IDoc interface can check whether the segments in each IDoc match the definition of its type. This syntax check is switched on or off in the partner profiles, separately for inbound and outbound processing.</p>
+
+<h2>How an IDoc interface is set up</h2>
+<p>Whether the partner is another SAP system (ALE) or a business partner reached through EDI or middleware, the same building blocks appear. SAP's <a href="https://help.sap.com/doc/cae0ee080f144ca08e969756db05ae90/2021/en-US/HTG_Integration_SAP_ERP_with_decEWM_on_S41909_V2_7.pdf">how-to guide for integrating SAP ERP with decentralised EWM</a> is a good real-world example of the full set:</p>
+<ol>
+  <li><strong>Logical systems and RFC destinations</strong> identify the systems and how to reach them.</li>
+  <li><strong>A port</strong> defines the technical channel for IDoc processing.</li>
+  <li><strong>Reduced message types</strong> (optional) limit which segments and fields are sent, for example for material master distribution.</li>
+  <li><strong>A distribution model</strong> (for ALE) defines which message types flow from which sender to which receiver, with filters where needed.</li>
+  <li><strong>Partner profiles</strong> in sender and receiver define, per partner and message type, the port, IDoc type and processing options. For inbound IDocs, a process code determines how the IDoc is posted.</li>
+  <li><strong>Change pointers</strong> (for master data distribution) record changes to objects so that only changed data is sent, usually by a scheduled job.</li>
+</ol>
+<p>The guide also notes that ALE IDoc communication uses transactional RFC (tRFC), while delivery documents in that scenario use queued RFC (qRFC). Outbound business documents are usually triggered by output control, for example when a purchase order is saved; inbound IDocs are posted through the function assigned to the process code.</p>
+
+<h2>Monitoring IDocs</h2>
+<p>IDocs are only reliable if someone watches them. SAP's tools cover different levels:</p>
+<ul>
+  <li><strong>IDoc lists and display:</strong> the decentralised EWM guide lists transaction WE05 (IDoc list), WE02 (display IDoc), BD87 (status monitor for ALE messages, used to reprocess failed IDocs in the receiver), SM58 (transactional RFC) and SALE (ALE Customizing).</li>
+  <li><strong>SAP Application Interface Framework (AIF):</strong> SAP's AIF documentation describes Fiori apps for message monitoring, alerts to business users when an interface fails, and generation of structures and interfaces for IDocs, so that IDoc errors can be handled by business users rather than only by IT.</li>
+  <li><strong>SAP Cloud ALM:</strong> its <a href="https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/integration-monitoring/calm-s4-onprem.html">integration monitoring for S/4HANA</a> covers IDocs sent or received by the S/4HANA system, alongside web services and other channels.</li>
+  <li><strong>SAP Focused Run:</strong> SAP's description of <a href="https://support.sap.com/en/alm/sap-focused-run/expert-portal/integration-cloud-monitoring/Idoc.html">IDoc monitoring</a> groups IDoc statuses into error, intermediate (backlog) and success situations, and offers metrics such as IDocs in error or in backlog for longer than a given number of minutes, filterable by direction, partner, port, message type and basic type.</li>
+</ul>
+<p>The status groups are the useful mental model: <strong>errors</strong> need action, <strong>intermediate statuses</strong> that persist mean a backlog, for example a stuck queue or job, and <strong>success</strong> statuses close the loop. For end-to-end ALE monitoring, SAP stresses watching statuses in both the outbound and inbound direction.</p>
+
+<h2>Troubleshooting: a practical routine</h2>
+<ol>
+  <li><strong>Find the IDoc</strong> by message type, partner, date or business key, using WE05 or WE02, or AIF if it is configured.</li>
+  <li><strong>Read the status records</strong> from newest to oldest. The status text and the referenced segment or field usually point straight at the cause.</li>
+  <li><strong>Classify the error:</strong> technical (port, RFC, queue, partner profile), syntax (missing or wrong segment), or application (the business data could not be posted, such as missing master data, a blocked material or a closed period).</li>
+  <li><strong>Fix the cause</strong> in the master data, Customizing or the sending system, not only the symptom.</li>
+  <li><strong>Reprocess</strong> with BD87 once the cause is fixed, and check that the business document was created.</li>
+  <li><strong>Prevent repeats:</strong> add the case to monitoring and, if it recurs, fix it at source.</li>
+</ol>
+<p>Two habits save a lot of time: agree who owns application errors (usually the business), and keep the backlog small, because old failed IDocs make it hard to see new problems.</p>
+
+<h2>IDocs in S/4HANA and the cloud</h2>
+<p>IDocs remain a supported, heavily used technology in S/4HANA on-premise and Private Edition, but the direction of travel is towards APIs and events:</p>
+<ul>
+  <li><strong>Between S/4HANA systems</strong>, SAP's simplification list does not recommend the DEBMAS and CREMAS IDocs for Business Partner data, and points to Business Partner web services instead; IDocs are recommended only when the source system has customers or suppliers without Business Partners. Our guide to <a href="/blog/business-partner-cvi-s4hana/">Business Partner and CVI</a> explains the background.</li>
+  <li><strong>Interfaces that bypass CVI:</strong> SAP's training states that IDocs or BAPIs creating customers or vendors without calling the CVI inbound function can no longer be used.</li>
+  <li><strong>Middleware:</strong> SAP Integration Suite includes an IDoc adapter among its SAP-specific adapters, so IDoc interfaces can move from SAP PI/PO without rewriting the ERP side; see our article on <a href="/blog/sap-pi-po-end-of-maintenance/">PI/PO end of maintenance</a>. SAP's PI documentation also advises not to replace functioning IDoc scenarios without serious consideration.</li>
+  <li><strong>New integrations</strong> in a clean-core design should start from released APIs and events where they exist, keeping IDocs where they are the best available standard interface. Our <a href="/blog/sap-btp-explained/">SAP BTP guide</a> covers the integration tools.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>No monitoring ownership,</strong> so errors pile up until a business process breaks.</li>
+  <li><strong>Reprocessing without fixing the cause,</strong> which just creates new errors.</li>
+  <li><strong>Over-extended basic types</strong> carrying fields nobody uses, instead of reduced message types or a better standard type.</li>
+  <li><strong>Hard-coded partner settings</strong> that differ between test and production.</li>
+  <li><strong>Replacing working IDocs for the sake of it</strong> during a migration, adding risk without business value.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>An IDoc has one control record, one or more data records with segments, and status records that log processing.</li>
+  <li>The IDoc type defines the structure, the message type the business meaning; extensions add customer segments.</li>
+  <li>ALE set-up combines logical systems, ports, distribution models, partner profiles and, for master data, change pointers.</li>
+  <li>Monitor errors and backlogs in both directions with WE05, WE02 and BD87, or with AIF, Cloud ALM or Focused Run.</li>
+  <li>IDocs remain valid in S/4HANA, but new integrations should prefer released APIs where available.</li>
+</ul>
+<p>Need help stabilising IDoc interfaces or planning an integration move? See our <a href="/services/sap-integration/">SAP integration services</a> or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is an IDoc in SAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>An IDoc (intermediate document) is SAP&#x27;s standardised data container for exchanging business documents, such as orders, invoices or master data, between SAP systems and external systems. It supports asynchronous communication and is the basis of ALE and EDI integration.</p></details><details><summary>What are the parts of an IDoc?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Every IDoc has one control record with administration data such as sender, receiver, IDoc type and message type; one or more data records containing the business data in segments; and status records that log each processing step. The status records are stored with the IDoc but not sent between systems as part of it.</p></details><details><summary>What is the difference between an IDoc type and a message type?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>The IDoc type, or basic type, defines the technical structure: which segments are allowed and how they are nested. The message type describes the business meaning, such as an order or a material master. Customers can extend a basic type with their own segments, created in the customer namespace.</p></details><details><summary>Are IDocs still used in S/4HANA?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes, IDocs remain widely used in S/4HANA on-premise and Private Edition, and SAP Integration Suite has an IDoc adapter. For new integrations, especially between S/4HANA systems, SAP generally points to released APIs and web services; for Business Partner data between S/4HANA systems, SAP&#x27;s simplification list does not recommend the DEBMAS and CREMAS IDocs.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/sap-integration/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>SAP Integration</a></li></ul></div>
+    
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/sap-pi-po-end-of-maintenance/">
+  <div class="post-meta"><span class="tag">Integration</span><span>6 min read</span></div>
+  <h3>SAP PI/PO End of Maintenance: What 2027 and 2030 Mean and How to Move to SAP Integration Suite</h3><p>Mainstream maintenance for SAP Process Orchestration 7.5 ends in 2027. Here is what that means, what SAP&#x27;s assessment and migration tools can and cannot do, and how to plan the move.</p>
+  <span class="post-foot"><time datetime="2026-11-18">18 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-fue-licensing/">
+  <div class="post-meta"><span class="tag">Cloud &amp; RISE</span><span>6 min read</span></div>
+  <h3>SAP FUE Licensing Explained: How Full Use Equivalents Work</h3><p>SAP Cloud ERP Private, the RISE with SAP private edition, licenses named users in Full Use Equivalents. Here is how the user types and weighting factors work, how SAP meters them from authorisations every month, and how to avoid paying for more than you use.</p>
+  <span class="post-foot"><time datetime="2027-01-01">1 Jan 2027</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/sap-fico-interview-questions/">
+  <div class="post-meta"><span class="tag">Careers &amp; Skills</span><span>8 min read</span></div>
+  <h3>SAP FICO Interview Questions and Answers for S/4HANA</h3><p>The SAP FICO questions interviewers ask most, with concise answers checked against SAP&#x27;s own training: from the universal journal and ledgers to document splitting, asset accounting, margin analysis and year-end closing.</p>
+  <span class="post-foot"><time datetime="2026-12-28">28 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2027 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP FUE Licensing Explained: How Full Use Equivalents Work</title>
+<meta name="description" content="SAP FUE licensing explained: user types and weighting factors, a worked calculation, how SAP meters usage monthly and how to keep FUEs under control.">
+<link rel="canonical" href="https://oddesyconsultingandservices.com/blog/sap-fue-licensing/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddesy Consulting and Services">
+<meta property="og:title" content="SAP FUE Licensing Explained: How Full Use Equivalents Work">
+<meta property="og:description" content="SAP FUE licensing explained: user types and weighting factors, a worked calculation, how SAP meters usage monthly and how to keep FUEs under control.">
+<meta property="og:url" content="https://oddesyconsultingandservices.com/blog/sap-fue-licensing/">
+<meta property="og:image" content="https://oddesyconsultingandservices.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Oddesy Consulting and Services Blog" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2cc63295">
+<link rel="stylesheet" href="/assets/css/site.css?v=18a4ff78">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://oddesyconsultingandservices.com/#organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/", "logo": "https://oddesyconsultingandservices.com/assets/img/logo-mark.svg", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "email": "info@oddesyconsultingandservices.com", "knowsAbout": ["SAP S/4HANA", "RISE with SAP", "SAP BTP", "SAP Integration Suite", "SAP AMS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oddesyconsultingandservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oddesyconsultingandservices.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cloud & RISE", "item": "https://oddesyconsultingandservices.com/blog/category/cloud-rise/"}, {"@type": "ListItem", "position": 4, "name": "SAP FUE Licensing Explained: How Full Us…", "item": "https://oddesyconsultingandservices.com/blog/sap-fue-licensing/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SAP FUE Licensing Explained: How Full Use Equivalents Work", "description": "SAP FUE licensing explained: user types and weighting factors, a worked calculation, how SAP meters usage monthly and how to keep FUEs under control.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://oddesyconsultingandservices.com/blog/sap-fue-licensing/", "mainEntityOfPage": "https://oddesyconsultingandservices.com/blog/sap-fue-licensing/", "image": "https://oddesyconsultingandservices.com/assets/img/og-image.png", "author": {"@type": "Organization", "name": "Oddesy Consulting and Services", "url": "https://oddesyconsultingandservices.com/"}, "publisher": {"@id": "https://oddesyconsultingandservices.com/#organization"}, "articleSection": "Cloud & RISE", "keywords": "sap fue licensing", "wordCount": 1259}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an FUE in SAP?", "acceptedAnswer": {"@type": "Answer", "text": "A Full Use Equivalent (FUE) is the metric SAP uses to license direct human access to SAP S/4HANA and ERP in the private cloud, including SAP Cloud ERP Private under RISE with SAP. Customers buy a number of FUEs and allocate them across user types, each with its own weighting factor."}}, {"@type": "Question", "name": "How many users does one FUE cover?", "acceptedAnswer": {"@type": "Answer", "text": "According to SAP's Private Cloud Metering FAQ, one FUE covers one advanced-use user, five core-use users or thirty self-service users, while each developer-access user counts as two FUEs. Legacy price lists can differ, so check your contract."}}, {"@type": "Question", "name": "How does SAP measure FUE usage?", "acceptedAnswer": {"@type": "Answer", "text": "SAP meters private cloud production and development systems monthly. Users are classified automatically from the authorisation objects and activity values assigned to them, not from the transactions or Fiori apps they use, and results appear in SAP for Me. Manual classification is possible but generally not recommended."}}, {"@type": "Question", "name": "Is SAP S/4HANA Cloud Public Edition licensed in FUEs?", "acceptedAnswer": {"@type": "Answer", "text": "SAP's training describes SAP Cloud ERP, the public edition, as licensed per user per month, with user types based on the packages purchased. The FUE model applies to SAP Cloud ERP Private."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand" aria-label="Oddesy Consulting and Services home">
+      <img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/about/">About</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="sub-trigger" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
+          <div class="mega"><ul><li><a href="/services/sap-s4hana-implementation/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-9 13-9 0 9-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><strong>S/4HANA Implementation</strong><small>Greenfield S/4HANA deployments in public or private cloud, designed fit-to-standard and delivered on SAP Activate.</small></span></a></li><li><a href="/services/rise-with-sap/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg></span><span><strong>RISE with SAP</strong><small>Business case, scoping and transition support for the RISE with SAP subscription.</small></span></a></li><li><a href="/services/sap-s4hana-migration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg></span><span><strong>S/4HANA Migration &amp; Upgrades</strong><small>ECC to S/4HANA conversion, selective data transition and S/4HANA release upgrades.</small></span></a></li><li><a href="/services/sap-integration/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><strong>SAP Integration</strong><small>SAP Integration Suite, APIs and EDI connecting SAP to CRM, e-commerce, banks and machines.</small></span></a></li><li><a href="/services/sap-support-ams/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span><strong>SAP Support &amp; AMS</strong><small>SLA-based functional, technical and Basis support for SAP ECC and S/4HANA.</small></span></a></li><li><a href="/services/sap-btp-development/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></span><span><strong>BTP &amp; Development</strong><small>Fiori/UI5 apps, ABAP, workflows and self-service portals built on SAP BTP.</small></span></a></li><li><a href="/services/sap-staffing/"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><span><strong>Staffing &amp; Augmentation</strong><small>Pre-screened SAP consultants on contract, contract-to-hire or permanent terms.</small></span></a></li></ul>
+            <a class="mega-all" href="/services/">All SAP services <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <a href="/contact/" class="btn btn-glow btn-sm nav-cta">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark article-hero"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="container hero-inner narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/category/cloud-rise/">Cloud &amp; RISE</a></li><li aria-current="page">SAP FUE Licensing Explained: How Full Us…</li></ol></nav>
+  <p class="pill"><span class="dot"></span>Cloud &amp; RISE &middot; 6 min read</p>
+  <h1>SAP FUE Licensing Explained: How Full Use Equivalents Work</h1>
+  <p class="lead">SAP Cloud ERP Private, the RISE with SAP private edition, licenses named users in Full Use Equivalents. Here is how the user types and weighting factors work, how SAP meters them from authorisations every month, and how to avoid paying for more than you use.</p>
+  <p class="byline">By the Oddesy Consulting and Services team &middot; <time datetime="2027-01-01">1 Jan 2027</time></p>
+</div></section>
+<section class="section article-sec"><div class="container article-grid">
+  <article class="prose article-body"><p><strong>A Full Use Equivalent (FUE) is the unit SAP uses to license people who use SAP S/4HANA or ERP in SAP's private cloud, including SAP Cloud ERP Private under RISE with SAP.</strong> You buy a number of FUEs and spend them across user types: one FUE covers one user with full access, five users with core access, or thirty self-service users, while a developer consumes two. SAP then measures, every month, how many FUEs your users actually consume based on the authorisations assigned to them. The practical consequence is simple: your role design decides your licence bill.</p>
+<p>You will also see it called "full usage equivalent"; SAP's own documents use <em>Full Use Equivalent</em>.</p>
+
+<h2>Where FUEs apply</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f">subscription licensing</a> separates three kinds of access to S/4HANA:</p>
+<ul>
+  <li><strong>Direct human access:</strong> a person with a user ID logging in. For SAP Cloud ERP Private this is licensed in FUEs. For SAP Cloud ERP, the public edition, it is licensed <strong>per user per month</strong>, with user types based on the packages purchased.</li>
+  <li><strong>Digital access:</strong> documents created through non-SAP software, devices, bots or other systems, licensed by the number of document items created for nine document types. SAP's metering FAQ confirms digital access does not count towards FUEs.</li>
+  <li><strong>SAP application access:</strong> access through separately licensed SAP applications, whose documents are covered by those applications' licences.</li>
+</ul>
+<p>This article covers the FUE part. For how it fits into the wider offering, see <a href="/blog/rise-with-sap-explained/">RISE with SAP explained</a> and our comparison of <a href="/blog/s4hana-public-vs-private-cloud/">S/4HANA Cloud Public and Private Edition</a>.</p>
+
+<h2>User types and weighting factors</h2>
+<p>SAP's <a href="https://support.sap.com/en/my-support/systems-installations/glac/private-cloud-metering/price-lists-pce.html">private cloud price list page</a> defines the user types for price list 06 (SAP S/4HANA Private Cloud Edition), and the <a href="https://support.sap.com/content/dam/support/en_us/library/ssp/my-support/systems-installations/system-measurement/information-about-sap-system-measurement/faq-sap-private-cloud-metering.pdf">Private Cloud Metering FAQ</a> gives the weighting factors:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>User type</th><th>What it allows</th><th>Users per FUE</th><th>FUEs per user</th></tr></thead>
+  <tbody>
+    <tr><td>Advanced use</td><td>All solution capabilities, including display and approval; includes core and self-service rights</td><td>1</td><td>1</td></tr>
+    <tr><td>Core use</td><td>A defined list of capabilities, such as goods movements, sales order processing, production execution, warehouse management and service orders, plus display and approval rights for everything; includes self-service rights</td><td>5</td><td>0.2</td></tr>
+    <tr><td>Self-service use</td><td>A narrower list, such as self-service requisitioning, time sheets, goods movements and physical inventory</td><td>30</td><td>about 0.033</td></tr>
+    <tr><td>Developer access</td><td>Access to the development tools to build ABAP add-ons</td><td>0.5</td><td>2</td></tr>
+  </tbody>
+</table></div>
+<p>SAP notes that exceptions can apply to contracts based on legacy price lists, where user type definitions and allocations may differ. The exact list of capabilities for core and self-service use is in the price list page and your Service Use Description, and it is worth reading line by line, because it decides which of your users can be core users.</p>
+<p>There are also user types that do not consume FUEs: <strong>technical use</strong> for system-to-system users, <strong>support access</strong> for SAP support users, and <strong>technical engine use</strong> for people who only use separately licensed packages ("engines") in the system. SAP's metering guideline describes when each applies.</p>
+
+<h2>A worked example</h2>
+<p>SAP's FAQ includes this example for a customer with 60 subscribed FUEs:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>User type</th><th>Users metered</th><th>Weighting</th><th>FUEs consumed</th></tr></thead>
+  <tbody>
+    <tr><td>Developer access</td><td>10</td><td>2 FUEs per user</td><td>20</td></tr>
+    <tr><td>Advanced use</td><td>53</td><td>1 FUE per user</td><td>53</td></tr>
+    <tr><td>Core use</td><td>20</td><td>1 FUE per 5 users</td><td>4</td></tr>
+    <tr><td>Self-service use</td><td>90</td><td>1 FUE per 30 users</td><td>3</td></tr>
+    <tr><td><strong>Total</strong></td><td>173</td><td></td><td><strong>80</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Against 60 subscribed FUEs, the customer is 20 FUEs short. Notice where the consumption comes from: 53 advanced users and 10 developers account for 73 of the 80 FUEs, while 110 core and self-service users add only 7. Moving a user who does not need full access from advanced to core use saves 0.8 FUE each time.</p>
+<p>SAP also provides an Excel-based SAP Private Cloud FUE Calculation Tool, linked from its metering page, for both the S/4HANA and ERP price lists.</p>
+
+<h2>How SAP meters FUEs</h2>
+<p>SAP's <a href="https://support.sap.com/en/my-support/systems-installations/glac/private-cloud-metering.html">Private Cloud Metering page</a> and FAQ describe the process:</p>
+<ul>
+  <li><strong>Monthly and automatic:</strong> SAP meters private cloud production and development systems every month, with data collected on the first working day. Results are transferred with hashed user IDs and shown in SAP for Me.</li>
+  <li><strong>Based on authorisations:</strong> users are classified by the authorisation objects and activity values assigned to them. SAP states there is no defined relationship between transactions and authorisation objects, and the ruleset does not look at Fiori apps directly. A user with Fiori apps but no authorisations is classified as the free technical engine use type.</li>
+  <li><strong>Which systems and clients:</strong> only production and development systems are relevant. In production systems only productive clients are metered; in development systems all clients are. Users in development systems without development activity count as test users.</li>
+  <li><strong>Which users:</strong> all dialog users are metered. Locked users are counted; to exclude them, set their validity date in the past. SAP recommends creating RPA and firefighter users as service users, which are not counted.</li>
+  <li><strong>Price list:</strong> the correct price list, 06 for S/4HANA or 07 for ERP private cloud, must be selected in transaction USMM to activate the right user types.</li>
+  <li><strong>Manual classification:</strong> possible in USMM, and users manually classified with the correct private cloud price list are metered with that user type, but SAP generally does not recommend it. It makes sense for specific cases, such as engine-only users or SAP support users.</li>
+  <li><strong>Simulation:</strong> the rulesets for S/4HANA and ERP are attached to SAP Note 3113382, used with report <code>SLIM_USER_CLF_HELP</code> to see in advance how users will be classified.</li>
+</ul>
+<p>SAP also warns that the STAR reports from the S/4HANA Trusted Authorization Service give transparency into authorisations but should not be used to verify commercial metering results.</p>
+
+<h2>How to keep FUEs under control</h2>
+<ol>
+  <li><strong>Model your users before you sign.</strong> List roles, how many people perform each and what they really do. Classify them as advanced, core or self-service against SAP's capability lists.</li>
+  <li><strong>Design roles for the user type.</strong> Because metering reads authorisations, a core user with one stray advanced authorisation is billed as advanced. Build roles that fit each user type cleanly.</li>
+  <li><strong>Simulate regularly</strong> with the SAP Note 3113382 ruleset and <code>SLIM_USER_CLF_HELP</code>, before and after role changes.</li>
+  <li><strong>Clean up users:</strong> end-date leavers rather than only locking them, convert technical, RPA and firefighter accounts to service users, and classify SAP support users correctly.</li>
+  <li><strong>Watch development systems:</strong> every client there is metered, and developers weigh two FUEs each.</li>
+  <li><strong>Review the monthly results</strong> in SAP for Me, and check in your contract and Service Use Description how allocations and true-ups are handled.</li>
+</ol>
+<p>If you are still on ECC, start this work during the migration: role redesign is far cheaper to combine with an S/4HANA project than to do afterwards. Our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a> shows where it fits.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Copying ECC roles unchanged,</strong> carrying broad authorisations that push users into advanced use.</li>
+  <li><strong>Assuming usage decides the type.</strong> It is assigned authorisations, not what people actually do, that count.</li>
+  <li><strong>Forgetting locked and test users</strong> and development clients.</li>
+  <li><strong>Over-using manual classification,</strong> instead of fixing the roles that drive the automatic result.</li>
+  <li><strong>Treating digital access as FUEs.</strong> Indirect and automated access is licensed separately.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>FUEs license direct human access to SAP Cloud ERP Private; the public edition uses per-user-per-month pricing.</li>
+  <li>One FUE covers one advanced user, five core users or thirty self-service users; a developer counts as two FUEs.</li>
+  <li>SAP meters monthly from assigned authorisations in production and development systems, and shows results in SAP for Me.</li>
+  <li>Role design is the main lever: clean, type-aligned roles and regular simulation keep consumption in line with your subscription.</li>
+</ul>
+<p>Preparing a RISE with SAP contract or a role redesign? See our <a href="/services/rise-with-sap/">RISE with SAP services</a> or <a href="/contact/">contact us</a>.</p>
+    <h2>Frequently asked questions</h2><div class="faq inline-faq"><details><summary>What is an FUE in SAP?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>A Full Use Equivalent (FUE) is the metric SAP uses to license direct human access to SAP S/4HANA and ERP in the private cloud, including SAP Cloud ERP Private under RISE with SAP. Customers buy a number of FUEs and allocate them across user types, each with its own weighting factor.</p></details><details><summary>How many users does one FUE cover?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>According to SAP&#x27;s Private Cloud Metering FAQ, one FUE covers one advanced-use user, five core-use users or thirty self-service users, while each developer-access user counts as two FUEs. Legacy price lists can differ, so check your contract.</p></details><details><summary>How does SAP measure FUE usage?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP meters private cloud production and development systems monthly. Users are classified automatically from the authorisation objects and activity values assigned to them, not from the transactions or Fiori apps they use, and results appear in SAP for Me. Manual classification is possible but generally not recommended.</p></details><details><summary>Is SAP S/4HANA Cloud Public Edition licensed in FUEs?<span class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>SAP&#x27;s training describes SAP Cloud ERP, the public edition, as licensed per user per month, with user types based on the packages purchased. The FUE model applies to SAP Cloud ERP Private.</p></details></div>
+  </article>
+  <aside class="sidebar">
+    <div class="side-box"><h2 class="side-h">Related services</h2><ul class="side-nav"><li><a href="/services/rise-with-sap/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.5 3.75 3.75 0 0 0 7 18z"/></svg>RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12l-3-3"/><path d="M20 17H8l3 3"/></svg>SAP S/4HANA Migration &amp; Upgrades</a></li></ul></div>
+    
+    <div class="side-box side-cta"><div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div><div class="rel"><h2 class="side-h">Talk to an expert</h2>
+      <p>Get a free 30-minute review of your SAP roadmap.</p>
+      <a href="/contact/" class="btn btn-light btn-block">Book a call <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+  </aside>
+</div></section>
+<section class="section soft"><div class="container"><div class="section-head center reveal"><p class="eyebrow">Keep reading</p><h2>More from <em>the blog</em></h2></div><div class="post-grid"><a class="post-card spot reveal" href="/blog/grow-with-sap/">
+  <div class="post-meta"><span class="tag">Cloud &amp; RISE</span><span>6 min read</span></div>
+  <h3>GROW with SAP Explained: Who It&#x27;s For and What&#x27;s Included</h3><p>GROW with SAP, now branded SAP GROW, is SAP&#x27;s entry offering for cloud ERP, built on SAP S/4HANA Cloud Public Edition. Here is what it includes, how GROW Fast implementations work, how it compares with RISE with SAP and what to check before you sign.</p>
+  <span class="post-foot"><time datetime="2026-12-11">11 Dec 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/s4hana-public-vs-private-cloud/">
+  <div class="post-meta"><span class="tag">Cloud &amp; RISE</span><span>6 min read</span></div>
+  <h3>SAP S/4HANA Cloud Public Edition vs Private Edition: How to Choose</h3><p>Public Edition is standard SaaS with half-yearly upgrades; Private Edition is S/4HANA in SAP&#x27;s private cloud with room to convert and customise. Here is how they really differ and how to decide.</p>
+  <span class="post-foot"><time datetime="2026-11-20">20 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a><a class="post-card spot reveal" href="/blog/rise-with-sap-explained/">
+  <div class="post-meta"><span class="tag">Cloud &amp; RISE</span><span>4 min read</span></div>
+  <h3>RISE with SAP Explained: What&#x27;s Included and What to Ask Before You Sign</h3><p>A plain-English guide to the RISE with SAP subscription, what it covers, what it doesn&#x27;t, and the questions that protect you in negotiation.</p>
+  <span class="post-foot"><time datetime="2026-11-07">7 Nov 2026</time><span class="more">Read <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></span></a></div></div></section>
+
+<section class="section cta-section"><div class="container">
+  <div class="cta-card reveal">
+    <div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cta-content">
+      <p class="pill pill-dark"><span class="dot"></span>Free 30-minute consultation</p>
+      <h2>Let's map your next <em>SAP move</em>.</h2>
+      <p>Talk to a senior consultant about your landscape, timeline and options. Practical advice, no sales pitch.</p>
+      <div class="hero-actions center-x">
+        <a href="/contact/" class="btn btn-light">Book your consultation <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a href="mailto:info@oddesyconsultingandservices.com" class="btn btn-ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="/" class="brand"><img src="/assets/img/logo-mark.svg" alt="" width="34" height="34">
+      <span class="brand-text">Oddesy<span>Consulting &amp; Services</span></span></a>
+      <p>Independent SAP consultancy for implementation, migration, integration and support.</p>
+      
+    </div>
+    <div><h2 class="footer-h">Services</h2><ul><li><a href="/services/sap-s4hana-implementation/">S/4HANA Implementation</a></li><li><a href="/services/rise-with-sap/">RISE with SAP</a></li><li><a href="/services/sap-s4hana-migration/">S/4HANA Migration &amp; Upgrades</a></li><li><a href="/services/sap-integration/">SAP Integration</a></li><li><a href="/services/sap-support-ams/">SAP Support &amp; AMS</a></li><li><a href="/services/sap-btp-development/">BTP &amp; Development</a></li><li><a href="/services/sap-staffing/">Staffing &amp; Augmentation</a></li></ul></div>
+    <div><h2 class="footer-h">Company</h2><ul>
+      <li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li>
+      <li><a href="/blog/">Blog</a></li><li><a href="https://youronementor.com" target="_blank" rel="noopener">Training <span class="ext"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr">(opens in a new tab)</span></a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    <div><h2 class="footer-h">Get in touch</h2><ul class="footer-contact">
+      <li><a href="mailto:info@oddesyconsultingandservices.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@oddesyconsultingandservices.com</a></li>
+      
+      </ul></div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2027 Oddesy Consulting and Services</p>
+    <p>SAP, S/4HANA, SAP BTP, RISE with SAP and other SAP products are trademarks of SAP SE. Oddesy is an independent consultancy.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">ODDESY</div>
+</footer>
+<script>window.ODDESY = {"formEndpoint": "", "email": "info@oddesyconsultingandservices.com"};</script>
+<script src="/assets/js/site.js?v=18b4e37a" defer></script>
+</body>
+</html>

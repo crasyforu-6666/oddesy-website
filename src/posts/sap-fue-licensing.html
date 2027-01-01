@@ -1,0 +1,96 @@
+title: SAP FUE Licensing Explained: How Full Use Equivalents Work
+description: SAP FUE licensing explained: user types and weighting factors, a worked calculation, how SAP meters usage monthly and how to keep FUEs under control.
+h1: SAP FUE Licensing Explained: How Full Use Equivalents Work
+summary: SAP Cloud ERP Private, the RISE with SAP private edition, licenses named users in Full Use Equivalents. Here is how the user types and weighting factors work, how SAP meters them from authorisations every month, and how to avoid paying for more than you use.
+date: 2027-01-01
+updated: 2027-01-01
+category: Cloud & RISE
+keyword: sap fue licensing
+services: rise-with-sap, sap-s4hana-migration
+faq: What is an FUE in SAP? || A Full Use Equivalent (FUE) is the metric SAP uses to license direct human access to SAP S/4HANA and ERP in the private cloud, including SAP Cloud ERP Private under RISE with SAP. Customers buy a number of FUEs and allocate them across user types, each with its own weighting factor.
+faq: How many users does one FUE cover? || According to SAP's Private Cloud Metering FAQ, one FUE covers one advanced-use user, five core-use users or thirty self-service users, while each developer-access user counts as two FUEs. Legacy price lists can differ, so check your contract.
+faq: How does SAP measure FUE usage? || SAP meters private cloud production and development systems monthly. Users are classified automatically from the authorisation objects and activity values assigned to them, not from the transactions or Fiori apps they use, and results appear in SAP for Me. Manual classification is possible but generally not recommended.
+faq: Is SAP S/4HANA Cloud Public Edition licensed in FUEs? || SAP's training describes SAP Cloud ERP, the public edition, as licensed per user per month, with user types based on the packages purchased. The FUE model applies to SAP Cloud ERP Private.
+---
+<p><strong>A Full Use Equivalent (FUE) is the unit SAP uses to license people who use SAP S/4HANA or ERP in SAP's private cloud, including SAP Cloud ERP Private under RISE with SAP.</strong> You buy a number of FUEs and spend them across user types: one FUE covers one user with full access, five users with core access, or thirty self-service users, while a developer consumes two. SAP then measures, every month, how many FUEs your users actually consume based on the authorisations assigned to them. The practical consequence is simple: your role design decides your licence bill.</p>
+<p>You will also see it called "full usage equivalent"; SAP's own documents use <em>Full Use Equivalent</em>.</p>
+
+<h2>Where FUEs apply</h2>
+<p>SAP's lesson on <a href="https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f">subscription licensing</a> separates three kinds of access to S/4HANA:</p>
+<ul>
+  <li><strong>Direct human access:</strong> a person with a user ID logging in. For SAP Cloud ERP Private this is licensed in FUEs. For SAP Cloud ERP, the public edition, it is licensed <strong>per user per month</strong>, with user types based on the packages purchased.</li>
+  <li><strong>Digital access:</strong> documents created through non-SAP software, devices, bots or other systems, licensed by the number of document items created for nine document types. SAP's metering FAQ confirms digital access does not count towards FUEs.</li>
+  <li><strong>SAP application access:</strong> access through separately licensed SAP applications, whose documents are covered by those applications' licences.</li>
+</ul>
+<p>This article covers the FUE part. For how it fits into the wider offering, see <a href="/blog/rise-with-sap-explained/">RISE with SAP explained</a> and our comparison of <a href="/blog/s4hana-public-vs-private-cloud/">S/4HANA Cloud Public and Private Edition</a>.</p>
+
+<h2>User types and weighting factors</h2>
+<p>SAP's <a href="https://support.sap.com/en/my-support/systems-installations/glac/private-cloud-metering/price-lists-pce.html">private cloud price list page</a> defines the user types for price list 06 (SAP S/4HANA Private Cloud Edition), and the <a href="https://support.sap.com/content/dam/support/en_us/library/ssp/my-support/systems-installations/system-measurement/information-about-sap-system-measurement/faq-sap-private-cloud-metering.pdf">Private Cloud Metering FAQ</a> gives the weighting factors:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>User type</th><th>What it allows</th><th>Users per FUE</th><th>FUEs per user</th></tr></thead>
+  <tbody>
+    <tr><td>Advanced use</td><td>All solution capabilities, including display and approval; includes core and self-service rights</td><td>1</td><td>1</td></tr>
+    <tr><td>Core use</td><td>A defined list of capabilities, such as goods movements, sales order processing, production execution, warehouse management and service orders, plus display and approval rights for everything; includes self-service rights</td><td>5</td><td>0.2</td></tr>
+    <tr><td>Self-service use</td><td>A narrower list, such as self-service requisitioning, time sheets, goods movements and physical inventory</td><td>30</td><td>about 0.033</td></tr>
+    <tr><td>Developer access</td><td>Access to the development tools to build ABAP add-ons</td><td>0.5</td><td>2</td></tr>
+  </tbody>
+</table></div>
+<p>SAP notes that exceptions can apply to contracts based on legacy price lists, where user type definitions and allocations may differ. The exact list of capabilities for core and self-service use is in the price list page and your Service Use Description, and it is worth reading line by line, because it decides which of your users can be core users.</p>
+<p>There are also user types that do not consume FUEs: <strong>technical use</strong> for system-to-system users, <strong>support access</strong> for SAP support users, and <strong>technical engine use</strong> for people who only use separately licensed packages ("engines") in the system. SAP's metering guideline describes when each applies.</p>
+
+<h2>A worked example</h2>
+<p>SAP's FAQ includes this example for a customer with 60 subscribed FUEs:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>User type</th><th>Users metered</th><th>Weighting</th><th>FUEs consumed</th></tr></thead>
+  <tbody>
+    <tr><td>Developer access</td><td>10</td><td>2 FUEs per user</td><td>20</td></tr>
+    <tr><td>Advanced use</td><td>53</td><td>1 FUE per user</td><td>53</td></tr>
+    <tr><td>Core use</td><td>20</td><td>1 FUE per 5 users</td><td>4</td></tr>
+    <tr><td>Self-service use</td><td>90</td><td>1 FUE per 30 users</td><td>3</td></tr>
+    <tr><td><strong>Total</strong></td><td>173</td><td></td><td><strong>80</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Against 60 subscribed FUEs, the customer is 20 FUEs short. Notice where the consumption comes from: 53 advanced users and 10 developers account for 73 of the 80 FUEs, while 110 core and self-service users add only 7. Moving a user who does not need full access from advanced to core use saves 0.8 FUE each time.</p>
+<p>SAP also provides an Excel-based SAP Private Cloud FUE Calculation Tool, linked from its metering page, for both the S/4HANA and ERP price lists.</p>
+
+<h2>How SAP meters FUEs</h2>
+<p>SAP's <a href="https://support.sap.com/en/my-support/systems-installations/glac/private-cloud-metering.html">Private Cloud Metering page</a> and FAQ describe the process:</p>
+<ul>
+  <li><strong>Monthly and automatic:</strong> SAP meters private cloud production and development systems every month, with data collected on the first working day. Results are transferred with hashed user IDs and shown in SAP for Me.</li>
+  <li><strong>Based on authorisations:</strong> users are classified by the authorisation objects and activity values assigned to them. SAP states there is no defined relationship between transactions and authorisation objects, and the ruleset does not look at Fiori apps directly. A user with Fiori apps but no authorisations is classified as the free technical engine use type.</li>
+  <li><strong>Which systems and clients:</strong> only production and development systems are relevant. In production systems only productive clients are metered; in development systems all clients are. Users in development systems without development activity count as test users.</li>
+  <li><strong>Which users:</strong> all dialog users are metered. Locked users are counted; to exclude them, set their validity date in the past. SAP recommends creating RPA and firefighter users as service users, which are not counted.</li>
+  <li><strong>Price list:</strong> the correct price list, 06 for S/4HANA or 07 for ERP private cloud, must be selected in transaction USMM to activate the right user types.</li>
+  <li><strong>Manual classification:</strong> possible in USMM, and users manually classified with the correct private cloud price list are metered with that user type, but SAP generally does not recommend it. It makes sense for specific cases, such as engine-only users or SAP support users.</li>
+  <li><strong>Simulation:</strong> the rulesets for S/4HANA and ERP are attached to SAP Note 3113382, used with report <code>SLIM_USER_CLF_HELP</code> to see in advance how users will be classified.</li>
+</ul>
+<p>SAP also warns that the STAR reports from the S/4HANA Trusted Authorization Service give transparency into authorisations but should not be used to verify commercial metering results.</p>
+
+<h2>How to keep FUEs under control</h2>
+<ol>
+  <li><strong>Model your users before you sign.</strong> List roles, how many people perform each and what they really do. Classify them as advanced, core or self-service against SAP's capability lists.</li>
+  <li><strong>Design roles for the user type.</strong> Because metering reads authorisations, a core user with one stray advanced authorisation is billed as advanced. Build roles that fit each user type cleanly.</li>
+  <li><strong>Simulate regularly</strong> with the SAP Note 3113382 ruleset and <code>SLIM_USER_CLF_HELP</code>, before and after role changes.</li>
+  <li><strong>Clean up users:</strong> end-date leavers rather than only locking them, convert technical, RPA and firefighter accounts to service users, and classify SAP support users correctly.</li>
+  <li><strong>Watch development systems:</strong> every client there is metered, and developers weigh two FUEs each.</li>
+  <li><strong>Review the monthly results</strong> in SAP for Me, and check in your contract and Service Use Description how allocations and true-ups are handled.</li>
+</ol>
+<p>If you are still on ECC, start this work during the migration: role redesign is far cheaper to combine with an S/4HANA project than to do afterwards. Our <a href="/blog/sap-s4hana-migration-checklist/">S/4HANA migration checklist</a> shows where it fits.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Copying ECC roles unchanged,</strong> carrying broad authorisations that push users into advanced use.</li>
+  <li><strong>Assuming usage decides the type.</strong> It is assigned authorisations, not what people actually do, that count.</li>
+  <li><strong>Forgetting locked and test users</strong> and development clients.</li>
+  <li><strong>Over-using manual classification,</strong> instead of fixing the roles that drive the automatic result.</li>
+  <li><strong>Treating digital access as FUEs.</strong> Indirect and automated access is licensed separately.</li>
+</ul>
+
+<h2>Key takeaways</h2>
+<ul>
+  <li>FUEs license direct human access to SAP Cloud ERP Private; the public edition uses per-user-per-month pricing.</li>
+  <li>One FUE covers one advanced user, five core users or thirty self-service users; a developer counts as two FUEs.</li>
+  <li>SAP meters monthly from assigned authorisations in production and development systems, and shows results in SAP for Me.</li>
+  <li>Role design is the main lever: clean, type-aligned roles and regular simulation keep consumption in line with your subscription.</li>
+</ul>
+<p>Preparing a RISE with SAP contract or a role redesign? See our <a href="/services/rise-with-sap/">RISE with SAP services</a> or <a href="/contact/">contact us</a>.</p>

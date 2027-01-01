@@ -273,7 +273,9 @@
    "category": "Cloud & RISE",
    "intent": "informational",
    "services": "rise-with-sap",
-   "status": "todo"
+   "status": "published",
+   "slug": "sap-fue-licensing",
+   "published": "2027-01-01"
   },
   {
    "keyword": "sap s/4hana data migration cockpit",
